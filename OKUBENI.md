@@ -20,3 +20,7 @@ Seçim tarihi, 6271 sayılı Kanun'un 3. maddesindeki normal seçim günüdür (
 ## Kararsızlar ve parti değiştirenler
 - `veri/kararsizlar.json`: `anketler` (firma firma), `aylar` (aynı firmanın aylık ölçümleri), `hesap` (kaydırma çubuğunun ham oranları). Yeni ay gelince üçü de güncellenir.
 - `veri/gecenler.json`: `kisiler` (`tur`: baskan, meclis, vekil), `onde` (eleştiri ve kendi açıklaması birlikte), `kaynaklar`. Sayılar listeden hesaplanır.
+
+## Fotoğraflar
+- `veri/fotograflar.json`: anahtar kişinin tam adı, değer `dosya` (`foto/ad-soyad.jpg`), `sahibi`, `lisans`, `link`, isteğe bağlı `odak`. Dosyayı aynı adla değiştirmek fotoğrafı değiştirir, kaydı silmek baş harflere döndürür.
+- Yönetim ekranı bu kaydı yazacak. Yalnız kullanım izni olan fotoğraflar eklenmeli.

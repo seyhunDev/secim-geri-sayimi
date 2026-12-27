@@ -31,7 +31,7 @@
     return y[tur]();
   }
 
-  let ayar, anketler, ikili, kararsizlar, gecenler, sayfalar, secim, donem = 'genel', kayma = 0, cizilen = '', kapali;
+  let ayar, anketler, ikili, kararsizlar, gecenler, fotograflar, sayfalar, secim, donem = 'genel', kayma = 0, cizilen = '', kapali;
 
   function secimHesapla(s) {
     const an = (saat) => Date.parse(`${s.gun}T${saat}:00${s.utc}`);
@@ -72,6 +72,16 @@
     const kalan = ayrinti.slice(3); // en yeni üç anket açıkta, eskiler tek satırda
     kutu.innerHTML = satir + '<div>' + ayrinti.slice(0, 3).join('') + (kalan.length ? `<details style="border-top:1px solid #0a133326"><summary style="min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-size:17px;font-weight:650;list-style:none">${kalan.length} anket daha<span class="ok" aria-hidden="true"></span></summary>${kalan.join('')}</details>` : '') + '</div>';
   }
+
+  // Kişinin fotoğrafı. Kayıt veri/fotograflar.json içinde, dosya foto/ klasöründe; değiştirmek için ikisinden biri yeter.
+  function foto(ad) {
+    const f = fotograflar.kisiler[ad];
+    if (!f || !/^foto\/[\w-]+\.(jpe?g|png|webp)$/.test(f.dosya)) return '';
+    const yol = G ? G[f.dosya] : KOK + f.dosya;
+    return yol ? `<img src="${kacis(yol)}" alt="${kacis(ad)}" loading="lazy" decoding="async"${f.odak ? ` style="object-position:${kacis(f.odak)}"` : ''}>` : '';
+  }
+  const basHarf = (ad) => { const p = ad.split(' '); return p[0][0] + p.at(-1)[0]; };
+  const portre = (ad) => `<span class="portre">${foto(ad) || `<span aria-hidden="true">${kacis(basHarf(ad))}</span>`}</span>`;
 
   function kararsizCiz(kutu) {
     const TUR = [['kararsiz', 'Kararsız'], ['oyVermez', 'Oy kullanmayacak'], ['protesto', 'Protesto oyu'], ['cevapsiz', 'Fikri yok, cevap yok']];
@@ -115,36 +125,56 @@
     let h = l[0], dokundu = false;
     kutu.innerHTML = `<div class="hesap-ust"><h2>Kararsızlar kime giderse ne olur?</h2><div class="secim-dugme" role="group" aria-label="Anket">${l.map((x, i) => `<button type="button" data-h="${i}">${kacis(x.ad)}</button>`).join('')}</div></div>
 <div class="terazi" aria-hidden="true">${['a', 'b'].map((k) => `<div data-k="${k}"><span></span><strong></strong><div class="yol"><i></i><i class="ek"></i></div></div>`).join('')}</div>
-<div><label for="hesapKol" data-bolum></label><input id="hesapKol" type="range" min="0" max="100" step="1"></div>
-<p class="hukum" aria-live="polite"></p><p class="dip"></p>`;
+<p class="hukum" aria-live="polite"></p>
+<div class="kol"><label for="hesapKol">Çubuğu sürükle, 100 kararsızı sen paylaştır</label><div class="pay" data-bolum></div>
+<div class="kol-yol"><input id="hesapKol" type="range" min="0" max="100" step="1"><span class="esik" aria-hidden="true"></span></div>
+<div class="kol-uc"><button type="button" data-it="5"></button><button type="button" data-orta-al>Ortaya al</button><button type="button" data-it="-5"></button></div></div><p class="dip"></p>`;
     const kol = kutu.querySelector('input'), $ = (q) => kutu.querySelector(q);
     const boya = () => {
-      const s = +kol.value / 100, ekA = h.kararsiz * (1 - s), ekB = h.kararsiz * s, tA = h.aOran + ekA, tB = h.bOran + ekB, ust = Math.max(h.aOran, h.bOran) + h.kararsiz;
+      kutu.style.setProperty('--ra', h.aRenk); kutu.style.setProperty('--rb', h.bRenk);
+      const s = 1 - kol.value / 100, ekA = h.kararsiz * (1 - s), ekB = h.kararsiz * s, tA = h.aOran + ekA, tB = h.bOran + ekB, ust = Math.max(h.aOran, h.bOran) + h.kararsiz;
       for (const [k, ad, ham, ek, renk, ileri] of [['a', h.a, h.aOran, ekA, h.aRenk, tA > tB], ['b', h.b, h.bOran, ekB, h.bRenk, tB > tA]]) {
         const e = $(`[data-k=${k}]`), [i1, i2] = e.querySelectorAll('i');
         e.style.setProperty('--renk', renk); e.classList.toggle('ileri', ileri);
         e.querySelector('span').textContent = ad; e.querySelector('strong').textContent = yuzde(ham + ek);
         i1.style.width = ham / ust * 100 + '%'; i2.style.width = ek / ust * 100 + '%';
       }
-      const yuzB = Math.round(s * 100);
-      $('[data-bolum]').innerHTML = `Her 100 kararsızdan <strong>${100 - yuzB}</strong> kişi ${kacis(h.a)}, <strong>${yuzB}</strong> kişi ${kacis(h.b)}`;
+      const yuzB = 100 - Math.round(kol.value);
+      $('[data-bolum]').innerHTML = `<span>${kacis(h.a)} <b>${100 - yuzB}</b></span><span><b>${yuzB}</b> ${kacis(h.b)}</span>`;
       kol.setAttribute('aria-valuetext', `${100 - yuzB} ${h.a}, ${yuzB} ${h.b}`);
+      kol.style.setProperty('--dolu', kol.value + '%');
+      const f = tB - tA, onde = f > 0 ? h.b : h.a;
+      $('.hukum').innerHTML = Math.abs(f) < 0.05 ? 'Bu dağılımda <strong>başa baş</strong>' : `Bu dağılımda <strong>${kacis(onde)} ${yuzde(Math.abs(f)).slice(1)} puan önde</strong>`;
     };
     const sec = (i) => {
       h = l[i];
       kutu.querySelectorAll('[data-h]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.h === i));
-      const e = esik(h), geri = h.aOran < h.bOran ? h.a : h.b;
-      $('.hukum').innerHTML = e <= 100 ? `Her 100 kararsızdan en az <strong>${Math.floor(e) + 1}</strong> kişi ${kacis(geri)} derse öne geçen değişir.` : `Kararsızların tamamı ${kacis(geri)} dese bile öne geçen değişmez.`;
-      $('.dip').innerHTML = `Tahmin değil, hesap: bütün kararsızların bu ikisinden birini seçtiğini varsayar. Ham oranlar ${kacis(h.a)} ${yuzde(h.aOran)}, ${kacis(h.b)} ${yuzde(h.bOran)}, kararsız ${yuzde(h.kararsiz)}. ${kacis(h.firma)}, ${kacis(h.tarih)}, ${kacis(h.kisi)} kişi. ${kaynak(h)}`;
+      const e = esik(h), aGeri = h.aOran < h.bOran, geri = aGeri ? h.a : h.b, sinir = Math.floor(e) + 1; // sıranın değiştiği ilk tam sayı
+      const es = $('.esik');
+      es.hidden = e > 100;
+      if (e <= 100) { es.style.left = `calc(22px + (100% - 44px) * ${(aGeri ? sinir : 100 - sinir) / 100})`; es.textContent = 'Sıra burada değişir'; }
+      $('[data-it="5"]').textContent = `+5 ${h.a}`; $('[data-it="-5"]').textContent = `+5 ${h.b}`;
+      const kural = e <= 100 ? `Her 100 kararsızdan en az ${sinir} kişi ${kacis(geri)} derse sıra değişir.` : `Kararsızların tamamı ${kacis(geri)} dese bile sıra değişmez.`;
+      $('.dip').innerHTML = `<strong>${kural}</strong> Tahmin değil, hesap: kararsızların hepsi bu ikisinden birini seçerse. Ham oranlar ${kacis(h.a)} ${yuzde(h.aOran)}, ${kacis(h.b)} ${yuzde(h.bOran)}, kararsız ${yuzde(h.kararsiz)}. ${kacis(h.firma)}, ${kacis(h.tarih)}, ${kacis(h.kisi)} kişi. ${kaynak(h)}`;
       kol.value = 50; dokundu = false; boya();
-      const hedef = Math.min(100, Math.floor(e) + 1), son = h.aOran < h.bOran ? 100 - hedef : hedef;
-      return () => yurut(2200, (p) => { if (dokundu || !kutu.isConnected) return false; kol.value = 50 + (son - 50) * p; boya(); });
     };
+    // Bölüm açılınca çubuk iki yana hafifçe oynar ve ortaya döner: oynatılabildiği görünsün diye
+    const ipucu = () => yurut(1800, (p) => { if (dokundu || !kutu.isConnected) return false; const x = 1 - Math.cbrt(1 - p); kol.value = x >= 1 ? 50 : 50 + 12 * Math.sin(x * 2 * Math.PI); boya(); });
+    kol.addEventListener('pointerdown', () => { dokundu = true; });
     kol.addEventListener('input', () => { dokundu = true; boya(); });
-    let sira = 0;
-    kutu.addEventListener('click', (o) => { const b = o.target.closest('[data-h]'); if (!b) return; dokundu = true; const n = ++sira, oyna = sec(+b.dataset.h); if (!sakin()) setTimeout(() => n === sira && oyna(), 350); });
-    const oyna = sec(0);
-    gorunce(kutu, () => setTimeout(() => sira === 0 && oyna(), 500));
+    kutu.addEventListener('click', (o) => {
+      const b = o.target.closest('button');
+      if (!b) return;
+      if (b.dataset.h) sec(+b.dataset.h); else kol.value = b.dataset.it ? +kol.value + +b.dataset.it : 50;
+      dokundu = true; boya();
+    });
+    sec(0);
+    gorunce(kutu, () => setTimeout(ipucu, 500));
+  }
+
+  function fotoKaynak() {
+    const l = Object.entries(fotograflar.kisiler).filter(([ad]) => foto(ad));
+    return l.length ? `<details class="foto-kaynak"><summary>Fotoğraf kaynakları<span class="ok" aria-hidden="true"></span></summary><p>${l.map(([ad, f]) => `${kacis(ad)}: <a href="${kacis(f.link)}" target="_blank" rel="noopener">${kacis(f.sahibi)}</a>, ${kacis(f.lisans)}`).join('. ')}.</p></details>` : '';
   }
 
   function gecenlerCiz(kutu) {
@@ -154,7 +184,7 @@
     const dar = () => matchMedia('(max-width:859px)').matches;
     const tarih = (k) => k.tarihYazi || yaz({ day: 'numeric', month: 'short', year: 'numeric' }, Date.parse(k.tarih + 'T12:00:00Z'));
     kutu.innerHTML = `<div class="ekran" data-gir><h2>Muhalefetten AK Parti’ye geçenler</h2><dl class="gec-sayi">${Object.entries(TUR).map(([t, ad]) => `<div><dd>${sayi(t)}</dd><dt>${ad.toLocaleLowerCase('tr')}</dt></div>`).join('')}</dl>
-<div class="gec-one">${g.onde.map((o, i) => { const k = bul(o.ad); return `<details${i && dar() ? '' : ' open'}><summary><h3>${kacis(o.ad)}</h3><span>${kacis(k.yer)}, ${tarih(k)}</span></summary><p><b>Eleştiri</b> ${kacis(o.elestiri.metin)} ${link(o.elestiri)}</p><p><b>Kendi açıklaması</b> ${kacis(o.yanit.metin)} ${link(o.yanit)}</p></details>`; }).join('')}</div></div>
+<div class="gec-one">${g.onde.map((o, i) => { const k = bul(o.ad); return `<details${i && dar() ? '' : ' open'}><summary>${portre(o.ad)}<div><h3>${kacis(o.ad)}</h3><span>${kacis(k.yer)}, ${tarih(k)}</span></div></summary><p><b>Eleştiri</b> ${kacis(o.elestiri.metin)} ${link(o.elestiri)}</p><p><b>Kendi açıklaması</b> ${kacis(o.yanit.metin)} ${link(o.yanit)}</p></details>`; }).join('')}</div>${fotoKaynak()}</div>
 <div class="ekran gec-liste"><div class="gec-ust"><h2>Tam liste</h2><input type="search" placeholder="Ad veya yer ara" aria-label="Ad veya yer ara" autocomplete="off"></div><div class="secim-dugme" role="group" aria-label="Görev">${[['', 'Hepsi'], ...Object.entries(TUR)].map(([t, ad]) => `<button type="button" data-t="${t}">${ad}</button>`).join('')}</div><ol></ol><div class="gec-alt"><button type="button" data-git-sayfa="-1">Önceki</button><span aria-live="polite"></span><button type="button" data-git-sayfa="1">Sonraki</button></div><p class="dip">Haberlerde adı geçenler. Eksik olabilir, özellikle meclis üyelerinde. YENİ Parti’ye geçenler muhalefette kaldığı için listede yok. Son kontrol ${yaz({ day: 'numeric', month: 'long', year: 'numeric' }, Date.parse(g.sonKontrol + 'T12:00:00Z'))}.</p></div>`;
     const $ = (q) => kutu.querySelector(q), ol = $('ol'), duz = (x) => x.toLocaleLowerCase('tr');
     let tur = '', sayfa = 0;
@@ -162,7 +192,7 @@
       const ara = duz($('input').value.trim()), adet = dar() ? (innerHeight < 760 ? 3 : 4) : innerHeight < 760 ? 8 : 12;
       const l = g.kisiler.filter((k) => (!tur || k.tur === tur) && (!ara || duz(k.ad + ' ' + k.yer + ' ' + k.onceki).includes(ara))), son = Math.max(0, Math.ceil(l.length / adet) - 1);
       sayfa = Math.min(son, Math.max(0, sayfa));
-      ol.innerHTML = l.slice(sayfa * adet, (sayfa + 1) * adet).map((k) => { const a = g.kaynaklar[k.kaynak]; return `<li><strong>${kacis(k.ad)}</strong><span class="tar">${tarih(k)}</span><span>${kacis(k.yer)}, ${TUR[k.tur].toLocaleLowerCase('tr')}${k.vekil ? ' vekili' : ''}</span><span class="nereden">${kacis(k.onceki)}, ${link(a, a.ad)}</span></li>`; }).join('') || '<li>Bu aramada kimse yok.</li>';
+      ol.innerHTML = l.slice(sayfa * adet, (sayfa + 1) * adet).map((k) => { const a = g.kaynaklar[k.kaynak]; return `<li>${portre(k.ad)}<strong>${kacis(k.ad)}</strong><span class="tar">${tarih(k)}</span><span>${kacis(k.yer)}, ${TUR[k.tur].toLocaleLowerCase('tr')}${k.vekil ? ' vekili' : ''}</span><span class="nereden">${kacis(k.onceki)}, ${link(a, a.ad)}</span></li>`; }).join('') || '<li>Bu aramada kimse yok.</li>';
       $('.gec-alt span').textContent = `${l.length} kişi, sayfa ${sayfa + 1}/${son + 1}`;
       $('[data-git-sayfa="-1"]').disabled = sayfa === 0; $('[data-git-sayfa="1"]').disabled = sayfa === son;
       kutu.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === tur));
@@ -250,7 +280,7 @@
     const gc = s.querySelector('[data-gecenler]');
     if (gc) gecenlerCiz(gc);
     const y = s.querySelector('[data-yaris]');
-    if (y && window.yarisKur) window.yarisKur(y, ikili);
+    if (y && window.yarisKur) window.yarisKur(y, { ...ikili, foto });
     const { acilis, kapanis, yayin, ikinci } = secim, tarih = (t) => gunAy(t) + ', ' + saatYaz(t), gs = (t) => gunAdi(t) + ' ' + saatYaz(t);
     const onceki18 = acilis - 14 * SAAT, uzun = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
     degerYaz({
@@ -343,8 +373,8 @@
   async function basla() {
     const adlar = ['genel', 'son10', 'son5', 'son1', 'secim', 'sonuc'];
     try {
-      const [a, k, i, o, kz, gc, ...s] = await Promise.all([getir('veri/ayar.json', 'json'), getir('veri/anketler.json', 'json'), getir('veri/ikili-anketler.json', 'json'), getir('veri/olaylar.json', 'json'), getir('veri/kararsizlar.json', 'json'), getir('veri/gecenler.json', 'json'), ...adlar.map((x) => getir(`asamalar/${x}.html`, 'text'))]);
-      ayar = a; anketler = k; ikili = { ...i, ...o }; kararsizlar = kz; gecenler = gc; sayfalar = Object.fromEntries(adlar.map((x, n) => [x, s[n]]));
+      const [a, k, i, o, kz, gc, ft, ...s] = await Promise.all([getir('veri/ayar.json', 'json'), getir('veri/anketler.json', 'json'), getir('veri/ikili-anketler.json', 'json'), getir('veri/olaylar.json', 'json'), getir('veri/kararsizlar.json', 'json'), getir('veri/gecenler.json', 'json'), getir('veri/fotograflar.json', 'json'), ...adlar.map((x) => getir(`asamalar/${x}.html`, 'text'))]);
+      ayar = a; anketler = k; ikili = { ...i, ...o }; kararsizlar = kz; gecenler = gc; fotograflar = ft; sayfalar = Object.fromEntries(adlar.map((x, n) => [x, s[n]]));
     } catch (e) {
       console.error(e);
       el('sayfa').innerHTML = '<div class="bekle"><h1>Sayfa açılamadı</h1><p>Sayfayı yenileyip yeniden dene.</p></div>';
