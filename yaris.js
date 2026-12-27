@@ -30,8 +30,8 @@ window.yarisKur = (kutu, veri) => {
 <div class="tam-ust"><p><span>Seçime </span><strong data-v="kisa"></strong></p><button type="button" data-kaynak hidden>Kaynaklar</button><button type="button" data-kapat>Kapat</button></div>
 <div class="sahne" data-kip="secim">
   <svg aria-hidden="true" data-nehir><rect data-sag width="100%" height="100%"/><path data-sol/><g data-gecmis></g><line data-orta stroke="#fff" stroke-width="1.5" stroke-dasharray="3 7" opacity=".7"/><path data-sinir fill="none" stroke="#fff" stroke-width="3"/><circle data-uc r="8" fill="#fff"/></svg>
-  <div class="secim">${['a', 'b'].map((k) => `<div class="yan ${k}"><p class="taraf-ad">${TARAF_AD[k]}</p><p class="on" data-on="${k}"></p><p class="soyad" data-soyad="${k}"></p><p class="bilgi" data-bilgi="${k}"></p><p class="kars" data-kars="${k}"></p><div class="diger" role="group" aria-label="${TARAF_AD[k]} adayı">${sirali.filter((a) => a.taraf === TARAF[k]).map((a) => `<button type="button" data-taraf="${k}" data-aday="${a.id}">${kacis(a.kisa)} <span></span></button>`).join('')}</div></div>`).join('')}
-    <p class="son-anket" data-son></p><button type="button" class="basla" data-basla>Başlat</button></div>
+  <div class="secim">${['a', 'b'].map((k) => `<div class="yan ${k}"><p class="taraf-ad">${TARAF_AD[k]}</p><p class="on" data-on="${k}"></p><p class="soyad" data-soyad="${k}"></p><div class="sonuc"><p class="kars" data-kars="${k}"></p><p class="fark" data-fark="${k}"></p></div><p class="bilgi" data-bilgi="${k}"></p><div class="diger" role="group" aria-label="${TARAF_AD[k]} adayı">${sirali.filter((a) => a.taraf === TARAF[k]).map((a) => `<button type="button" data-taraf="${k}" data-aday="${a.id}">${kacis(a.kisa)} <span></span></button>`).join('')}</div></div>`).join('')}
+    <p class="son-anket" data-son></p><button type="button" class="basla" data-basla>Yarışı başlat</button></div>
   <div class="yaris-ust" inert><p class="ay" data-ay></p>${['a', 'b'].map((k) => `<div class="yan ${k}" data-yan="${k}"><p class="ad" data-ad="${k}"></p><p class="oran" data-oran="${k}"></p><p class="durum" data-durumu="${k}"></p></div>`).join('')}</div>
   <div class="kumanda" inert><p class="olay" data-manset></p><button type="button" class="oynat" data-oynat aria-label="Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg></button><input type="range" data-kaydir min="0" step="0.01" aria-label="Dönem"><span class="sec"><select data-firma aria-label="Anket firması"></select></span><button type="button" class="degis" data-degistir>Adayları değiştir</button></div>
 </div>
@@ -82,9 +82,13 @@ window.yarisKur = (kutu, veri) => {
       $(`[data-on=${k}]`).textContent = x.ad.slice(0, -x.kisa.length).trim();
       $(`[data-soyad=${k}]`).textContent = x.kisa;
       $(`[data-soyad=${k}]`).classList.toggle('uzun', x.kisa.length > 9);
-      $(`[data-bilgi=${k}]`).textContent = x.bilgi;
+      const nokta = x.bilgi.indexOf('. ') + 1 || x.bilgi.length; // ilk cümle görevi, kalanı adaylık durumunu anlatır
+      $(`[data-bilgi=${k}]`).innerHTML = `<strong>${kacis(x.bilgi.slice(0, nokta).replace(/\.$/, ''))}</strong><span>${kacis(x.bilgi.slice(nokta).trim())}</span>`;
       $(`[data-ad=${k}]`).textContent = x.kisa;
-      $(`[data-kars=${k}]`).textContent = '%' + sayi(k === 'a' ? oranA : 100 - oranA);
+      const oran = k === 'a' ? oranA : 100 - oranA, kars = $(`[data-kars=${k}]`), yeniOran = '%' + sayi(oran);
+      if (kars.textContent !== yeniOran) { kars.textContent = yeniOran; kars.classList.remove('yeni'); void kars.offsetWidth; kars.classList.add('yeni'); }
+      kars.parentElement.classList.toggle('onde', oran > 50);
+      $(`[data-fark=${k}]`).textContent = oran > 50 ? `${sayi(2 * oran - 100)} puan önde` : oran === 50 ? 'Başa baş' : `${sayi(100 - 2 * oran)} puan geride`;
       kutu.querySelectorAll(`[data-taraf=${k}]`).forEach((b) => {
         const id = b.dataset.aday, yok = !cift(id, diger).length;
         b.setAttribute('aria-pressed', id === x.id);
