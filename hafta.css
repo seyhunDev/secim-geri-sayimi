@@ -7,8 +7,8 @@
 .film p{margin:0;word-spacing:.09em}
 .film-acik{overflow:hidden}
 .film-acik .muzik{z-index:120}
-.film-acik .muzik-ekran.filmde{position:fixed;top:auto!important;bottom:max(16px,env(safe-area-inset-bottom));z-index:120}
-.film-acik:has(.filmde) .film{--d:236px}
+
+
 @media (min-width:701px){.film-acik .muzik{right:auto;left:var(--fk,max(clamp(20px,5vw,84px),env(safe-area-inset-left)))}}
 .f-ust-cubuk{position:absolute;inset:0 0 auto;z-index:3;padding:calc(12px + env(safe-area-inset-top)) var(--k) 0}
 .f-cizgi{display:flex;gap:6px;margin:0 -3px}
@@ -32,7 +32,7 @@
 @keyframes f-kelime{from{transform:translateY(125%) rotate(5deg)}to{transform:none}}
 .f-kaynak{position:absolute;left:var(--k);bottom:calc(28px + env(safe-area-inset-bottom));max-width:min(60ch,calc(100% - 2*var(--k)));font-size:16px;line-height:1.4;animation:f-belir .5s .9s both}
 .f-kaynak a{color:inherit}
-.film-acik:has(.filmde) .f-kaynak{bottom:calc(100px + env(safe-area-inset-bottom));max-width:min(60ch,calc(100% - 2*var(--k) - 220px))}
+
 @keyframes f-belir{from{opacity:0}to{opacity:1}}
 .f-baslik{font-size:clamp(28px,min(6.4cqw,11cqh),88px);line-height:1.04;font-weight:750;letter-spacing:-.03em;text-wrap:balance}
 .f-dev{font-weight:800;letter-spacing:-.065em;line-height:.82;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -97,10 +97,10 @@
 .f-karar .f-dev{font-size:min(34cqw,24cqh)}.f-nokta{width:min(80cqw,44cqh)}
 .f-kaynak{font-size:15px;left:var(--k);max-width:calc(100% - 2*var(--k))}
 .film{--d:120px}.f-kaynak{bottom:calc(72px + env(safe-area-inset-bottom))}
-.film-acik:has(.filmde) .f-kaynak{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100% - 216px - 2*var(--k) + 4px)}
+
 }
-@media (min-width:701px){.film{--d:128px}.f-kaynak{bottom:calc(76px + env(safe-area-inset-bottom))}.film-acik:has(.filmde) .f-kaynak{bottom:calc(76px + env(safe-area-inset-bottom))}}
-@media (max-height:520px){.film{--d:64px!important}.f-ic{top:64px}.f-kaynak{bottom:20px!important;left:calc(var(--k) + 180px)}.film-acik:has(.filmde) .f-ic{right:calc(var(--k) + 200px)}.film-acik:has(.filmde) .f-kaynak{max-width:calc(100% - 2*var(--k) - 390px);bottom:12px!important;font-size:14px}}
+@media (min-width:701px){.film{--d:128px}.f-kaynak{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media (max-height:520px){.film{--d:64px!important}.f-ic{top:64px}.f-kaynak{bottom:20px!important;left:calc(var(--k) + 180px)}}
 @media (prefers-reduced-motion:reduce){.film *{animation-duration:.01s!important;animation-delay:0s!important}}
 .film-ac .kisa{display:none}
 @media (max-width:700px){.film-ac{margin-top:12px;padding:0 14px 0 12px}.film-ac .uzun{display:none}.film-ac .kisa{display:inline}}

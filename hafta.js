@@ -83,7 +83,7 @@
     film = document.createElement('div');
     film.className = 'film'; film.setAttribute('role', 'dialog'); film.setAttribute('aria-modal', 'true'); film.setAttribute('aria-label', 'Haftanın özeti');
     film.innerHTML = `<div class="f-sahne"></div><div class="f-ust-cubuk"><div class="f-cizgi">${liste.map((_, i) => `<button type="button" aria-label="Bölüm ${i + 1}"></button>`).join('')}</div><div class="f-kumanda"><button type="button" data-dur>Durdur</button><button type="button" data-cik>Kapat</button></div></div>`;
-    disarida = [...document.body.children].filter((e) => !e.inert && !e.matches('.muzik,.muzik-ekran,script'));
+    disarida = [...document.body.children].filter((e) => !e.inert && !e.matches('.muzik,script'));
     disarida.forEach((e) => { e.inert = true; });
     document.body.append(film); document.documentElement.classList.add('film-acik');
     film.addEventListener('click', tikla); document.addEventListener('keydown', tus);

@@ -1,96 +1,50 @@
-// Arka plan müziği (yalnız deneme sayfası). İlk dokunuşta kısık başlar, yavaşça yükselir, tek düğmeyle kapanır.
-// veri/ayar.json > muzik: { "youtube": "video kimliği" } ya da { "dosya": "muzik/parca.mp3" }, ayrıca "ses" (0-100) ve "yukselme" (sn).
-// YouTube oynatıcısı görünür yerde başlamalı (en az 200x200, üstü örtülmez). Bulunulan ekrana konur, sayfayla birlikte kayar. Ses dosyasında yalnız düğme görünür.
+// Arka plan müziği (yalnız deneme). İlk dokunuşta kısık başlar, yavaşça yükselir, tek düğmeyle kapanır.
+// veri/ayar.json > muzik: { "dosya": "muzik/umut.mp3", "ses": 0-100, "yukselme": sn, "dongu": [baş, son] }
+// "dongu" dosyanın dikişsiz dönen aralığıdır; yazılmazsa dosya baştan sona döner. Dosyanın kullanım hakkı alınmış olmalı.
 (async () => {
   const kok = document.documentElement.dataset.kok || './';
   const m = (await (await fetch(kok + 'veri/ayar.json')).json()).muzik;
-  const yt = m && /^[\w-]{11}$/.test(m.youtube || '') ? m.youtube : '', dosya = m && /^muzik\/[\w-]+\.(mp3|m4a|ogg)$/.test(m.dosya || '') ? kok + m.dosya : '';
-  if (!yt && !dosya) return;
-  const hedef = Math.min(100, m.ses ?? 35), sure = (m.yukselme ?? 12) * 1000, YT = 'https://www.youtube-nocookie.com';
+  const Ses = window.AudioContext || window.webkitAudioContext;
+  if (!Ses || !m || !/^muzik\/[\w-]+\.(mp3|m4a|ogg)$/.test(m.dosya || '')) return;
+  const hedef = Math.min(100, m.ses ?? 35) / 100, sure = m.yukselme ?? 12;
   const oku = () => { try { return localStorage.getItem('secim.muzik') !== 'kapali'; } catch { return true; } };
   const yaz = (v) => { try { localStorage.setItem('secim.muzik', v ? 'acik' : 'kapali'); } catch { /* depolama kapalı olabilir */ } };
 
   const kutu = document.createElement('div');
   kutu.className = 'muzik';
-  kutu.innerHTML = '<button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg><span>Müziği aç</span></button>';
-  const ekran = document.createElement('div');
-  ekran.className = 'muzik-ekran'; ekran.hidden = true;
-  document.body.append(ekran, kutu);
+  kutu.innerHTML = '<button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="cizik" d="M4 3 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Müziği aç</span></button>';
+  document.body.append(kutu);
   const dugme = kutu.querySelector('button'), yazi = dugme.querySelector('span');
-  let calar, cerceve, hazir = false, acik = false, ara = false, sayac, dinle;
+  let c, kol, hazirlik, acik = false, dur;
 
-  const komut = (func, ...args) => cerceve?.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), YT);
-  const ses = (v) => { if (calar) calar.volume = v / 100; else komut('setVolume', Math.round(v)); };
-  function yuksel() {
-    clearInterval(sayac);
-    const t0 = Date.now();
-    ses(0);
-    sayac = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / sure); ses(hedef * p * p); if (p === 1) clearInterval(sayac); }, 200);
+  // Ses tarayıcının ses motorundan geçer: iPhone'da da yavaşça yükselir, dönüşte boşluk olmaz
+  function kur() {
+    c = new Ses(); kol = c.createGain(); kol.gain.value = 0; kol.connect(c.destination);
+    return fetch(kok + m.dosya).then((y) => { if (!y.ok) throw new Error('müzik ' + y.status); return y.arrayBuffer(); }).then((b) => new Promise((ok, hata) => c.decodeAudioData(b, ok, hata))).then((b) => {
+      const s = c.createBufferSource(), [bas, son] = m.dongu || [0, 0];
+      s.buffer = b; s.loop = true; s.loopStart = bas; s.loopEnd = son; s.connect(kol); s.start(0, bas);
+    });
   }
-  let filmde = false;
-  const gorunur = () => { const k = ekran.getBoundingClientRect(); return !ekran.hidden && k.bottom > 0 && k.top < innerHeight; };
-  function yerlestir() {
-    ekran.hidden = false;
-    if (filmde) { ekran.classList.add('filmde'); return; }
-    if (ekran.style.top && gorunur()) return;
-    ekran.style.top = `${scrollY + innerHeight - 200 - (innerWidth > 700 ? 72 : 16)}px`;
+  function git(v, sn) {
+    const t = c.currentTime, g = kol.gain, su = g.value;
+    g.cancelScheduledValues(t); g.setValueAtTime(su, t); g.linearRampToValueAtTime(v, t + sn);
   }
-  function cal() {
-    if (dosya) {
-      calar ||= Object.assign(new Audio(dosya), { loop: true });
-      calar.volume = 0;
-      calar.play().then(yuksel, kapat);
-      return;
-    }
-    yerlestir();
-    if (cerceve) { komut('playVideo'); yuksel(); return; }
-    cerceve = document.createElement('iframe');
-    Object.assign(cerceve, { title: 'Müzik, YouTube', allow: 'autoplay; encrypted-media', referrerPolicy: 'strict-origin-when-cross-origin', width: 200, height: 200 });
-    cerceve.src = `${YT}/embed/${yt}?enablejsapi=1&playsinline=1&rel=0&loop=1&playlist=${yt}&origin=${encodeURIComponent(location.origin)}`;
-    cerceve.addEventListener('load', () => { clearInterval(dinle); dinle = setInterval(() => (hazir ? clearInterval(dinle) : cerceve.contentWindow.postMessage('{"event":"listening","id":"muzik"}', YT)), 250); });
-    ekran.append(cerceve);
-  }
-  addEventListener('message', (e) => {
-    if (e.origin !== YT || e.source !== cerceve?.contentWindow || hazir) return;
-    let d; try { d = JSON.parse(e.data); } catch { return; }
-    if (d.event !== 'onReady' && d.event !== 'initialDelivery') return;
-    hazir = true;
-    if (acik && !ara) { ses(0); komut('playVideo'); yuksel(); }
-  });
-  function sus() { clearInterval(sayac); if (calar) calar.pause(); else if (hazir) komut('pauseVideo'); }
   const boya = () => { dugme.setAttribute('aria-pressed', acik); yazi.textContent = acik ? 'Müziği kapat' : 'Müziği aç'; };
-  function ac() { acik = true; boya(); if (!ara) cal(); }
-  function kapat() { acik = false; sus(); ekran.hidden = true; boya(); }
+  const cal = () => { if (acik && !document.hidden) { git(hedef * 0.3, sure * 0.55); kol.gain.linearRampToValueAtTime(hedef, c.currentTime + sure); } };
+  function ac() {
+    acik = true; boya(); clearTimeout(dur);
+    hazirlik ||= kur();
+    c.resume();
+    hazirlik.then(cal, () => { hazirlik = null; acik = false; boya(); });
+  }
+  function sus() { git(0, 0.6); clearTimeout(dur); dur = setTimeout(() => c.suspend(), 700); }
+  function kapat() { acik = false; boya(); sus(); }
   dugme.addEventListener('click', () => { birak(); if (acik) kapat(); else ac(); yaz(acik); });
 
   // Tarayıcılar sesi ancak ilk tıklama, dokunma ya da tuştan sonra açar
   const OLAY = ['click', 'touchend', 'keydown'];
-  // YouTube penceresi kullanılan listeyi ya da düğmeyi örtmesin: kendiliğinden yalnız açılış ekranında ve film açılınca başlar
-  const yeriVar = () => { const h = document.querySelector('#sayfa header'); return !!dosya || filmde || !!h && h.getBoundingClientRect().bottom > innerHeight * 0.6; };
-  const ilk = (e) => { if (e.target instanceof Node && kutu.contains(e.target) || navigator.userActivation && !navigator.userActivation.hasBeenActive || !yeriVar()) return; birak(); ac(); };
+  const ilk = (e) => { if (e.target instanceof Node && kutu.contains(e.target) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; birak(); ac(); };
   function birak() { OLAY.forEach((o) => removeEventListener(o, ilk)); }
   if (oku()) OLAY.forEach((o) => addEventListener(o, ilk));
-  // Tam ekran yarış oynatıcıyı örtecekse müzik susar, dönünce sürer. Ses dosyası sekme gizlenince de susar.
-  function duraklat(v) { if (ara === v) return; ara = v; if (!acik) return; if (v) sus(); else cal(); }
-  let gizli = false, ortulu = false, bekle;
-  document.addEventListener('visibilitychange', () => { gizli = !!dosya && document.hidden; duraklat(gizli || ortulu); });
-  // Başladığı bölümü örtmesin: ekrandan çıkınca açılış ekranındaki yerine taşınır, geri dönünce liste ya da yazı açıktadır
-  new IntersectionObserver((l) => {
-    const h = document.querySelector('#sayfa header');
-    if (l.at(-1).isIntersecting || ekran.hidden || filmde || !h) return;
-    const alt = h.getBoundingClientRect().bottom + scrollY;
-    ekran.style.top = `${Math.min(alt, innerHeight) - 200 - (innerWidth > 700 ? 72 : 16)}px`;
-  }).observe(ekran);
-  // Haftanın özeti açıkken oynatıcı görünüyorsa filmin üstünde, köşede durur
-  document.addEventListener('film', (e) => {
-    filmde = e.detail;
-    if (filmde) ekran.classList.toggle('filmde', acik && gorunur());
-    else if (ekran.classList.contains('filmde')) { ekran.classList.remove('filmde'); if (acik) yerlestir(); }
-  });
-  document.addEventListener('yaristam', (e) => { 
-    clearTimeout(bekle);
-    // Yarış kapanınca sayfa yerine otursun, oynatıcı ondan sonra görünür yere konsun
-    if (!e.detail) bekle = setTimeout(() => { ortulu = false; duraklat(gizli); }, 700);
-    else { ortulu = !dosya && (!acik || gorunur()); duraklat(gizli || ortulu); }
-  });
+  document.addEventListener('visibilitychange', () => { if (!acik || !c) return; if (document.hidden) sus(); else { clearTimeout(dur); c.resume(); hazirlik.then(() => acik && git(hedef, 2)); } });
 })();

@@ -44,7 +44,7 @@
     film = document.createElement('div');
     film.className = 'film kazan'; film.setAttribute('role', 'dialog'); film.setAttribute('aria-modal', 'true'); film.setAttribute('aria-label', 'Son anketlerde kazanan');
     film.innerHTML = '<div class="f-sahne" aria-live="polite"></div><div class="f-ust-cubuk"><div class="f-kumanda"><button type="button" data-yine>Yeniden</button><button type="button" data-cik>Kapat</button></div></div>';
-    disarida = [...document.body.children].filter((e) => !e.inert && !e.matches('.muzik,.muzik-ekran,script'));
+    disarida = [...document.body.children].filter((e) => !e.inert && !e.matches('.muzik,script'));
     disarida.forEach((e) => { e.inert = true; });
     document.body.append(film); document.documentElement.classList.add('film-acik');
     document.dispatchEvent(new CustomEvent('film', { detail: true }));
