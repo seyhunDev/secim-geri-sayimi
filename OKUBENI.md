@@ -24,3 +24,6 @@ Seçim tarihi, 6271 sayılı Kanun'un 3. maddesindeki normal seçim günüdür (
 ## Fotoğraflar
 - `veri/fotograflar.json`: anahtar kişinin tam adı, değer `dosya` (`foto/ad-soyad.jpg`), `sahibi`, `lisans`, `link`, isteğe bağlı `odak`. Dosyayı aynı adla değiştirmek fotoğrafı değiştirir, kaydı silmek baş harflere döndürür.
 - Yönetim ekranı bu kaydı yazacak. Yalnız kullanım izni olan fotoğraflar eklenmeli.
+
+## Müzik (yalnız deneme)
+- `veri/ayar.json` içinde `muzik`. `youtube` ile 200x200 oynatıcı başladığı ekranda görünür, sayfayla kayar (YouTube kuralı). Kullanım hakkı alınmış bir dosya `muzik/` klasörüne konup `dosya` ile verilirse yalnız düğme görünür.

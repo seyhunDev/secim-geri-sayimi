@@ -47,11 +47,13 @@ window.yarisKur = (kutu, veri) => {
     if (tam) return;
     tam = true;
     kutu.classList.add('tam');
+    document.dispatchEvent(new CustomEvent('yaristam', { detail: true }));
     for (let e = kutu; e !== document.body; e = e.parentElement) for (const k of e.parentElement.children) if (k !== e && !k.inert) { k.inert = true; disarida.push(k); }
     kutu.requestFullscreen?.({ navigationUI: 'hide' }).then(() => { if (!tam) document.exitFullscreen(); }, () => {});
     olc(); if (donemler.length) gecmisKur(); ciz();
   }
   function tamBirak() {
+    if (tam) document.dispatchEvent(new CustomEvent('yaristam', { detail: false }));
     tam = false; oynuyor = false; cancelAnimationFrame(kare);
     disarida.forEach((k) => { k.inert = false; }); disarida = [];
     document.removeEventListener('fullscreenchange', tamDegisti); document.removeEventListener('keydown', tamTus);
@@ -61,10 +63,15 @@ window.yarisKur = (kutu, veri) => {
     const yaris = sahne.dataset.kip === 'yaris';
     tamBirak(); dinle();
     if (document.fullscreenElement === kutu) document.exitFullscreen();
+    // Katman sayfa akışına dönerken tarayıcı eski bölüme yeniden oturmasın
+    const kok = document.documentElement, otur = kok.classList.contains('otur');
+    kok.classList.remove('otur');
     kutu.scrollTop = 0; kutu.classList.remove('tam');
     if (yaris) { acilis = 1; t = Math.round(t); } else acilis = 0;
     olc(); if (donemler.length) gecmisKur(); ciz(); dugme();
-    sahne.scrollIntoView({ block: 'start' });
+    const yerine = () => sahne.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const son = performance.now() + 300;
+    (function tut() { if (tam) return; yerine(); if (performance.now() < son) requestAnimationFrame(tut); else if (otur) kok.classList.add('otur'); })();
     $(yaris ? '[data-oynat]' : '[data-basla]').focus({ preventScroll: true });
   }
   let gercek = false;
