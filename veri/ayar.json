@@ -1,6 +1,6 @@
 {
   "denemeYayini": true,
-  "sonuclarOrnek": true,
+  "sonucBagli": false,
   "secim": {
     "gun": "2028-05-07",
     "acilis": "08:00",

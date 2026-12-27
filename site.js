@@ -67,7 +67,7 @@
       const oran = partiler.filter((p) => a.oranlar[p] != null).map((p) => [p, yuzde(a.oranlar[p])]);
       const diger = 100 - Object.values(a.oranlar).reduce((x, y) => x + y, 0);
       const link = /^https:\/\//.test(a.link) ? `<a href="${kacis(a.link)}" target="_blank" rel="noopener" style="color:#1536b5;font-size:15px;display:inline-flex;align-items:center;min-height:44px">Kaynağı aç: ${kacis(a.kaynak)}</a>` : '';
-      return `<details${i ? '' : ' open'} style="border-top:1px solid #0a133326"><summary style="min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-size:17px;list-style:none"><strong style="font-weight:650">${kacis(a.firma)}</strong><span style="font-size:15px;display:flex;align-items:center;gap:12px">${kacis(a.tarih)}<span class="ok" aria-hidden="true"></span></span></summary><div style="padding:2px 0 20px"><div style="display:flex;flex-wrap:wrap;gap:8px 32px">${tablo([...oran, ['Diğer partiler', yuzde(diger)]])}${tablo([['Görüşülen', a.kisi + ' kişi'], ['Kapsam', a.kapsam], ['Yöntem', a.yontem], ['Hata payı', a.hataPayi]])}</div>${link}</div></details>`;
+      return `<details style="border-top:1px solid #0a133326"><summary style="min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-size:17px;list-style:none"><strong style="font-weight:650">${kacis(a.firma)}</strong><span style="font-size:15px;display:flex;align-items:center;gap:12px">${kacis(a.tarih)}<span class="ok" aria-hidden="true"></span></span></summary><div style="padding:2px 0 20px"><div style="display:flex;flex-wrap:wrap;gap:8px 32px">${tablo([...oran, ['Diğer partiler', yuzde(diger)]])}${tablo([['Görüşülen', a.kisi + ' kişi'], ['Kapsam', a.kapsam], ['Yöntem', a.yontem], ['Hata payı', a.hataPayi]])}</div>${link}</div></details>`;
     }).join('');
     kutu.innerHTML = satir + '<div>' + ayrinti + '</div>';
   }
@@ -78,9 +78,9 @@
     // 100 nokta, 100 seçmen: ilk anketteki her grup kendi sayısı kadar nokta alır
     const nokta = TUR.flatMap(([k]) => Array(Math.round(ilk[k] || 0)).fill(k)), n = nokta.length;
     const adlar = (a) => TUR.filter(([k]) => a[k] != null).map(([k, ad]) => `<span class="${k}">${ad} ${yuzde(a[k])}</span>`).join('');
-    kutu.innerHTML = `<div><div class="ozet"><h2>Kararsızlar sonucu değiştirebilir</h2><p class="buyuk">${yuzde(toplam(ilk))}</p><p>Her 100 seçmenden ${n}’si bir parti tercihi belirtmedi. Yarıştaki oranlar bu kişiler çıkarıldıktan sonra hesaplanır.</p></div>
+    kutu.innerHTML = `<div class="ekran iki"><div class="ozet"><h2>Kararsızlar sonucu değiştirebilir</h2><p class="buyuk">${yuzde(toplam(ilk))}</p><p>Her 100 seçmenden ${n}’si bir parti tercihi belirtmedi. Yarıştaki oranlar bu kişiler çıkarıldıktan sonra hesaplanır.</p></div>
 <div class="yuz"><div class="noktalar" role="img" aria-label="100 seçmenden ${n} kişi tercih belirtmedi">${Array.from({ length: 100 }, (_, i) => `<i class="${nokta[i] || ''}"></i>`).join('')}</div><p class="turler">${adlar(ilk)}</p></div>
-<ul>${l.map((a) => `<li><span><strong>${kacis(a.firma)}</strong> ${kacis(a.tarih)}, ${kacis(a.kisi)} kişi. ${kacis(a.soru)}. <a href="${kacis(a.link)}" target="_blank" rel="noopener">${kacis(a.kaynak)}</a></span><strong class="top">${yuzde(toplam(a))}</strong><span class="cubuk" aria-hidden="true">${TUR.map(([k]) => (a[k] ? `<i class="${k}" style="width:${a[k]}%"></i>` : '')).join('')}</span><span class="turler">${adlar(a)}</span></li>`).join('')}</ul></div>`;
+</div><div class="ekran"><h2>Anketlere göre kararsızlar</h2><ul>${l.map((a) => `<li><span><strong>${kacis(a.firma)}</strong> ${kacis(a.tarih)}, ${kacis(a.kisi)} kişi. ${kacis(a.soru)}. <a href="${kacis(a.link)}" target="_blank" rel="noopener">${kacis(a.kaynak)}</a></span><strong class="top">${yuzde(toplam(a))}</strong><span class="cubuk" aria-hidden="true">${TUR.map(([k]) => (a[k] ? `<i class="${k}" style="width:${a[k]}%"></i>` : '')).join('')}</span><span class="turler">${adlar(a)}</span></li>`).join('')}</ul></div>`;
   }
 
   function hazirlikCiz(kutu, asama) {
@@ -114,7 +114,7 @@
   function sayfaCiz(asama) {
     const s = el('sayfa');
     gozcu?.disconnect();
-    if (asama === 'sonuc' && ayar.sonuclarOrnek && !deneme) {
+    if (asama === 'sonuc' && !ayar.sonucBagli && !deneme) {
       s.innerHTML = '<div class="bekle"><h1>Sonuçlar bekleniyor</h1><p>Resmî sonuç bağlantısı kurulunca sonuçlar burada görünecek.</p></div>';
       document.body.style.background = '#fff';
       return;
@@ -173,7 +173,7 @@
 
   function panelCiz() {
     const p = el('panel'), alt = el('alt');
-    if (alt) alt.innerHTML = !deneme && ayar.denemeYayini ? '<div><span>Seçim tarihi örnektir.</span><a data-git="deneme" href="deneme/">Deneme sayfası</a></div>' : '';
+    if (alt) alt.innerHTML = !deneme && ayar.denemeYayini ? '<div><span></span><a data-git="deneme" href="deneme/">Deneme sayfası</a></div>' : '';
     if (!deneme) { p.className = ''; p.innerHTML = ''; return; }
     const d = ayar.secimDeneme, asama = donem === 'kapandi' ? 'secim' : donem;
     const acikti = p.querySelector('details')?.open;
@@ -237,6 +237,8 @@
     const d = oku('donem', 'genel');
     donem = DONEMLER.some(([x]) => x === d) ? d : 'genel';
     olaylar(); kipKur(deneme); setInterval(tik, 250);
+    // Bölümler yerleşmeden açılırsa tarayıcı boş sayfanın sonuna tutunur
+    requestAnimationFrame(() => document.documentElement.classList.add('otur'));
   }
   basla();
 })();

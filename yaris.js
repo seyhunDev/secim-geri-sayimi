@@ -17,25 +17,25 @@ window.yarisKur = (kutu, veri) => {
   // İkilinin en yeni anketi ve x'in oradaki oranı. Gösterilen bütün sonuçlar buna dayanır.
   const sonAnket = (x, y) => cift(x, y).reduce((p, q) => (!p || q.bitis > p.bitis || (q.bitis === p.bitis && p.yaklasik) ? q : p), null);
   const sonOran = (x, y) => { const k = sonAnket(x, y); return k && (k.a === x ? k.aOran : 100 - k.aOran); };
-  // Aday sırası: herkesle anketi olan ortak rakibe karşı son anketteki oran, yüksekten düşüğe
-  const ortak = veri.adaylar.find((a) => veri.adaylar.every((b) => a === b || cift(a.id, b.id).length)) || veri.adaylar[0];
+  // Sol taraf iktidar, sağ taraf muhalefet. Muhalefet, ortak rakip Erdoğan'a karşı son anketteki orana göre yüksekten düşüğe sıralanır
+  const ortak = veri.adaylar[0];
   const puan = (a) => (a === ortak ? 50 : sonOran(a.id, ortak.id) ?? 0);
   const sirali = [...veri.adaylar].sort((x, y) => puan(y) - puan(x));
-  const [ilkA, ilkB] = sirali.filter((a) => ['erdogan', 'imamoglu'].includes(a.id)); // varsayılan ikili, son ankette önde olan solda
+  const TARAF = { a: 'iktidar', b: 'muhalefet' }, TARAF_AD = { a: 'İktidar', b: 'Muhalefet' };
 
-  let taraf = { a: ilkA.id, b: ilkB.id }, firma = '', A, B, donemler = [], egim = [];
+  let taraf = { a: 'erdogan', b: 'imamoglu' }, firma = '', A, B, donemler = [], egim = [];
   let t = 0, acilis = 0, oynuyor = false, son = 0, kare = 0, gosterilen = -1, onde = null, olcu = null;
 
-  kutu.innerHTML = `<div class="duello-giris"><h2>Kim önde?</h2><p>İki aday seç. İkinci turda karşılaşsalardı kim öne geçerdi, gerçek anketlerle ay ay izle.</p></div>
+  kutu.innerHTML = `<div class="duello-giris"><h2>Kim önde?</h2><p>İktidardan ve muhalefetten birer aday seç. İkinci turda karşılaşsalardı kim öne geçerdi, gerçek anketlerle ay ay izle.</p></div>
 <div class="tam-ust"><p><span>Seçime </span><strong data-v="kisa"></strong></p><button type="button" data-kaynak hidden>Kaynaklar</button><button type="button" data-kapat>Kapat</button></div>
 <div class="sahne" data-kip="secim">
   <svg aria-hidden="true" data-nehir><rect data-sag width="100%" height="100%"/><path data-sol/><g data-gecmis></g><line data-orta stroke="#fff" stroke-width="1.5" stroke-dasharray="3 7" opacity=".7"/><path data-sinir fill="none" stroke="#fff" stroke-width="3"/><circle data-uc r="8" fill="#fff"/></svg>
-  <div class="secim">${['a', 'b'].map((k) => `<div class="yan ${k}"><p class="on" data-on="${k}"></p><p class="soyad" data-soyad="${k}"></p><p class="bilgi" data-bilgi="${k}"></p><p class="kars" data-kars="${k}"></p><div class="diger" role="group" aria-label="${k === 'a' ? 'Soldaki' : 'Sağdaki'} aday">${sirali.map((a) => `<button type="button" data-taraf="${k}" data-aday="${a.id}">${kacis(a.kisa)} <span></span></button>`).join('')}</div></div>`).join('')}
+  <div class="secim">${['a', 'b'].map((k) => `<div class="yan ${k}"><p class="taraf-ad">${TARAF_AD[k]}</p><p class="on" data-on="${k}"></p><p class="soyad" data-soyad="${k}"></p><p class="bilgi" data-bilgi="${k}"></p><p class="kars" data-kars="${k}"></p><div class="diger" role="group" aria-label="${TARAF_AD[k]} adayı">${sirali.filter((a) => a.taraf === TARAF[k]).map((a) => `<button type="button" data-taraf="${k}" data-aday="${a.id}">${kacis(a.kisa)} <span></span></button>`).join('')}</div></div>`).join('')}
     <p class="son-anket" data-son></p><button type="button" class="basla" data-basla>Başlat</button></div>
   <div class="yaris-ust" inert><p class="ay" data-ay></p>${['a', 'b'].map((k) => `<div class="yan ${k}" data-yan="${k}"><p class="ad" data-ad="${k}"></p><p class="oran" data-oran="${k}"></p><p class="durum" data-durumu="${k}"></p></div>`).join('')}</div>
   <div class="kumanda" inert><p class="olay" data-manset></p><button type="button" class="oynat" data-oynat aria-label="Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg></button><input type="range" data-kaydir min="0" step="0.01" aria-label="Dönem"><span class="sec"><select data-firma aria-label="Anket firması"></select></span><button type="button" class="degis" data-degistir>Adayları değiştir</button></div>
 </div>
-<div class="duello-alt"><div class="beri" data-beri></div><p data-olay role="status"></p><div data-olaylar></div><div data-liste></div><div data-pano></div><p class="yaris-not" data-not></p></div>`;
+<div class="duello-alt"><div class="beri" data-beri></div><details class="nasil"><summary>Oranlar nereden geliyor?<span class="ok" aria-hidden="true"></span></summary><p data-nasil></p></details><p data-olay role="status"></p><div data-olaylar></div><div data-liste></div><div data-pano></div><p class="yaris-not" data-not></p></div>`;
 
   const NOT = 'Olaylar aynı ayda yaşandığı için gösteriliyor, oy oranını değiştirdikleri kanıtlanmış değil. Varsayımsal ikinci tur yarışıdır, tahmin değildir. Sahnedeki küçük noktalar o ayın tek tek anketleridir. Her ay farklı firmalar anket yaptığı için ortalama, oylar değişmeden de oynayabilir. Henüz resmî aday yok. <a href="https://secimsayaci.com/2028-cumhurbaskani-adaylari" target="_blank" rel="noopener">Adaylık durumu</a>';
   const sahne = $('.sahne'), sol = $('[data-sol]'), sinir = $('[data-sinir]'), gecmis = $('[data-gecmis]'), uc = $('[data-uc]');
@@ -81,19 +81,21 @@ window.yarisKur = (kutu, veri) => {
     for (const [k, x, diger] of [['a', A, taraf.b], ['b', B, taraf.a]]) {
       $(`[data-on=${k}]`).textContent = x.ad.slice(0, -x.kisa.length).trim();
       $(`[data-soyad=${k}]`).textContent = x.kisa;
+      $(`[data-soyad=${k}]`).classList.toggle('uzun', x.kisa.length > 9);
       $(`[data-bilgi=${k}]`).textContent = x.bilgi;
       $(`[data-ad=${k}]`).textContent = x.kisa;
       $(`[data-kars=${k}]`).textContent = '%' + sayi(k === 'a' ? oranA : 100 - oranA);
       kutu.querySelectorAll(`[data-taraf=${k}]`).forEach((b) => {
-        const id = b.dataset.aday, yok = id !== diger && !cift(id, diger).length;
+        const id = b.dataset.aday, yok = !cift(id, diger).length;
         b.setAttribute('aria-pressed', id === x.id);
         b.disabled = yok; b.title = yok ? `${aday[diger].kisa} ile ikili anketi yok` : '';
-        b.querySelector('span').textContent = id === diger ? '' : yok ? 'anket yok' : '%' + sayi(id === x.id ? (k === 'a' ? oranA : 100 - oranA) : sonOran(id, diger));
+        b.querySelector('span').innerHTML = yok ? '<em>anket </em>yok' : '%' + sayi(id === x.id ? (k === 'a' ? oranA : 100 - oranA) : sonOran(id, diger));
       });
     }
     beriYaz();
     const l = cift(A.id, B.id), ay = l.map((k) => k.ay).sort();
-    $('[data-olay]').textContent = `${ayAdi(ay[0])} ile ${ayAdi(ay.at(-1))} arasında ${new Set(l.map((k) => k.firma)).size} firmanın ${l.length} anketi var. Oranlar, iki adayın birbirine karşı en son anketinin sonucudur. Adaylar, ${ortak.kisa} karşısındaki son oranlarına göre sıralı. Son anketler farklı firmalardan olabildiği için sıra kesin bir üstünlük göstermez.`;
+    $('[data-olay]').textContent = '';
+    $('[data-nasil]').innerHTML = `${ay[0] === ay.at(-1) ? ayAdi(ay[0]) + ' ayında' : `${ayAdi(ay[0])} ile ${ayAdi(ay.at(-1))} arasında`} ${new Set(l.map((k) => k.firma)).size} firmanın ${l.length} anketi var. Oranlar, iki adayın birbirine karşı en son anketinin sonucudur. Muhalefet adayları, ${ortak.kisa} karşısındaki son oranlarına göre sıralı. Son anketler farklı firmalardan olabildiği için sıra kesin bir üstünlük göstermez. ${kacis(veri.ikilisiz.metin)} ${kaynak(veri.ikilisiz)}`;
   }
   function kip(yeni) {
     sahne.dataset.kip = yeni;
@@ -113,9 +115,10 @@ window.yarisKur = (kutu, veri) => {
     return { son, olaylar, gun: Math.max(0, Math.round((Date.parse(b) - Date.parse(son.bitis)) / 864e5)), olculmedi: olaylar.filter((o) => o.olculmedi).map((o) => o.olculmedi) };
   }
   function beriYaz() {
+    const liste = (l) => `<ol>${l.map((o) => `<li><strong>${gunAdi(o.tarih)}</strong><span>${kacis(o.metin)}. ${kaynak(o)}</span></li>`).join('')}</ol>`;
     const { son, olaylar, gun, olculmedi } = beri(), once = gun ? `${son.yaklasik ? 'yaklaşık ' : ''}${gun} gün önce` : 'bugün';
     $('[data-son]').textContent = `Son anket ${once}`;
-    $('[data-beri]').innerHTML = `<div><h3>Son anketten bu yana</h3><p class="gun">${gun} <span>gün</span></p><p>${kacis(A.kisa)} ile ${kacis(B.kisa)} arasındaki son anket: <a href="${kacis(son.link)}" target="_blank" rel="noopener">${kacis(son.firma)}</a>, ${kacis(son.tarih)}.${son.yaklasik ? ' Kesin günü açıklanmadığı için ay sonu esas alındı.' : ''} Yeni sonuç henüz yok.</p>${olculmedi.map((m) => `<p class="olculmedi">${kacis(m)}</p>`).join('')}</div><div><h4>Bu sürede yaşananlar</h4>${olaylar.length ? `<ol>${olaylar.map((o) => `<li><strong>${gunAdi(o.tarih)}</strong><span>${kacis(o.metin)}. ${kaynak(o)}</span></li>`).join('')}</ol>` : '<p>Kayda geçen bir gelişme yok.</p>'}</div>`;
+    $('[data-beri]').innerHTML = `<div><h3>Son anketten bu yana</h3><p class="gun">${gun} <span>gün</span></p><p>${kacis(A.kisa)} ile ${kacis(B.kisa)} arasındaki son anket: <a href="${kacis(son.link)}" target="_blank" rel="noopener">${kacis(son.firma)}</a>, ${kacis(son.tarih)}.${son.yaklasik ? ' Kesin günü açıklanmadığı için ay sonu esas alındı.' : ''} Yeni sonuç henüz yok.</p>${olculmedi.map((m) => `<p class="olculmedi">${kacis(m)}</p>`).join('')}</div><div><h4>Bu sürede yaşananlar</h4>${olaylar.length ? liste(olaylar.slice(0, 3)) + (olaylar.length > 3 ? `<details><summary>${olaylar.length - 3} gelişme daha<span class="ok" aria-hidden="true"></span></summary>${liste(olaylar.slice(3))}</details>` : '') : '<p>Kayda geçen bir gelişme yok.</p>'}</div>`;
   }
 
   /* ---- veri ---- */
@@ -230,9 +233,10 @@ window.yarisKur = (kutu, veri) => {
     const e = $('[data-olay]'), it = veri.ilkTur, b = beri();
     e.setAttribute('aria-live', oynuyor ? 'off' : 'polite');
     e.textContent = `${ayAdi(d.ay)}: ${A.kisa} ile ${B.kisa} arasında yeni ikili anket sonucu yok. Sahnede son anketin sonucu duruyor: ${b.son.firma}, ${b.son.tarih}.`;
-    if (it.bitis <= b.son.bitis) { $('[data-liste]').innerHTML = ''; return; }
+    const l = [A, B].filter((x) => it.oranlar[x.id]);
+    if (it.bitis <= b.son.bitis || !l.length) { $('[data-liste]').innerHTML = ''; return; }
     const satir = (x) => { const [o, s] = it.oranlar[x.id]; return `<tr><th scope="row">${kacis(x.kisa)}</th><td>%${sayi(o)}</td><td>%${sayi(s)}</td><td>${s < o ? '−' : '+'}${sayi(s - o)}</td></tr>`; };
-    $('[data-liste]').innerHTML = `<h3>Bu arada yapılan ilk tur anketi</h3><table class="yaris-tablo"><thead><tr><th scope="col">Aday</th><th scope="col">${it.onceki}</th><th scope="col">${it.simdi}</th><th scope="col">Değişim</th></tr></thead><tbody>${satir(A)}${satir(B)}</tbody></table><p class="yaris-not">${kacis(it.firma)}, ${kacis(it.tarih)}, ${kacis(it.kisi)} kişi, hata payı ±${kacis(it.hataPayi)} puan. Dokuz adaylı soru, ikili yarışla karşılaştırılamaz. ${kaynak(it)}</p>`;
+    $('[data-liste]').innerHTML = `<h3>Bu arada yapılan ilk tur anketi</h3><table class="yaris-tablo"><thead><tr><th scope="col">Aday</th><th scope="col">${it.onceki}</th><th scope="col">${it.simdi}</th><th scope="col">Değişim</th></tr></thead><tbody>${l.map(satir).join('')}</tbody></table><p class="yaris-not">${kacis(it.firma)}, ${kacis(it.tarih)}, ${kacis(it.kisi)} kişi, hata payı ±${kacis(it.hataPayi)} puan. Dokuz adaylı soru, ikili yarışla karşılaştırılamaz. ${kaynak(it)}</p>`;
   }
   function ayrintiYaz(i) {
     const d = donemler[i], o = donemler[i - 1];
@@ -315,9 +319,7 @@ window.yarisKur = (kutu, veri) => {
     if (y) { e.preventDefault(); acilis = 1; t = sinirla(Math.round(t) + y, 0, donemler.length - 1); oynuyor = false; cancelAnimationFrame(kare); kay.value = t; ciz(); dugme(); }
   });
   kutu.querySelectorAll('[data-taraf]').forEach((b) => b.addEventListener('click', () => {
-    const k = b.dataset.taraf, o = k === 'a' ? 'b' : 'a', id = b.dataset.aday;
-    if (taraf[o] === id) taraf[o] = taraf[k]; // diğer taraftaki aday seçilirse yer değiştirirler
-    taraf[k] = id;
+    taraf[b.dataset.taraf] = b.dataset.aday;
     secimYaz(); tamAc();
   }));
   if (window.ResizeObserver) {

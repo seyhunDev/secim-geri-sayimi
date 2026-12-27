@@ -318,6 +318,64 @@
      "link": "https://www.nefes.com.tr/taslari-yerinden-oynatacak-anket-aciklandi-9-aday-da-baska-plan-yapmak-zorunda-173798"
     }
    ]
+  },
+  "bayraktar": {
+   "guclu": [
+    {
+     "metin": "Yavaş ve İmamoğlu’na karşı üç adaylı soruda %34,3 ile birinci (Toplum Çalışmaları Enstitüsü, Aralık 2024).",
+     "kaynak": "Yetkin Report",
+     "link": "https://yetkinreport.com/2025/01/02/turkiye-siyasi-gundem-arastirmasinda-imamoglu-ve-bayraktar-suprizi/"
+    }
+   ],
+   "zor": [
+    {
+     "metin": "Muhalefetten üç adaya karşı soruldu, üçünde de geride (Gündemar, Ocak 2026).",
+     "kaynak": "Gazete Pencere",
+     "link": "https://www.gazetepencere.com/gundem/son-anket-bayraktar-imamoglu-karisisinda-basarili-olabilir-mi-iste-oy-oranlari-690697h"
+    },
+    {
+     "metin": "Aktif siyasette olmadığını söyledi. Erdoğan isterse adaylığa koşullara bağlı olarak “belki evet” dedi (Mart 2024).",
+     "kaynak": "Türkiye Gazetesi",
+     "link": "https://www.turkiyegazetesi.com.tr/gundem/selcuk-bayraktar-siyasete-goz-kirpti-erdogan-isterse-aday-olabilirim-1031477"
+    }
+   ]
+  },
+  "babacan": {
+   "guclu": [
+    {
+     "metin": "Partisinin adayı olduğunu açıkça söyledi (Mayıs 2026).",
+     "kaynak": "Evrensel",
+     "link": "https://www.evrensel.net/haber/5982567/ali-babacan-cumhurbaskani-adayligi-sorusunu-yanitladi-deva-partisinin-adayiyim"
+    }
+   ],
+   "zor": [
+    {
+     "metin": "Erdoğan’a karşı oranı Ağustos 2025’te %46,1 iken Haziran 2026’da %43,0 oldu (SAROS).",
+     "kaynak": "Seçim Sayacı",
+     "link": "https://secimsayaci.com/anketler/saros-21-25-haziran-2026-babacan-erdogan"
+    }
+   ]
+  },
+  "kilicdaroglu": {
+   "guclu": [
+    {
+     "metin": "2023’te ikinci turda oyların %47,82’sini aldı.",
+     "kaynak": "Bianet",
+     "link": "https://bianet.org/haber/ysk-cumhurbaskani-secimi-kesin-sonuclarini-acikladi-279704"
+    }
+   ],
+   "zor": [
+    {
+     "metin": "Yeniden aday olma düşüncesi olmadığını söyledi (30 Kasım 2026).",
+     "kaynak": "Son Dakika",
+     "link": "https://www.sondakika.com/guncel/haber-chp-genel-baskani-kilicdaroglu-yeniden-20475947/"
+    },
+    {
+     "metin": "Erdoğan’a karşı sorulduğunda %38,2 protesto oyu dedi (Gündemar, Mayıs 2026).",
+     "kaynak": "Sözcü",
+     "link": "https://www.sozcu.com.tr/bu-anketi-kilicdaroglu-gormesin-erdogan-i-sadece-o-kazandiriyor-p329093"
+    }
+   ]
   }
  },
  "ilkTur": {
