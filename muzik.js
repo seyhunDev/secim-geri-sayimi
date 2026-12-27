@@ -11,10 +11,13 @@
   const yaz = (v) => { try { localStorage.setItem('secim.muzik', v ? 'acik' : 'kapali'); } catch { /* depolama kapalı olabilir */ } };
 
   const kutu = document.createElement('div');
-  kutu.className = 'muzik';
+  kutu.className = 'muzik bekliyor ustte';
   kutu.innerHTML = '<button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="cizik" d="M4 3 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Müziği aç</span></button>';
   document.body.append(kutu);
   const dugme = kutu.querySelector('button'), yazi = dugme.querySelector('span');
+  // İlk çalana dek düğme belirgin; telefonda yazısı yalnız sayfanın başında görünür
+  const ust = () => kutu.classList.toggle('ustte', scrollY < innerHeight / 3);
+  addEventListener('scroll', ust, { passive: true });
   let c, kol, hazirlik, acik = false, dur;
 
   // Ses tarayıcının ses motorundan geçer: iPhone'da da yavaşça yükselir, dönüşte boşluk olmaz
@@ -32,7 +35,7 @@
   const boya = () => { dugme.setAttribute('aria-pressed', acik); yazi.textContent = acik ? 'Müziği kapat' : 'Müziği aç'; };
   const cal = () => { if (acik && !document.hidden) { git(hedef * 0.3, sure * 0.55); kol.gain.linearRampToValueAtTime(hedef, c.currentTime + sure); } };
   function ac() {
-    acik = true; boya(); clearTimeout(dur);
+    acik = true; kutu.classList.remove('bekliyor'); removeEventListener('scroll', ust); boya(); clearTimeout(dur);
     hazirlik ||= kur();
     c.resume();
     hazirlik.then(cal, () => { hazirlik = null; acik = false; boya(); });

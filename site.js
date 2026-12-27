@@ -215,7 +215,7 @@
     }
     const boya = () => {
       // Satır sayısı yalnız genişlik değişince hesaplanır: telefonda klavye açılınca liste değişmesin
-      if (genislik !== innerWidth) { genislik = innerWidth; adet = dar() ? (innerHeight < 760 ? 3 : 4) : innerHeight < 760 ? 8 : 12; olc(); }
+      if (genislik !== innerWidth) { genislik = innerWidth; adet = dar() ? (innerHeight < 900 ? 3 : 4) : innerHeight < 760 ? 8 : 12; olc(); }
       const ara = duz($('input').value.trim());
       const l = g.kisiler.filter((k) => (!tur || k.tur === tur) && (!ara || duz(k.ad + ' ' + k.yer + ' ' + k.onceki).includes(ara))), son = Math.max(0, Math.ceil(l.length / adet) - 1);
       sayfa = Math.min(son, Math.max(0, sayfa));
@@ -261,31 +261,32 @@
     gozcu.observe(sayac);
   }
 
-  // Açılıştan sonraki ilk kaydırma, ne kadar hızlı olursa olsun yalnız ikinci sayfaya iner.
-  // Bunun için sayfa ikinci bölümde biter; oraya varıp hareket durunca kalanı açılır ve kaydırma serbest kalır.
-  let ilkBirak = () => {};
-  function ilkKur() {
-    ilkBirak();
-    const s = el('sayfa'), kok = document.documentElement;
-    const iki = [...s.querySelectorAll('.sahne,[data-bilesen]:not([hidden],[data-bilesen=yaris]) section')].find((e) => e.offsetHeight);
-    if (!iki || scrollY > 10) return;
-    let saat;
-    const sinir = () => { s.style.maxHeight = Math.ceil(iki.getBoundingClientRect().bottom - s.getBoundingClientRect().top) + 'px'; };
-    const bak = () => { clearTimeout(saat); saat = setTimeout(() => { if (iki.getBoundingClientRect().top < 60) ilkBirak(); }, 250); };
-    const tus = (e) => { if (e.key === 'Tab' || e.ctrlKey || e.metaKey) ilkBirak(); };
-    const dinle = (is) => { for (const [ad, f] of [['scroll', bak], ['wheel', bak], ['touchmove', bak], ['touchend', bak], ['resize', sinir], ['keydown', tus], ['beforeprint', ilkBirak]]) window[is](ad, f, { passive: true }); };
-    ilkBirak = () => { clearTimeout(saat); dinle('removeEventListener'); ilkBirak = () => {};
-      // Yapışma kısa süre kapanır, yoksa tarayıcı sayfa uzayınca bir sonraki bölüme atlıyor
-      const y = scrollY, otur = kok.classList.contains('otur');
-      kok.classList.remove('ilk', 'otur'); s.style.maxHeight = ''; scrollTo({ top: y, behavior: 'instant' });
-      if (otur) requestAnimationFrame(() => kok.classList.add('otur'));
-    };
-    kok.classList.add('ilk'); sinir(); dinle('addEventListener');
-    document.fonts?.ready.then(() => { if (kok.classList.contains('ilk')) sinir(); });
+  // Bölüm yerine oturma: kaydırma durunca, gidilen yöndeki bölüm yarıyı geçtiyse tamamlanır.
+  // Ziyaretçi hiçbir zaman gittiği yönün tersine çekilmez (yalnız hızlı kaydırmada küçük taşma düzelir), yoksa yavaş kaydıran yerinde sayar.
+  function oturKur() {
+    const kok = document.documentElement, BOLUM = '#sayfa header,.ekran,.sahne,.duello-alt,#sayfa [data-bilesen]:not([data-bilesen=yaris],[data-bilesen=kararsiz],[data-bilesen=gecenler])>section';
+    const azalt = matchMedia('(prefers-reduced-motion:reduce)');
+    // Tekerlek olayı geldiğinde tarayıcı çoktan kaydırmış olabilir; bu yüzden başlangıç, son durulan yerdir
+    let bas = scrollY, elle = false, parmak = false, saat;
+    const kur = () => { clearTimeout(saat); saat = setTimeout(otur, 160); };
+    function otur() {
+      if (parmak) return;
+      const gidilen = scrollY - bas, h = innerHeight, benim = elle; bas = scrollY; elle = false;
+      if (!benim || Math.abs(gidilen) < 4 || !kok.classList.contains('otur') || kok.classList.contains('film-acik') || document.querySelector('.tam,input[type=search]:focus')) return;
+      const ust = [...document.querySelectorAll(BOLUM)].filter((e) => e.offsetHeight).map((e) => e.getBoundingClientRect().top - (e.matches('header') && !e.previousElementSibling?.matches('[style*=sticky]') ? 0 : 52));
+      const yon = Math.sign(gidilen), ileri = ust.filter((y) => y * yon > 1 && y * yon < h * 0.48).sort((a, b) => a * yon - b * yon)[0];
+      const tasma = Math.abs(gidilen) > h * 0.5 ? ust.find((y) => y * yon < -1 && y * yon > -h * 0.15) : undefined;
+      const git = tasma ?? ileri;
+      if (git === undefined) return;
+      bas = scrollY + git; scrollBy({ top: git, behavior: azalt.matches ? 'instant' : 'smooth' });
+    }
+    addEventListener('wheel', (e) => { if (!e.ctrlKey) { elle = true; kur(); } }, { passive: true });
+    addEventListener('touchstart', () => { parmak = elle = true; clearTimeout(saat); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach((o) => addEventListener(o, (e) => { if (e.touches.length) return; parmak = false; kur(); }, { passive: true }));
+    addEventListener('scroll', kur, { passive: true });
   }
 
   function sayfaCiz(asama) {
-    ilkBirak();
     const s = el('sayfa');
     gozcu?.disconnect();
     if (asama === 'sonuc' && !ayar.sonucBagli && !deneme) {
@@ -414,7 +415,7 @@
     donem = DONEMLER.some(([x]) => x === d) ? d : 'genel';
     olaylar(); kipKur(deneme); setInterval(tik, 250);
     // Bölümler yerleşmeden açılırsa tarayıcı boş sayfanın sonuna tutunur
-    requestAnimationFrame(() => { document.documentElement.classList.add('otur'); ilkKur(); });
+    requestAnimationFrame(() => { document.documentElement.classList.add('otur'); oturKur(); });
   }
   basla();
 })();

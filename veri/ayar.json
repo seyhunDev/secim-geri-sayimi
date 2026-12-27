@@ -1,7 +1,7 @@
 {
   "denemeYayini": true,
   "sonucBagli": false,
-  "muzik": { "dosya": "muzik/umut.mp3", "ses": 45, "yukselme": 10, "dongu": [0.2, 68.771429] },
+  "muzik": { "dosya": "muzik/umut.mp3", "ses": 65, "yukselme": 7, "dongu": [0.2, 68.771429] },
   "secim": {
     "gun": "2028-05-07",
     "acilis": "08:00",
