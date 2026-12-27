@@ -186,14 +186,41 @@
     kutu.innerHTML = `<div class="ekran" data-gir><h2>Muhalefetten AK Parti’ye geçenler</h2><dl class="gec-sayi">${Object.entries(TUR).map(([t, ad]) => `<div><dd>${sayi(t)}</dd><dt>${ad.toLocaleLowerCase('tr')}</dt></div>`).join('')}</dl>
 <div class="gec-one">${g.onde.map((o, i) => { const k = bul(o.ad); return `<details${i && dar() ? '' : ' open'}><summary>${portre(o.ad)}<div><h3>${kacis(o.ad)}</h3><span>${kacis(k.yer)}, ${tarih(k)}</span></div></summary><p><b>Eleştiri</b> ${kacis(o.elestiri.metin)} ${link(o.elestiri)}</p><p><b>Kendi açıklaması</b> ${kacis(o.yanit.metin)} ${link(o.yanit)}</p></details>`; }).join('')}</div>${fotoKaynak()}</div>
 <div class="ekran gec-liste"><div class="gec-ust"><h2>Tam liste</h2><input type="search" placeholder="Ad veya yer ara" aria-label="Ad veya yer ara" autocomplete="off"></div><div class="secim-dugme" role="group" aria-label="Görev">${[['', 'Hepsi'], ...Object.entries(TUR)].map(([t, ad]) => `<button type="button" data-t="${t}">${ad}</button>`).join('')}</div><ol></ol><div class="gec-alt"><button type="button" data-git-sayfa="-1">Önceki</button><span aria-live="polite"></span><button type="button" data-git-sayfa="1">Sonraki</button></div><p class="dip">Haberlerde adı geçenler. Eksik olabilir, özellikle meclis üyelerinde. YENİ Parti’ye geçenler muhalefette kaldığı için listede yok. Son kontrol ${yaz({ day: 'numeric', month: 'long', year: 'numeric' }, Date.parse(g.sonKontrol + 'T12:00:00Z'))}.</p></div>`;
-    const $ = (q) => kutu.querySelector(q), ol = $('ol'), duz = (x) => x.toLocaleLowerCase('tr');
-    let tur = '', sayfa = 0;
+    const $ = (q) => kutu.querySelector(q), ol = $('ol'), duz = (x) => x.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // “cercioglu” da bulur
+    let tur = '', sayfa = 0, adet, genislik = 0;
+    const satirlar = new Map(), sakin = matchMedia('(prefers-reduced-motion:reduce)');
+    const satir = (k) => {
+      if (!satirlar.has(k)) { const a = g.kaynaklar[k.kaynak], li = document.createElement('li'); li.innerHTML = `${portre(k.ad)}<strong>${kacis(k.ad)}</strong><span class="tar">${tarih(k)}</span><span>${kacis(k.yer)}, ${TUR[k.tur].toLocaleLowerCase('tr')}${k.vekil ? ' vekili' : ''}</span><span class="nereden">${kacis(k.onceki)}, ${link(a, a.ad)}</span>`; satirlar.set(k, li); }
+      return satirlar.get(k);
+    };
+    const bos = document.createElement('li'); bos.textContent = 'Bu aramada kimse yok.';
+    // Bütün satırlar en uzun satır kadar yer tutar, liste hep aynı boydadır: altındaki düğmeler yerinden oynamaz
+    function olc() {
+      ol.style.gridAutoRows = ol.style.minHeight = ''; ol.replaceChildren(...g.kisiler.map(satir));
+      const boy = Math.ceil(Math.max(...[...ol.children].map((li) => li.getBoundingClientRect().height)));
+      ol.replaceChildren(); ol.style.gridAutoRows = boy + 'px'; ol.style.minHeight = boy * Math.ceil(adet / (dar() ? 1 : 2)) + 'px';
+    }
+    // Satırlar silinip yeniden çizilmez: kalanlar yeni yerine kayar, gelenler belirir
+    function dizil(yeni) {
+      const eski = [...ol.children], yer = new Map(eski.map((li) => [li, li.getBoundingClientRect()]));
+      if (yeni.length === eski.length && yeni.every((li, i) => li === eski[i])) return;
+      ol.replaceChildren(...yeni);
+      if (sakin.matches || !eski.length) return;
+      yeni.forEach((li) => {
+        li.getAnimations().forEach((a) => a.cancel());
+        const e = yer.get(li), y = li.getBoundingClientRect();
+        if (!e) li.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 60, easing: 'ease-out', fill: 'backwards' });
+        else if (e.left !== y.left || e.top !== y.top) li.animate([{ transform: `translate(${e.left - y.left}px,${e.top - y.top}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      });
+    }
     const boya = () => {
-      const ara = duz($('input').value.trim()), adet = dar() ? (innerHeight < 760 ? 3 : 4) : innerHeight < 760 ? 8 : 12;
+      // Satır sayısı yalnız genişlik değişince hesaplanır: telefonda klavye açılınca liste değişmesin
+      if (genislik !== innerWidth) { genislik = innerWidth; adet = dar() ? (innerHeight < 760 ? 3 : 4) : innerHeight < 760 ? 8 : 12; olc(); }
+      const ara = duz($('input').value.trim());
       const l = g.kisiler.filter((k) => (!tur || k.tur === tur) && (!ara || duz(k.ad + ' ' + k.yer + ' ' + k.onceki).includes(ara))), son = Math.max(0, Math.ceil(l.length / adet) - 1);
       sayfa = Math.min(son, Math.max(0, sayfa));
-      ol.innerHTML = l.slice(sayfa * adet, (sayfa + 1) * adet).map((k) => { const a = g.kaynaklar[k.kaynak]; return `<li>${portre(k.ad)}<strong>${kacis(k.ad)}</strong><span class="tar">${tarih(k)}</span><span>${kacis(k.yer)}, ${TUR[k.tur].toLocaleLowerCase('tr')}${k.vekil ? ' vekili' : ''}</span><span class="nereden">${kacis(k.onceki)}, ${link(a, a.ad)}</span></li>`; }).join('') || '<li>Bu aramada kimse yok.</li>';
-      $('.gec-alt span').textContent = `${l.length} kişi, sayfa ${sayfa + 1}/${son + 1}`;
+      dizil(l.length ? l.slice(sayfa * adet, (sayfa + 1) * adet).map(satir) : [bos]);
+      $('.gec-alt span').innerHTML = `${l.length} kişi, <i>sayfa </i>${sayfa + 1}/${son + 1}`;
       $('[data-git-sayfa="-1"]').disabled = sayfa === 0; $('[data-git-sayfa="1"]').disabled = sayfa === son;
       kutu.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === tur));
     };

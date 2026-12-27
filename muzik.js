@@ -65,13 +65,22 @@
 
   // Tarayıcılar sesi ancak ilk tıklama, dokunma ya da tuştan sonra açar
   const OLAY = ['click', 'touchend', 'keydown'];
-  const ilk = (e) => { if (e.target instanceof Node && kutu.contains(e.target) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; birak(); ac(); };
+  // YouTube penceresi kullanılan listeyi ya da düğmeyi örtmesin: kendiliğinden yalnız açılış ekranında ve film açılınca başlar
+  const yeriVar = () => { const h = document.querySelector('#sayfa header'); return !!dosya || filmde || !!h && h.getBoundingClientRect().bottom > innerHeight * 0.6; };
+  const ilk = (e) => { if (e.target instanceof Node && kutu.contains(e.target) || navigator.userActivation && !navigator.userActivation.hasBeenActive || !yeriVar()) return; birak(); ac(); };
   function birak() { OLAY.forEach((o) => removeEventListener(o, ilk)); }
   if (oku()) OLAY.forEach((o) => addEventListener(o, ilk));
   // Tam ekran yarış oynatıcıyı örtecekse müzik susar, dönünce sürer. Ses dosyası sekme gizlenince de susar.
   function duraklat(v) { if (ara === v) return; ara = v; if (!acik) return; if (v) sus(); else cal(); }
   let gizli = false, ortulu = false, bekle;
   document.addEventListener('visibilitychange', () => { gizli = !!dosya && document.hidden; duraklat(gizli || ortulu); });
+  // Başladığı bölümü örtmesin: ekrandan çıkınca açılış ekranındaki yerine taşınır, geri dönünce liste ya da yazı açıktadır
+  new IntersectionObserver((l) => {
+    const h = document.querySelector('#sayfa header');
+    if (l.at(-1).isIntersecting || ekran.hidden || filmde || !h) return;
+    const alt = h.getBoundingClientRect().bottom + scrollY;
+    ekran.style.top = `${Math.min(alt, innerHeight) - 200 - (innerWidth > 700 ? 72 : 16)}px`;
+  }).observe(ekran);
   // Haftanın özeti açıkken oynatıcı görünüyorsa filmin üstünde, köşede durur
   document.addEventListener('film', (e) => {
     filmde = e.detail;

@@ -92,7 +92,7 @@ window.yarisKur = (kutu, veri) => {
       const nokta = x.bilgi.indexOf('. ') + 1 || x.bilgi.length; // ilk cümle görevi, kalanı adaylık durumunu anlatır
       $(`[data-bilgi=${k}]`).innerHTML = `<strong>${kacis(x.bilgi.slice(0, nokta).replace(/\.$/, ''))}</strong><span>${kacis(x.bilgi.slice(nokta).trim())}</span>`;
       $(`[data-ad=${k}]`).textContent = x.kisa;
-      const f = veri.foto?.(x.ad) || '', portre = $(`[data-portre=${k}]`);
+      const f = veri.foto?.(x.ad) || `<span aria-hidden="true">${x.ad.split(' ')[0][0] + x.kisa[0]}</span>`, portre = $(`[data-portre=${k}]`);
       if (portre.dataset.ad !== x.ad) { portre.dataset.ad = x.ad; portre.innerHTML = f; portre.hidden = !f; }
       const oran = k === 'a' ? oranA : 100 - oranA, kars = $(`[data-kars=${k}]`), yeniOran = '%' + sayi(oran);
       if (kars.textContent !== yeniOran) { kars.textContent = yeniOran; kars.classList.remove('yeni'); void kars.offsetWidth; kars.classList.add('yeni'); }
