@@ -1,3 +1,28 @@
 {
-  "kisiler": {}
+  "kisiler": {
+    "Recep Tayyip Erdoğan": {
+      "dosya": "foto/recep-tayyip-erdogan.jpg",
+      "sahibi": "Wikimedia Commons",
+      "lisans": "CC BY 4.0, kırpıldı",
+      "link": "https://commons.wikimedia.org/wiki/File:Recep_Tayyip_Erdo%C4%9Fan_2025_(cropped).jpg"
+    },
+    "Selçuk Bayraktar": {
+      "dosya": "foto/selcuk-bayraktar.jpg",
+      "sahibi": "Press Service of the President of the Republic of Azerbaijan",
+      "lisans": "CC BY 4.0, kırpıldı",
+      "link": "https://commons.wikimedia.org/wiki/File:%22Qaraba%C4%9F%22_ordenli_Sel%C3%A7uk_Bayraktar.jpg"
+    },
+    "Ekrem İmamoğlu": {
+      "dosya": "foto/ekrem-imamoglu.jpg",
+      "sahibi": "Medyascope TV",
+      "lisans": "CC BY 3.0, kırpıldı",
+      "link": "https://commons.wikimedia.org/wiki/File:Ekrem_%C4%B0mamo%C4%9Flu_30_January_2025_(cropped).png"
+    },
+    "Mansur Yavaş": {
+      "dosya": "foto/mansur-yavas.jpg",
+      "sahibi": "Murat Karabulut",
+      "lisans": "Kamu malı, kırpıldı",
+      "link": "https://commons.wikimedia.org/wiki/File:Mansur_Yavas_(2025)_(cropped).jpg"
+    }
+  }
 }

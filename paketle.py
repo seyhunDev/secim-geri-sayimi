@@ -7,6 +7,7 @@ g |= {f'asamalar/{n}.html': oku(f'asamalar/{n}.html') for n in ('genel', 'son10'
 g |= {f['dosya']: f"data:image/{'jpeg' if f['dosya'].endswith(('jpg', 'jpeg')) else f['dosya'].rsplit('.', 1)[1]};base64," + base64.b64encode((K / f['dosya']).read_bytes()).decode() for f in g['veri/fotograflar.json']['kisiler'].values()}
 css = re.sub(r'url\((yazi/[^)]+)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode((K / m[1]).read_bytes()).decode() + ')', oku('site.css'))
 h = oku('index.html')
+h = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n', '', h)  # tek dosyada kodlar sayfanın içinde
 h = h.replace('</title>', '</title>\n<meta name="claude:search" content="Türkiye seçim geri sayımı. Seçime kalan süreyi, seçilen iki adayın anketlerdeki yarışını aylara göre bir animasyonla, parti anketlerini, seçim sistemini ve oy verme adımlarını gösterir. Deneme sayfasında dönem seçilir, tarih ve bileşenler değiştirilir.">')
 h = h.replace('<link rel="stylesheet" href="site.css">', f'<style>\n{css}</style>')
 h = h.replace('<script src="yaris.js"></script>', '<script>\n' + oku('yaris.js') + '</script>')
