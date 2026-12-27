@@ -38,3 +38,6 @@ Seçim tarihi, 6271 sayılı Kanun'un 3. maddesindeki normal seçim günüdür (
 ## Seçimi kazan (yalnız deneme)
 - Üç adım: kazanan; "Sonucu sen değiştir" (100 seçmen, başlangıç ikilinin son anketi, dokunulan kişi taraf değiştirir); "Sen kazansan ilk üç işin" (kart tarayıcıda çizilir, seçimler `secim.isler` olarak yalnız o cihazda kalır).
 - `kazan.js`, `kazan.css`. Her ikilinin en son anketinden, hiç yenilmeyen (yoksa en az yenilen) adayı bulur. Rakibe karşı en düşük oyu büyük yazılır, ilk tur birincisi farklıysa ayrıca belirtilir.
+
+## Kaydırma
+- `site.js`, `oturKur`: kaydırma durunca, gidilen yöndeki bölüm yarıyı geçtiyse yerine oturur. CSS scroll-snap kullanma, yavaş kaydıranı geri çekip sayfayı kilitliyor. Test: otur-dene.cjs.

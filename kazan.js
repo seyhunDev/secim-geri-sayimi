@@ -110,17 +110,39 @@
     x.fillText('gün sonra sandıkta', 104 + w, 1190); x.fillText(new Intl.DateTimeFormat('tr-TR', { timeZone: 'UTC', dateStyle: 'long' }).format(Date.parse(gun)), 104 + w, 1248);
     c.setAttribute('aria-label', `Kart: Seçimi ben kazansam. ${isler.join(', ') || 'Henüz seçim yok'}. ${kalan} gün sonra sandıkta.`);
   }
+  // Önce seçim, üçüncü iş seçilince kart. Karttan siteye dönülür; kart sorulmadan kapanmaz.
+  let kartta = false;
   function benim() {
-    const s = film.querySelector('.f-sahne');
+    kartta = isler.length === 3;
     film.style.color = '#0a1333';
-    s.innerHTML = `<section class="f-bolum k-benim" data-yon="3"><div class="f-ic"><div class="k-sol"><h2 class="f-baslik" tabindex="-1">Seçimi sen kazansan ilk üç işin ne olurdu?</h2><div class="k-isler">${ISLER.map((i) => `<button type="button" data-is="${i}">${i}</button>`).join('')}</div></div><canvas role="img"></canvas></div><p class="f-kaynak">Seçtiklerin yalnız bu cihazda kalır</p></section>`;
+    film.querySelector('.f-sahne').innerHTML = `<section class="f-bolum k-benim" data-yon="3"><div class="f-ic"></div><p class="f-kaynak">Seçtiklerin yalnız bu cihazda kalır</p></section>`;
+    if (kartta) kartGoster(); else sor();
+    document.fonts?.load('800 100px Archivo', 'Seçimğışö').then(() => { const c = film?.querySelector('.k-benim canvas'); if (c) kart(c); });
+  }
+  function sor() {
+    kartta = false;
+    film.querySelector('.f-ic').innerHTML = `<div class="k-sol"><h2 class="f-baslik" tabindex="-1">Seçimi sen kazansan ilk üç işin ne olurdu?</h2><p class="k-kac" role="status"></p><div class="k-isler">${ISLER.map((i) => `<button type="button" data-is="${i}">${i}</button>`).join('')}</div></div>`;
     boyaIs();
-    document.fonts?.load('800 100px Archivo', 'Seçimğışö').then(() => film && adim === 2 && boyaIs());
   }
   function boyaIs() {
     film.querySelectorAll('[data-is]').forEach((b) => { const i = isler.indexOf(b.dataset.is); b.setAttribute('aria-pressed', i >= 0); b.disabled = i < 0 && isler.length === 3; });
+    film.querySelector('.k-kac').textContent = isler.length ? `${isler.length} / 3 seçildi` : 'Üç tane seç, kartın hazırlansın.';
+    const d = film.querySelector('.k-ileri');
+    d.textContent = 'Kartımı göster'; d.disabled = !isler.length;
+  }
+  function kartGoster() {
+    kartta = true;
+    film.querySelector('.f-ic').innerHTML = `<div class="k-sol"><h2 class="f-baslik" tabindex="-1">Kartın hazır</h2><p class="k-kac">Sakla ya da paylaş. Sandık günü hatırlarsın.</p><div class="k-isler"><button type="button" data-kart>${paylasir ? 'Kartı paylaş' : 'Kartı indir'}</button><button type="button" data-degis>Seçimlerimi değiştir</button></div></div><canvas role="img"></canvas>`;
     kart(film.querySelector('canvas'));
-    film.querySelector('.k-ileri').disabled = !isler.length;
+    const d = film.querySelector('.k-ileri');
+    d.textContent = 'Siteye devam et'; d.disabled = false;
+    film.querySelector('h2').focus({ preventScroll: true });
+  }
+  // Kapanınca kaldığı yere değil, yarıştan sonraki bölüme iner
+  function devam() {
+    kapat();
+    const l = [...document.querySelectorAll('.sahne,.duello-alt,.ekran')].filter((e) => e.offsetHeight);
+    (l[l.findIndex((e) => e.matches('.sahne')) + 1])?.scrollIntoView({ behavior: azalt.matches ? 'instant' : 'smooth', block: 'start' });
   }
   const dosyaYap = (b) => new File([b], 'secimi-ben-kazansam.png', { type: 'image/png' });
   const paylasir = matchMedia('(pointer:coarse)').matches && !!navigator.canShare?.({ files: [dosyaYap(new Blob(['x']))] });
@@ -138,7 +160,7 @@
     film.querySelector('.f-sahne').setAttribute('aria-live', i ? 'off' : 'polite');
     film.querySelectorAll('.f-cizgi button').forEach((b, k) => { b.style.setProperty('--p', k <= i ? 1 : 0); b.toggleAttribute('aria-current', k === i); });
     const d = film.querySelector('.k-ileri');
-    d.disabled = false; d.textContent = ['Sonucu sen değiştir', 'Sen kazansan?', paylasir ? 'Kartını paylaş' : 'Kartını indir'][i];
+    d.disabled = false; d.textContent = ['Sonucu sen değiştir', 'Sen kazansan?', ''][i];
     [oynat, degistir, benim][i]();
     if (odakla) film.querySelector('h2')?.focus({ preventScroll: true });
   }
@@ -155,9 +177,11 @@
     film.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
       if ('cik' in b.dataset) kapat();
       else if (b.dataset.git) git(+b.dataset.git, true);
-      else if (b.dataset.is) { const x = b.dataset.is; isler = isler.includes(x) ? isler.filter((y) => y !== x) : [...isler, x]; try { localStorage.setItem('secim.isler', JSON.stringify(isler)); } catch { /* depolama kapalı olabilir */ } boyaIs(); }
+      else if (b.dataset.is) { const x = b.dataset.is; isler = isler.includes(x) ? isler.filter((y) => y !== x) : [...isler, x]; try { localStorage.setItem('secim.isler', JSON.stringify(isler)); } catch { /* depolama kapalı olabilir */ } boyaIs(); zaman.forEach(clearTimeout); if (isler.length === 3) sonra(kartGoster, 650); }
+      else if ('kart' in b.dataset) kartVer();
+      else if ('degis' in b.dataset) { sor(); film.querySelector('h2').focus({ preventScroll: true }); }
       else if ('yine' in b.dataset) { if (adim === 2) isler = []; git(adim); }
-      else if (adim === 2) kartVer();
+      else if (adim === 2) { if (kartta) devam(); else kartGoster(); }
       else git(adim + 1, true);
     });
     document.addEventListener('keydown', tus);
