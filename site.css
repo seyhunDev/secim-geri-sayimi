@@ -208,3 +208,10 @@ body:has(.tam){overflow:hidden}
 .kumanda .oynat{width:44px;height:44px;padding:9px}
 }
 @media (prefers-reduced-motion:reduce){.sahne *{transition:none!important;animation:none!important}}
+
+/* Üst çubuk: yalnız büyük sayaç ekrandan çıkınca görünür (site.js, cubukKur) */
+.ust-cubuk{position:fixed;top:0;left:0;right:0;z-index:5;padding-top:env(safe-area-inset-top)!important;box-shadow:0 1px 0 rgba(10,19,51,.14);transform:translateY(-100%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s}
+.ust-cubuk.acik{transform:none;visibility:visible;transition:transform .25s ease-out}
+.secim-tarihi{margin:12px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.4}
+@media (max-width:480px){.ust-cubuk>div>span:first-child{display:none}.ust-cubuk>div{min-height:52px!important}}
+@media (prefers-reduced-motion:reduce){.ust-cubuk,.ust-cubuk.acik{transition:none}}

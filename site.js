@@ -102,14 +102,25 @@
     for (const [k, v] of Object.entries(d)) document.querySelectorAll(`#sayfa [data-v="${k}"]`).forEach((e) => { if (e.textContent !== String(v)) e.textContent = v; });
   }
 
+  // Büyük sayaç görünürken üst çubuk gizli kalır; sayaç yukarı kayıp kaybolunca açılır
+  let gozcu;
+  function cubukKur(s) {
+    const sayac = s.querySelector('[data-sayac]'), cubuk = s.querySelector('[data-ust]');
+    if (!sayac || !cubuk) return;
+    gozcu = new IntersectionObserver(([g]) => cubuk.classList.toggle('acik', !g.isIntersecting && g.boundingClientRect.top < 0), { rootMargin: '-52px 0px 0px' });
+    gozcu.observe(sayac);
+  }
+
   function sayfaCiz(asama) {
     const s = el('sayfa');
+    gozcu?.disconnect();
     if (asama === 'sonuc' && ayar.sonuclarOrnek && !deneme) {
       s.innerHTML = '<div class="bekle"><h1>Sonuçlar bekleniyor</h1><p>Resmî sonuç bağlantısı kurulunca sonuçlar burada görünecek.</p></div>';
       document.body.style.background = '#fff';
       return;
     }
     s.innerHTML = sayfalar[asama];
+    cubukKur(s);
     document.body.style.background = s.querySelector('[data-zemin]').dataset.zemin;
     s.querySelectorAll('[data-bilesen]').forEach((b) => {
       b.hidden = !ayar.bilesenler[asama].includes(b.dataset.bilesen) || (deneme && (kapali[asama] || []).includes(b.dataset.bilesen));
