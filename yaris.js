@@ -31,7 +31,7 @@ window.yarisKur = (kutu, veri) => {
   <div class="yaris-ust" inert><p class="ay" data-ay></p>${['a', 'b'].map((k) => `<div class="yan ${k}" data-yan="${k}"><p class="ad" data-ad="${k}"></p><p class="oran" data-oran="${k}"></p><p class="durum" data-durumu="${k}"></p></div>`).join('')}</div>
   <div class="kumanda" inert><p class="olay" data-manset></p><button type="button" class="oynat" data-oynat aria-label="Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg></button><input type="range" data-kaydir min="0" step="0.01" aria-label="Dönem"><span class="sec"><select data-firma aria-label="Anket firması"></select></span><button type="button" class="degis" data-degistir>Adayları değiştir</button></div>
 </div>
-<div class="duello-alt"><p data-olay role="status"></p><div data-olaylar></div><div data-pano></div><div data-liste></div><p class="yaris-not" data-not></p></div>`;
+<div class="duello-alt"><p data-olay role="status"></p><div data-olaylar></div><div data-liste></div><div data-pano></div><p class="yaris-not" data-not></p></div>`;
 
   const NOT = 'Olaylar aynı ayda yaşandığı için gösteriliyor, oy oranını değiştirdikleri kanıtlanmış değil. Varsayımsal ikinci tur yarışıdır, tahmin değildir. Sahnedeki küçük noktalar o ayın tek tek anketleridir. Her ay farklı firmalar anket yaptığı için ortalama, oylar değişmeden de oynayabilir. Henüz resmî aday yok. <a href="https://secimsayaci.com/2028-cumhurbaskani-adaylari" target="_blank" rel="noopener">Adaylık durumu</a>';
   const sahne = $('.sahne'), sol = $('[data-sol]'), sinir = $('[data-sinir]'), gecmis = $('[data-gecmis]'), uc = $('[data-uc]');
@@ -103,6 +103,9 @@ window.yarisKur = (kutu, veri) => {
   function donemKur() {
     const l = cift(A.id, B.id).filter((k) => !firma || k.firma === firma).map((k) => ({ ...k, v: k.a === A.id ? k.aOran : 100 - k.aOran }));
     donemler = [...new Set(l.map((k) => k.ay))].sort().map((ay) => { const an = l.filter((k) => k.ay === ay); return { ay, an, v: ort(an.map((k) => k.v)) }; });
+    // Bu ikili için yeni anket çıkmayan son ay: son ölçüm durur, olaylar gösterilir
+    const sonD = donemler.at(-1);
+    if (!firma && veri.sonAy > sonD.ay) donemler.push({ ay: veri.sonAy, an: [], v: sonD.v, bos: sonD.ay });
     // eğri aylık ortalamaların dışına taşmasın diye tekdüze kübik eğimler
     const f = donemler.slice(1).map((d, i) => d.v - donemler[i].v);
     egim = donemler.map((_, i) => (i === 0 ? f[0] || 0 : i === f.length ? f[i - 1] : f[i - 1] * f[i] <= 0 ? 0 : 2 * f[i - 1] * f[i] / (f[i - 1] + f[i])));
@@ -129,7 +132,7 @@ window.yarisKur = (kutu, veri) => {
   function gecmisKur() {
     gecmis.replaceChildren(...donemler.map((d, i) => {
       const g = document.createElementNS(NS, 'g'), x = (v) => v / 100 * olcu.w;
-      g.innerHTML = `<text x="${olcu.kenar}" y="5" fill="#fff" font-size="14">${ayAdi(d.ay, false)}</text>${d.an.map((k) => `<circle cx="${x(k.v).toFixed(1)}" r="4" fill="#fff" opacity=".55"/>`).join('')}${gecis(i) ? `<text x="${olcu.w - olcu.kenar}" y="5" fill="#fff" font-size="15" font-weight="700" text-anchor="end">${kacis((d.v >= 50 ? A : B).kisa)} öne geçti</text>` : ''}`;
+      g.innerHTML = `<text x="${olcu.kenar}" y="5" fill="#fff" font-size="14">${ayAdi(d.ay, false)}</text>${d.an.map((k) => `<circle cx="${x(k.v).toFixed(1)}" r="4" fill="#fff" opacity=".55"/>`).join('')}${d.bos ? `<text x="${olcu.w - olcu.kenar}" y="5" fill="#fff" font-size="15" text-anchor="end">Yeni ikili anket yok</text>` : ''}${gecis(i) ? `<text x="${olcu.w - olcu.kenar}" y="5" fill="#fff" font-size="15" font-weight="700" text-anchor="end">${kacis((d.v >= 50 ? A : B).kisa)} öne geçti</text>` : ''}`;
       return g;
     }));
   }
@@ -172,7 +175,7 @@ window.yarisKur = (kutu, veri) => {
     const l = veri.olaylar.filter((o) => o.tarih.startsWith(ay)), ilgi = (o) => (o.kim.some((k) => k === A.id || k === B.id) ? 0 : o.kim.length ? 2 : 1);
     l.sort((x, y) => ilgi(x) - ilgi(y) || x.tarih.localeCompare(y.tarih));
     $('[data-manset]').innerHTML = l.length ? `<strong>${gunAdi(l[0].tarih)}</strong> ${kacis(l[0].metin)}. ${kaynak(l[0])}` : '';
-    $('[data-olaylar]').innerHTML = l.length ? `<h3>${ayAdi(ay)} ayında öne çıkan olaylar</h3><ul>${l.map((o) => `<li><strong>${gunAdi(o.tarih)}</strong> ${kacis(o.metin)}. ${kaynak(o)}</li>`).join('')}</ul>` : '';
+    $('[data-olaylar]').innerHTML = l.length ? `<h3>${ayAdi(ay)} ayında öne çıkan olaylar</h3><ul>${[...l].sort((x, y) => x.tarih.localeCompare(y.tarih)).map((o) => `<li><strong>${gunAdi(o.tarih)}</strong> ${kacis(o.metin)}. ${kaynak(o)}</li>`).join('')}</ul>` : '';
   }
   function panoYaz() {
     const hepsi = cift(A.id, B.id), firmalar = [...new Set(hepsi.map((k) => k.firma))];
@@ -192,12 +195,21 @@ window.yarisKur = (kutu, veri) => {
       y.classList.toggle('onde', k === lider);
       if (k !== lider) { e.textContent = ondeOldugu(k, i); y.classList.remove('gecti'); }
       else if (degisti) { y.classList.remove('gecti'); void y.offsetWidth; y.classList.add('gecti'); e.textContent = 'Öne geçti'; }
-      else if (!y.classList.contains('gecti') || !gecis(i)) { y.classList.remove('gecti'); e.textContent = `${sayi(2 * donemler[i].v - 100)} puan önde`; }
+      else if (!y.classList.contains('gecti') || !gecis(i)) { y.classList.remove('gecti'); e.textContent = `${donemler[i].bos ? ayAdi(donemler[i].bos).split(' ')[0] + ': ' : ''}${sayi(2 * donemler[i].v - 100)} puan önde`; }
     }
     if (i !== gosterilen) { gosterilen = i; $('[data-ay]').textContent = ayAdi(donemler[i].ay); $('[data-kaydir]').setAttribute('aria-valuetext', ayAdi(donemler[i].ay)); ayrintiYaz(i); olaylariYaz(donemler[i].ay); }
   }
+  function bosYaz(d) {
+    const e = $('[data-olay]'), it = veri.ilkTur, diploma = A.id === 'imamoglu' || B.id === 'imamoglu';
+    e.setAttribute('aria-live', oynuyor ? 'off' : 'polite');
+    e.textContent = `${ayAdi(d.ay)}: ${A.kisa} ile ${B.kisa} için bu ay yapılmış yeni bir ikili anket bulunamadı. Sahnede ${ayAdi(d.bos)} ölçümü duruyor.${diploma ? ' Bu yüzden İmamoğlu’nun 30 Kasım’da açıklanan yeni diplomasının ikili yarışa etkisi henüz ölçülmedi.' : ''}`;
+    const satir = (x) => { const [a, b] = it.oranlar[x.id]; return `<tr><th scope="row">${kacis(x.kisa)}</th><td>%${sayi(a)}</td><td>%${sayi(b)}</td><td>${b < a ? '−' : '+'}${sayi(b - a)}</td></tr>`; };
+    $('[data-liste]').innerHTML = `<h3>${diploma ? 'Yeni diplomadan sonraki ilk tur anketi' : 'Aralık’taki ilk tur anketi'}</h3><table class="yaris-tablo"><thead><tr><th scope="col">Aday</th><th scope="col">${it.onceki}</th><th scope="col">${it.simdi}</th><th scope="col">Değişim</th></tr></thead><tbody>${satir(A)}${satir(B)}</tbody></table><p class="yaris-not">${kacis(it.firma)}, ${kacis(it.tarih)}, ${kacis(it.kisi)} kişi, hata payı ±${kacis(it.hataPayi)} puan. Dokuz adaylı soru, ikili yarışla karşılaştırılamaz. ${kaynak(it)}</p>`;
+  }
   function ayrintiYaz(i) {
-    const d = donemler[i], o = donemler[i - 1], fark = Math.abs(2 * d.v - 100), lider = (d.v >= 50 ? A : B).kisa;
+    const d = donemler[i], o = donemler[i - 1];
+    if (d.bos) { bosYaz(d); return; }
+    const fark = Math.abs(2 * d.v - 100), lider = (d.v >= 50 ? A : B).kisa;
     let olay = fark < 0.05 ? `${ayAdi(d.ay)}: iki aday eşit.` : `${ayAdi(d.ay)}: ${lider} ${gecis(i) ? 'öne geçti' : 'önde'}, fark ${sayi(fark)} puan.`;
     if (o) {
       const ara = (Date.parse(d.ay + '-15') - Date.parse(o.ay + '-15')) / 864e5, ortak = d.an.filter((k) => o.an.some((m) => m.firma === k.firma));

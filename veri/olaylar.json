@@ -188,6 +188,49 @@
    "kim": [],
    "kaynak": "Milliyet",
    "link": "https://www.milliyet.com.tr/7713881"
+  },
+  {
+   "tarih": "2026-12-02",
+   "metin": "İmamoğlu’nun yeni Brüksel diploması tartışılıyor: YÖK okulu tanıyor, denklik kararı yok",
+   "kim": [
+    "imamoglu"
+   ],
+   "kaynak": "Euronews",
+   "link": "https://tr.euronews.com/2026/12/02/imamoglunun-belcikadan-aldigi-diplomayla-ilgili-one-cikan-sorular-ve-tartismalar-neler"
+  },
+  {
+   "tarih": "2026-12-03",
+   "metin": "Savcılık yeni diploma soruşturmasında Belçika’dan kayıtları istedi",
+   "kim": [
+    "imamoglu"
+   ],
+   "kaynak": "e-Basın",
+   "link": "https://www.e-basin.com/imamoglunun-belcika-diplomasinda-19-soruluk-sorusturma-savcilik-vubden-tum-kayitlari-istedi/"
+  },
+  {
+   "tarih": "2026-12-08",
+   "metin": "Savcılık Özel’in dokunulmazlık fezlekesini Adalet Bakanlığı’na gönderdi",
+   "kim": [
+    "ozel"
+   ],
+   "kaynak": "Diyarbakır Söz",
+   "link": "https://diyarbakirsoz.com/turkiye/turkiyede-2026-boyle-gecti-aralik-572977"
+  },
+  {
+   "tarih": "2026-12-22",
+   "metin": "2027 asgari ücreti net 36.521 lira olarak açıklandı",
+   "kim": [],
+   "kaynak": "Alomaliye",
+   "link": "https://www.alomaliye.com/2026/12/22/2027-yili-asgari-ucreti-aciklandi/"
+  },
+  {
+   "tarih": "2026-12-25",
+   "metin": "Yavaş, YENİ Parti’ye katılmayacağını ve bağımsız devam edeceğini söyledi",
+   "kim": [
+    "yavas"
+   ],
+   "kaynak": "Takvim",
+   "link": "https://www.takvim.com.tr/guncel/2026/12/25/mansur-yavastan-ozgur-ozele-ziyaretinde-adaylik-aciklamasi"
   }
  ],
  "etkenler": {
@@ -222,9 +265,9 @@
    ],
    "zor": [
     {
-     "metin": "Diploma iptali kesinleşti. Adaylık için yükseköğrenim mezunu olmak gerekiyor.",
-     "kaynak": "Diken",
-     "link": "https://www.diken.com.tr/imamoglunun-cumhurbaskanligi-yoluna-danistay-engeli/"
+     "metin": "Diploma iptali kesinleşti, adaylık için yükseköğrenim mezunu olmak gerekiyor. Brüksel’den aldığı yeni diplomaya denklik kararı yok, adaylığa YSK karar verecek.",
+     "kaynak": "Euronews",
+     "link": "https://tr.euronews.com/2026/12/02/imamoglunun-belcikadan-aldigi-diplomayla-ilgili-one-cikan-sorular-ve-tartismalar-neler"
     },
     {
      "metin": "2 yıl 1 ay hapis ve siyasi yasak kararı var. Yasak, karar istinafta onanırsa uygulanır.",
@@ -273,6 +316,35 @@
      "kaynak": "Nefes",
      "link": "https://www.nefes.com.tr/taslari-yerinden-oynatacak-anket-aciklandi-9-aday-da-baska-plan-yapmak-zorunda-173798"
     }
+   ]
+  }
+ },
+ "sonAy": "2026-12",
+ "ilkTur": {
+  "firma": "ASAL",
+  "kisi": "2.025",
+  "tarih": "10–18 Ara 2026",
+  "hataPayi": "2,41",
+  "kaynak": "Mynet",
+  "link": "https://www.mynet.com/haber/erdogan-ile-yavas-arasinda-fark-acildi-son-ankette-imamoglu-ve-ozel-detayi-110107326791",
+  "onceki": "Kasım",
+  "simdi": "Aralık",
+  "oranlar": {
+   "erdogan": [
+    34.4,
+    37.2
+   ],
+   "yavas": [
+    23.6,
+    22.4
+   ],
+   "imamoglu": [
+    15.5,
+    14.0
+   ],
+   "ozel": [
+    7.8,
+    8.5
    ]
   }
  }
