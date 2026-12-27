@@ -1,0 +1,12 @@
+/* yeşeren tarla (tarla.js) */
+.tarlali{position:relative}
+.tarlali>div{position:relative;z-index:1}
+#sayfa .tarlali [data-sayac]{margin-block:clamp(0px,2svh,28px) 0!important}
+#sayfa .tarlali>div>div{gap:clamp(12px,2.4svh,28px)!important}
+.tarla{position:absolute;left:0;bottom:0;width:100%;display:block}
+.tarla-not{margin:0;font-size:17px;line-height:1.4;max-width:90ch}
+@media (max-width:700px){.tarla-not{font-size:15px}
+/* deneme paneli telefonda iki satıra iner */
+.panel>div{position:relative}.panel .ust{position:absolute;right:0;top:68px}.panel .ust h2{display:none}
+[data-mod=deneme] #sayfa header.tarlali{min-height:calc(100svh - 127px)}}
+@media (min-width:701px){.tarlali [data-sayac]>span{font-size:clamp(110px,min(27vw,30svh),400px)!important}}

@@ -30,3 +30,7 @@ Seçim tarihi, 6271 sayılı Kanun'un 3. maddesindeki normal seçim günüdür (
 
 ## Haftanın özeti (yalnız deneme)
 - `hafta.js` ve `hafta.css`. Film veri dosyalarından kendiliğinden kurulur, `veri/olaylar.json` içindeki `sonKontrol` gününe kadarki son 7 günü anlatır. Yenilemek için verileri ve bu tarihi güncellemek yeterli.
+
+## Yeşeren tarla ve bekleme sayfası (yalnız deneme)
+- `tarla.js`, `tarla.css`: ilk ekranda 14 Mayıs 2023'ten bu yana geçen her gün bir filiz, kalan her gün bir tohum. Sayılar sayaçla uyumludur.
+- `deneme/umut/`, `umut.js`, `umut.css`: ziyaretçinin kendi ağacı. Günlük küçük işler `ISLER` listesinde. Kayıt yalnız ziyaretçinin tarayıcısında durur.

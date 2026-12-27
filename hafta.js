@@ -120,9 +120,9 @@
   // Düğme açılış ekranında durur. Sayfa dönem değişince yeniden çizildiği için gözetlenir.
   function dugmeKoy() {
     const h = document.querySelector('#sayfa header .secim-tarihi');
-    if (!h || h.parentElement.querySelector('.film-ac')) return;
-    h.insertAdjacentHTML('afterend', '<button type="button" class="film-ac" aria-label="Haftanın özetini izle"><span class="uzun">Haftanın özetini izle</span><span class="kisa">Özet</span></button>');
-    h.nextElementSibling.addEventListener('click', ac);
+    if (!h || h.parentElement.querySelector('button.film-ac')) return;
+    h.parentElement.insertAdjacentHTML('beforeend', '<button type="button" class="film-ac" aria-label="Haftanın özetini izle"><span class="uzun">Haftanın özetini izle</span><span class="kisa">Özet</span></button>');
+    h.parentElement.lastElementChild.addEventListener('click', ac);
   }
   new MutationObserver(dugmeKoy).observe(document.getElementById('sayfa'), { childList: true });
   dugmeKoy();
