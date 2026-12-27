@@ -250,3 +250,9 @@ html.otur:has(.tam){scroll-snap-type:none}
 @media (max-width:700px){.duello-alt{gap:8px;padding-top:16px;padding-bottom:12px}.beri{gap:16px;padding-bottom:12px}.beri .gun{margin:4px 0 8px;font-size:60px}.beri p,.beri li{font-size:16px}.beri li{padding:9px 0}.beri .olculmedi{margin-top:10px;font-size:18px}}
 .diger em{font-style:normal}
 @media (max-width:400px){.diger em{display:none}}
+/* adaylığı doğrudan etkileyen haberler */
+.duello-alt li.onemli,.duello-alt li.onemli a,.beri .olculmedi{color:var(--kirmizi)}
+.duello-alt li.onemli span{font-weight:600}
+.beri .anahtar{margin-bottom:8px;font-size:15px!important}
+.olay .onemli,.olay .onemli strong{color:#ff9f90;font-weight:650}
+@media (min-width:1000px) and (min-height:760px){.beri p.olculmedi:not(.gun){font-size:26px;line-height:1.3}}

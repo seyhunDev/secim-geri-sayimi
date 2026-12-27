@@ -7,6 +7,7 @@ Derleme gerektirmez. Yerelde çalıştırmak için bu klasörde `python3 -m http
 - `veri/ikili-anketler.json`: iki adaylı ikinci tur anketleri. `aOran` ilk adayın oranıdır, ikincininki 100'e tamamlar
 - `veri/ikili-anketler.json` içindeki `bitis`: anketin son günü. “Son anketten bu yana” bölümü buradan hesaplanır, yeni anket eklenince sıfırlanır
 - `veri/olaylar.json`: yarışta aylara göre gösterilen olaylar, adayların önde olduğu konular ve onları zorlayan etkenler, hepsi kaynak bağlantılı
+- `veri/olaylar.json` içindeki `onemli`: adaylığı doğrudan etkileyen haber, kırmızı gösterilir
 - `veri/kararsizlar.json`: henüz karar vermeyenlerin anketlere göre oranı
 - `yaris.js`: aday seçimi ve yarış animasyonu
 - `asamalar/`: altı aşamanın sayfaları

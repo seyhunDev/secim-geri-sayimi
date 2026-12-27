@@ -115,10 +115,13 @@ window.yarisKur = (kutu, veri) => {
     return { son, olaylar, gun: Math.max(0, Math.round((Date.parse(b) - Date.parse(son.bitis)) / 864e5)), olculmedi: olaylar.filter((o) => o.olculmedi).map((o) => o.olculmedi) };
   }
   function beriYaz() {
-    const liste = (l) => `<ol>${l.map((o) => `<li><strong>${gunAdi(o.tarih)}</strong><span>${kacis(o.metin)}. ${kaynak(o)}</span></li>`).join('')}</ol>`;
-    const { son, olaylar, gun, olculmedi } = beri(), once = gun ? `${son.yaklasik ? 'yaklaşık ' : ''}${gun} gün önce` : 'bugün';
+    // Geniş ekranda beş haber açık durur. Telefonda yer dar: önce önemli olanlar, kalan yere en yeniler. Sıra hep yeniden eskiye.
+    const yer = matchMedia('(min-width:1000px) and (min-height:760px)').matches ? 5 : 3;
+    const liste = (l) => `<ol>${l.map((o) => `<li${o.onemli ? ' class="onemli"' : ''}><strong>${gunAdi(o.tarih)}</strong><span>${kacis(o.metin)}. ${kaynak(o)}</span></li>`).join('')}</ol>`;
+    const { son, olaylar, gun, olculmedi } = beri(), secilen = [...olaylar.filter((o) => o.onemli), ...olaylar.filter((o) => !o.onemli)].slice(0, yer), acik = olaylar.filter((o) => secilen.includes(o)), kalan = olaylar.filter((o) => !secilen.includes(o));
+    const once = gun ? `${son.yaklasik ? 'yaklaşık ' : ''}${gun} gün önce` : 'bugün';
     $('[data-son]').textContent = `Son anket ${once}`;
-    $('[data-beri]').innerHTML = `<div><h3>Son anketten bu yana</h3><p class="gun">${gun} <span>gün</span></p><p>${kacis(A.kisa)} ile ${kacis(B.kisa)} arasındaki son anket: <a href="${kacis(son.link)}" target="_blank" rel="noopener">${kacis(son.firma)}</a>, ${kacis(son.tarih)}.${son.yaklasik ? ' Kesin günü açıklanmadığı için ay sonu esas alındı.' : ''} Yeni sonuç henüz yok.</p>${olculmedi.map((m) => `<p class="olculmedi">${kacis(m)}</p>`).join('')}</div><div><h4>Bu sürede yaşananlar</h4>${olaylar.length ? liste(olaylar.slice(0, 3)) + (olaylar.length > 3 ? `<details><summary>${olaylar.length - 3} gelişme daha<span class="ok" aria-hidden="true"></span></summary>${liste(olaylar.slice(3))}</details>` : '') : '<p>Kayda geçen bir gelişme yok.</p>'}</div>`;
+    $('[data-beri]').innerHTML = `<div><h3>Son anketten bu yana</h3><p class="gun">${gun} <span>gün</span></p><p>${kacis(A.kisa)} ile ${kacis(B.kisa)} arasındaki son anket: <a href="${kacis(son.link)}" target="_blank" rel="noopener">${kacis(son.firma)}</a>, ${kacis(son.tarih)}.${son.yaklasik ? ' Kesin günü açıklanmadığı için ay sonu esas alındı.' : ''} Yeni sonuç henüz yok.</p>${olculmedi.map((m) => `<p class="olculmedi">${kacis(m)}</p>`).join('')}</div><div><h4>Bu sürede yaşananlar</h4>${olaylar.length ? (olaylar.some((o) => o.onemli) ? '<p class="anahtar">Kırmızı haberler adaylığı doğrudan etkiler.</p>' : '') + liste(acik) + (kalan.length ? `<details><summary>${kalan.length} gelişme daha<span class="ok" aria-hidden="true"></span></summary>${liste(kalan)}</details>` : '') : '<p>Kayda geçen bir gelişme yok.</p>'}</div>`;
   }
 
   /* ---- veri ---- */
@@ -199,13 +202,13 @@ window.yarisKur = (kutu, veri) => {
     if (bos) {
       const b = beri(), o = b.olaylar.find((x) => x.olculmedi) || b.olaylar[0];
       $('[data-olaylar]').innerHTML = '';
-      $('[data-manset]').innerHTML = `<strong>${b.gun} gündür yeni anket yok</strong> ${o ? `<button type="button" data-tumu>${b.olaylar.length} gelişme</button> ${kacis(o.olculmedi || o.metin + '.')}` : ''}`;
+      $('[data-manset]').innerHTML = `<strong>${b.gun} gündür yeni anket yok</strong> ${o ? `<button type="button" data-tumu>${b.olaylar.length} gelişme</button> <span${o.onemli ? ' class="onemli"' : ''}>${kacis(o.olculmedi || o.metin + '.')}</span>` : ''}`;
       return;
     }
     const l = veri.olaylar.filter((o) => o.tarih.startsWith(ay)), ilgi = (o) => (o.kim.some((k) => k === A.id || k === B.id) ? 0 : o.kim.length ? 2 : 1);
-    l.sort((x, y) => ilgi(x) - ilgi(y) || yeniden(x, y));
-    $('[data-manset]').innerHTML = l.length ? `<strong>${gunAdi(l[0].tarih)}</strong> ${kacis(l[0].metin)}. ${kaynak(l[0])}` : '';
-    $('[data-olaylar]').innerHTML = l.length ? `<h3>${ayAdi(ay)} ayında öne çıkan olaylar</h3><ul>${[...l].sort(yeniden).map((o) => `<li><strong>${gunAdi(o.tarih)}</strong> ${kacis(o.metin)}. ${kaynak(o)}</li>`).join('')}</ul>` : '';
+    l.sort((x, y) => ilgi(x) - ilgi(y) || !!y.onemli - !!x.onemli || yeniden(x, y));
+    $('[data-manset]').innerHTML = l.length ? `<span${l[0].onemli ? ' class="onemli"' : ''}><strong>${gunAdi(l[0].tarih)}</strong> ${kacis(l[0].metin)}. ${kaynak(l[0])}</span>` : '';
+    $('[data-olaylar]').innerHTML = l.length ? `<h3>${ayAdi(ay)} ayında öne çıkan olaylar</h3><ul>${[...l].sort(yeniden).map((o) => `<li${o.onemli ? ' class="onemli"' : ''}><strong>${gunAdi(o.tarih)}</strong> ${kacis(o.metin)}. ${kaynak(o)}</li>`).join('')}</ul>` : '';
   }
   function panoYaz() {
     const hepsi = cift(A.id, B.id), firmalar = [...new Set(hepsi.map((k) => k.firma))];
