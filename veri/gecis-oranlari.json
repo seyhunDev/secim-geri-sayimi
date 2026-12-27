@@ -1,0 +1,278 @@
+{
+ "sonKontrol": "2026-12-27",
+ "gruplar": [
+  {
+   "ad": "Belediyeler",
+   "soru": "Partilerin 2024’te kazandığı belediyelerin kaçında yönetim AK Parti’ye katıldı",
+   "satirlar": [
+    {
+     "parti": "Yeniden Refah",
+     "toplam": 63,
+     "gecen": 41
+    },
+    {
+     "parti": "İYİ Parti",
+     "toplam": 30,
+     "gecen": 12
+    },
+    {
+     "parti": "CHP",
+     "toplam": 412,
+     "gecen": 46,
+     "not": "1’i önce YENİ Parti’ye geçmişti"
+    },
+    {
+     "parti": "DEM Parti",
+     "toplam": 78,
+     "gecen": 3
+    }
+   ],
+   "birim": "belediye",
+   "sonuc": {
+    "baslik": "AK Parti’nin yönettiği belediyeler",
+    "once": 545,
+    "simdi": 661,
+    "toplam": 1399,
+    "onceYazi": "2024 seçimi",
+    "simdiYazi": "Kasım 2026"
+   },
+   "ek": "CHP’nin 412 belediyesinden 91’i partide kaldı. Kaybın büyük bölümü AK Parti’ye değil YENİ Parti’ye gitti, o da bugün 228 belediye yönetiyor.",
+   "dip": "Belediye başkanları ve başkanvekilleri, beldeler dahil, 19 Kasım 2026. Toplam 117 geçiş var; kalanı bağımsız ve küçük partilerden. Kaynaklar 1–3 kişi farklı sayıyor.",
+   "kaynaklar": [
+    {
+     "ad": "Alanya Türk derlemesi",
+     "link": "https://www.alanyaturk.com/sandiktan-cikan-siyasi-harita-yeniden-cizildi"
+    },
+    {
+     "ad": "BBC Türkçe sayımı",
+     "link": "https://www.elipshaber.com/hangi-partiden-kac-belediye-baskani-ak-partiye-gecti"
+    }
+   ]
+  },
+  {
+   "ad": "Milletvekilleri",
+   "soru": "2023’te bu partilerin listesinden seçilen vekillerin kaçı AK Parti’ye katıldı",
+   "satirlar": [
+    {
+     "parti": "İYİ Parti",
+     "toplam": 43,
+     "gecen": 11
+    },
+    {
+     "parti": "Yeniden Refah",
+     "toplam": 5,
+     "gecen": 1
+    },
+    {
+     "parti": "CHP listesi",
+     "toplam": 169,
+     "gecen": 8,
+     "not": "7’si listeden seçilen Gelecek ve DEVA’lı"
+    }
+   ],
+   "birim": "vekil",
+   "sonuc": {
+    "baslik": "AK Parti’nin milletvekilleri",
+    "once": 268,
+    "simdi": 280,
+    "toplam": 600,
+    "onceYazi": "2023 seçimi",
+    "simdiYazi": "Aralık 2026"
+   },
+   "ek": "20 vekil katıldı ama artış 12’de kaldı, çünkü bu sürede AK Parti’nin kaybettiği sandalyeler de oldu.",
+   "dip": "Seçildiği listeye göre sayıldı. Bugün Meclis’te 591 dolu, 9 boş sandalye var, oranlar 600 üzerinden.",
+   "kaynaklar": [
+    {
+     "ad": "Referandom, sandalyeler",
+     "link": "https://www.referandom.com/milletvekilleri/sandalye-dagilimi"
+    },
+    {
+     "ad": "Referandom, geçişler",
+     "link": "https://www.referandom.com/milletvekilleri/parti-degisiklikleri"
+    }
+   ]
+  }
+ ],
+ "renk": {
+  "AK Parti": "#1536b5",
+  "MHP": "#5d6b8f",
+  "AK Parti ve MHP": "#1536b5",
+  "CHP": "#a02f63",
+  "YENİ Parti": "#cf2418",
+  "İYİ Parti": "#0b8078",
+  "DEM Parti": "#7a3fb0",
+  "Bağımsız": "#8a5200",
+  "Diğer": "#4a5470"
+ },
+ "meclisler": [
+  {
+   "ad": "İstanbul Büyükşehir",
+   "olay": "Adı haberlerde geçen 7 üye AK Parti’ye katıldı. CHP’lilerin çoğu ise YENİ Parti’ye geçti.",
+   "once": {
+    "yazi": "2024 seçimi",
+    "dagilim": {
+     "AK Parti": 130,
+     "MHP": 2,
+     "CHP": 184
+    }
+   },
+   "simdi": {
+    "yazi": "5 Aralık 2026",
+    "dagilim": {
+     "AK Parti": 137,
+     "MHP": 7,
+     "Diğer": 4,
+     "Bağımsız": 8,
+     "DEM Parti": 16,
+     "CHP": 26,
+     "YENİ Parti": 113
+    }
+   },
+   "sonuc": "AK Parti, MHP ve BBP birlikte 146 üyede, salt çoğunluk için 156 gerekiyor.",
+   "dip": "Diğer: 2 BBP, 2 kayyum üyesi.",
+   "kaynaklar": [
+    {
+     "ad": "İnternet Haber",
+     "link": "https://www.internethaber.com/ibb-meclisi-uye-sayilari-aciklandi-chp-184-ak-parti-130-2361234h.htm"
+    },
+    {
+     "ad": "Gazete Oksijen",
+     "link": "https://gazeteoksijen.com/turkiye/ibb-meclisinde-iki-uye-daha-yeni-partiden-ak-partiye-katildi-298355"
+    }
+   ]
+  },
+  {
+   "ad": "Ataşehir",
+   "olay": "29 Eylül’de 6 CHP’li üye AK Parti’ye katıldı.",
+   "once": {
+    "yazi": "2024 seçimi",
+    "dagilim": {
+     "AK Parti": 10,
+     "MHP": 2,
+     "CHP": 25
+    }
+   },
+   "simdi": {
+    "yazi": "10 Ekim 2026",
+    "dagilim": {
+     "AK Parti": 16,
+     "MHP": 2,
+     "Bağımsız": 3,
+     "CHP": 17
+    }
+   },
+   "sonuc": "10 Ekim’de başkanvekilliğini 18 oyla AK Parti adayı kazandı, belediye el değiştirdi.",
+   "dip": "Kaynaklar toplamı bir yerde 37, bir yerde 38 veriyor.",
+   "kaynaklar": [
+    {
+     "ad": "Türkiye Gazetesi",
+     "link": "https://www.turkiyegazetesi.com.tr/haberler/atasehir-belediye-meclis-uyesi-dagilimi-cogunluk-hangi-partide-1785767"
+    },
+    {
+     "ad": "Euronews",
+     "link": "https://tr.euronews.com/2026/10/10/atasehir-belediyesi-ak-partiye-gecti-chp-ve-yeni-parti-secime-girmedi"
+    }
+   ]
+  },
+  {
+   "ad": "Üsküdar",
+   "olay": "3 Eylül’de 4 CHP’li üye AK Parti’ye katıldı.",
+   "once": {
+    "yazi": "5 Ağustos 2026",
+    "dagilim": {
+     "AK Parti ve MHP": 17,
+     "CHP": 27
+    }
+   },
+   "simdi": {
+    "yazi": "3 Eylül 2026",
+    "dagilim": {
+     "AK Parti ve MHP": 21,
+     "CHP": 23
+    }
+   },
+   "sonuc": "CHP hâlâ öndeydi, ama gözaltındaki üyeleri oy kullanamadı. 8 Eylül’de başkanvekilliğini 23’e 19 AK Parti adayı kazandı.",
+   "dip": "Kaynak AK Parti ve MHP’yi birlikte veriyor.",
+   "kaynaklar": [
+    {
+     "ad": "Medyascope",
+     "link": "https://medyascope.tv/2026/09/03/uskudar-belediye-meclisinde-chpli-4-uye-akpye-gecti/"
+    },
+    {
+     "ad": "Euronews",
+     "link": "https://tr.euronews.com/2026/09/08/uskudar-belediyesi-ak-partiye-gecti-dundar-ziya-gultekin-kazandi"
+    }
+   ]
+  },
+  {
+   "ad": "Çerkezköy",
+   "olay": "CHP’den ayrılıp bağımsız kalan 11 üye, başkanla birlikte AK Parti’ye katıldı.",
+   "once": {
+    "yazi": "2024 seçimi",
+    "dagilim": {
+     "AK Parti": 10,
+     "MHP": 2,
+     "CHP": 20
+    }
+   },
+   "simdi": {
+    "yazi": "2 Kasım 2026",
+    "dagilim": {
+     "AK Parti": 21,
+     "MHP": 2,
+     "Bağımsız": 6,
+     "CHP": 2
+    }
+   },
+   "sonuc": "Mecliste çoğunluk CHP’den AK Parti’ye geçti.",
+   "dip": "2024 sayıları kesinleşmemiş sonuçlardan, başkan dahil 32 kişi. Şimdiki toplam 31.",
+   "kaynaklar": [
+    {
+     "ad": "Çerkezköy Havadis",
+     "link": "https://cerkezkoyhavadis.com/iste-cerkezkoy-belediyesinin-meclis-uyeleri/"
+    },
+    {
+     "ad": "Marmara Haber",
+     "link": "https://marmarahaber.com.tr/cerkezkoy-meclisinde-dengeler-degisti-ak-parti-21-sandalyeye-ulasti"
+    }
+   ]
+  },
+  {
+   "ad": "Alanya",
+   "olay": "30 Kasım’da 1 CHP’li üye AK Parti’ye katıldı. Asıl değişim CHP’den YENİ Parti’ye oldu.",
+   "once": {
+    "yazi": "9 Nisan 2025",
+    "dagilim": {
+     "AK Parti": 4,
+     "MHP": 5,
+     "İYİ Parti": 3,
+     "Bağımsız": 1,
+     "CHP": 25
+    }
+   },
+   "simdi": {
+    "yazi": "30 Kasım 2026",
+    "dagilim": {
+     "AK Parti": 5,
+     "MHP": 5,
+     "İYİ Parti": 4,
+     "CHP": 1,
+     "YENİ Parti": 22
+    }
+   },
+   "sonuc": "Muhalefetin çoğunluğu sürüyor.",
+   "dip": "İlk toplam başkanı da sayıyor, 38 kişi. Şimdiki toplam 37.",
+   "kaynaklar": [
+    {
+     "ad": "Alanya Postası",
+     "link": "https://www.alanyapostasi.com.tr/alanya-belediye-meclisinde-dengeler-degisti-sandalye-sayilari-eksildi"
+    },
+    {
+     "ad": "Antalya Körfez",
+     "link": "https://www.antalyakorfez.com/chp-alanya-belediye-meclisinde-tek-basina-kaldi"
+    }
+   ]
+  }
+ ],
+ "meclisNot": "Türkiye genelinde kaç meclis üyesinin geçtiğini veren güvenilir bir toplam yok, bu yüzden ülke oranı yazmıyoruz. Gölbaşı, Silivri, Sultangazi ve Maltepe’nin dağılımını da bulamadık."
+}

@@ -31,7 +31,7 @@
     return y[tur]();
   }
 
-  let ayar, anketler, ikili, kararsizlar, gecenler, fotograflar, sayfalar, secim, donem = 'genel', kayma = 0, cizilen = '', kapali;
+  let ayar, anketler, ikili, kararsizlar, gecenler, gecisOran, fotograflar, sayfalar, secim, donem = 'genel', kayma = 0, cizilen = '', kapali;
 
   function secimHesapla(s) {
     const an = (saat) => Date.parse(`${s.gun}T${saat}:00${s.utc}`);
@@ -184,8 +184,8 @@
     const dar = () => matchMedia('(max-width:859px)').matches;
     const tarih = (k) => k.tarihYazi || yaz({ day: 'numeric', month: 'short', year: 'numeric' }, Date.parse(k.tarih + 'T12:00:00Z'));
     kutu.innerHTML = `<div class="ekran" data-gir><h2>Muhalefetten AK Parti’ye geçenler</h2><dl class="gec-sayi">${Object.entries(TUR).map(([t, ad]) => `<div><dd>${sayi(t)}</dd><dt>${ad.toLocaleLowerCase('tr')}</dt></div>`).join('')}</dl>
-<div class="gec-one">${g.onde.map((o, i) => { const k = bul(o.ad); return `<details${i && dar() ? '' : ' open'}><summary>${portre(o.ad)}<div><h3>${kacis(o.ad)}</h3><span>${kacis(k.yer)}, ${tarih(k)}</span></div></summary><p><b>Eleştiri</b> ${kacis(o.elestiri.metin)} ${link(o.elestiri)}</p><p><b>Kendi açıklaması</b> ${kacis(o.yanit.metin)} ${link(o.yanit)}</p></details>`; }).join('')}</div>${fotoKaynak()}</div>
-<div class="ekran gec-liste"><div class="gec-ust"><h2>Tam liste</h2><input type="search" placeholder="Ad veya yer ara" aria-label="Ad veya yer ara" autocomplete="off"></div><div class="secim-dugme" role="group" aria-label="Görev">${[['', 'Hepsi'], ...Object.entries(TUR)].map(([t, ad]) => `<button type="button" data-t="${t}">${ad}</button>`).join('')}</div><ol></ol><div class="gec-alt"><button type="button" data-git-sayfa="-1">Önceki</button><span aria-live="polite"></span><button type="button" data-git-sayfa="1">Sonraki</button></div><p class="dip">Haberlerde adı geçenler. Eksik olabilir, özellikle meclis üyelerinde. YENİ Parti’ye geçenler muhalefette kaldığı için listede yok. Son kontrol ${yaz({ day: 'numeric', month: 'long', year: 'numeric' }, Date.parse(g.sonKontrol + 'T12:00:00Z'))}.</p></div>`;
+<div class="gec-one">${g.onde.map((o, i) => { const k = bul(o.ad); return `<details${i && dar() ? '' : ' open'}><summary>${portre(o.ad)}<div><h3>${kacis(o.ad)}</h3><span>${kacis(k.yer)}, ${tarih(k)}</span></div></summary><p><b>Eleştiri</b> ${kacis(o.elestiri.metin)} ${link(o.elestiri)}</p><p><b>Kendi açıklaması</b> ${kacis(o.yanit.metin)} ${link(o.yanit)}</p></details>`; }).join('')}</div>${fotoKaynak()}</div>${deneme ? '<div class="ekran gec-oran" data-gecis-oran></div><div class="ekran gec-oran" data-gecis-meclis></div>' : ''}
+<div class="ekran gec-liste"><div class="gec-ust"><h2>Tam liste</h2><input type="search" placeholder="Ad veya yer ara" aria-label="Ad veya yer ara" autocomplete="off"></div><div class="secim-dugme" role="group" aria-label="Görev">${[['', 'Hepsi'], ...Object.entries(TUR)].map(([t, ad]) => `<button type="button" data-t="${t}">${ad}</button>`).join('')}</div><ol></ol><div class="gec-alt"><button type="button" data-git-sayfa="-1">Önceki</button><span aria-live="polite"></span><button type="button" data-git-sayfa="1">Sonraki</button></div><p class="dip">Liste eksik: Kasım 2026’ya dek 117 başkan ve başkanvekili geçti. YENİ Parti’ye geçenler muhalefette sayıldı. Son kontrol ${yaz({ day: 'numeric', month: 'long', year: 'numeric' }, Date.parse(g.sonKontrol + 'T12:00:00Z'))}.</p></div>`;
     const $ = (q) => kutu.querySelector(q), ol = $('ol'), duz = (x) => x.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // “cercioglu” da bulur
     let tur = '', sayfa = 0, adet, genislik = 0;
     const satirlar = new Map(), sakin = matchMedia('(prefers-reduced-motion:reduce)');
@@ -231,6 +231,37 @@
     });
     $('input').addEventListener('input', () => { sayfa = 0; boya(); });
     boya(); girisKur(kutu);
+    if (deneme) { oranCiz($('[data-gecis-oran]')); meclisCiz($('[data-gecis-meclis]')); }
+  }
+
+  // Geçişlerin oranı: önceki partisinin kaçta kaçı, sonra AK Parti'nin payı (veri/gecis-oranlari.json)
+  const iyelik = (n) => (n % 10 ? ['', 'i', 'si', 'ü', 'ü', 'i', 'sı', 'si', 'i', 'u'][n % 10] : ['ı', 'u', 'si', 'u', 'ı', 'si', 'ı', 'i', 'i', 'ı'][n / 10 % 10]);
+  const pay = (n, t) => Math.round(n / t * 100), kaynakYaz = (l) => l.map((k) => `<a href="${kacis(k.link)}" target="_blank" rel="noopener">${kacis(k.ad)}</a>`).join(', ');
+  const secenek = (l, ad) => `<div class="secim-dugme" role="group" aria-label="${ad}">${l.map((x, i) => `<button type="button" data-i="${i}">${kacis(x.ad)}</button>`).join('')}</div>`;
+  function secKur(kutu, boya) {
+    const sec = (i) => { kutu.querySelectorAll('[data-i]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i)); boya(i); };
+    kutu.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) sec(+b.dataset.i); });
+    sec(0); gorunce(kutu);
+  }
+  function oranCiz(kutu) {
+    kutu.innerHTML = `<div class="hesap-ust"><h2>Kaçta kaçı geçti?</h2>${secenek(gecisOran.gruplar, 'Görev')}</div><div class="oran-ic" aria-live="polite"></div>`;
+    secKur(kutu, (i) => {
+      const g = gecisOran.gruplar[i], s = g.sonuc;
+      kutu.querySelector('.oran-ic').innerHTML = `<p>${kacis(g.soru)}:</p><div class="oranlar">${g.satirlar.map((x) => `<div><span><b>${kacis(x.parti)}</b> ${x.toplam} ${g.birim}den ${x.gecen}’${iyelik(x.gecen)}${x.not ? `<small>${kacis(x.not)}</small>` : ''}</span><strong>%${pay(x.gecen, x.toplam)}</strong><div class="yol"><i style="width:${x.gecen / x.toplam * 100}%"></i></div></div>`).join('')}</div>
+<div class="once-simdi"><h3>${kacis(s.baslik)}</h3>${[['once', s.onceYazi], ['simdi', s.simdiYazi]].map(([k, y]) => `<div class="${k}"><span>${kacis(y)}</span><strong>${s[k]}</strong><span>${s.toplam.toLocaleString('tr-TR')} içinde %${pay(s[k], s.toplam)}</span></div>`).join('')}<p>${kacis(g.ek)}</p></div><p class="dip">${kacis(g.dip)} ${kaynakYaz(g.kaynaklar)}</p>`;
+    });
+  }
+  function meclisCiz(kutu) {
+    const { meclisler, renk, meclisNot } = gecisOran;
+    kutu.innerHTML = `<div class="hesap-ust"><h2>Mecliste durum ne oldu?</h2>${secenek(meclisler, 'Belediye meclisi')}</div><div class="oran-ic" aria-live="polite"></div>`;
+    const cubuk = (d) => {
+      const l = Object.entries(d.dagilim), t = l.reduce((a, [, n]) => a + n, 0);
+      return `<div class="meclis"><span><b>${kacis(d.yazi)}</b> ${t} üye</span><div class="yol" aria-hidden="true">${l.map(([p, n]) => `<i style="flex:${n};background:${renk[p]}">${n / t > 0.07 ? n : ''}</i>`).join('')}</div><p class="uyeler">${l.map(([p, n]) => `<span style="--r:${renk[p]}">${kacis(p)} <b>${n}</b> %${pay(n, t)}</span>`).join('')}</p></div>`;
+    };
+    secKur(kutu, (i) => {
+      const m = meclisler[i];
+      kutu.querySelector('.oran-ic').innerHTML = `<p class="hukum">${kacis(m.olay)} <strong>${kacis(m.sonuc)}</strong></p>${cubuk(m.once)}${cubuk(m.simdi)}<p class="dip">${kacis(m.dip)} ${kaynakYaz(m.kaynaklar)}. ${kacis(meclisNot)}</p>`;
+    });
   }
 
   function hazirlikCiz(kutu, asama) {
@@ -401,8 +432,8 @@
   async function basla() {
     const adlar = ['genel', 'son10', 'son5', 'son1', 'secim', 'sonuc'];
     try {
-      const [a, k, i, o, kz, gc, ft, ...s] = await Promise.all([getir('veri/ayar.json', 'json'), getir('veri/anketler.json', 'json'), getir('veri/ikili-anketler.json', 'json'), getir('veri/olaylar.json', 'json'), getir('veri/kararsizlar.json', 'json'), getir('veri/gecenler.json', 'json'), getir('veri/fotograflar.json', 'json'), ...adlar.map((x) => getir(`asamalar/${x}.html`, 'text'))]);
-      ayar = a; anketler = k; ikili = { ...i, ...o }; kararsizlar = kz; gecenler = gc; fotograflar = ft; sayfalar = Object.fromEntries(adlar.map((x, n) => [x, s[n]]));
+      const [a, k, i, o, kz, gc, go, ft, ...s] = await Promise.all([getir('veri/ayar.json', 'json'), getir('veri/anketler.json', 'json'), getir('veri/ikili-anketler.json', 'json'), getir('veri/olaylar.json', 'json'), getir('veri/kararsizlar.json', 'json'), getir('veri/gecenler.json', 'json'), getir('veri/gecis-oranlari.json', 'json'), getir('veri/fotograflar.json', 'json'), ...adlar.map((x) => getir(`asamalar/${x}.html`, 'text'))]);
+      ayar = a; anketler = k; ikili = { ...i, ...o }; kararsizlar = kz; gecenler = gc; gecisOran = go; fotograflar = ft; sayfalar = Object.fromEntries(adlar.map((x, n) => [x, s[n]]));
     } catch (e) {
       console.error(e);
       el('sayfa').innerHTML = '<div class="bekle"><h1>Sayfa açılamadı</h1><p>Sayfayı yenileyip yeniden dene.</p></div>';

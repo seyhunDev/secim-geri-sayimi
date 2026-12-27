@@ -64,6 +64,14 @@
   "yumurtalik": {
    "ad": "Habere Güven",
    "link": "https://www.habereguven.com/yumurtalik-belediye-baskani-erdinc-altiok-ak-partiye-katildi-rozetini-cumhurbaskani-erdogan-takti"
+  },
+  "fib": {
+   "ad": "FİB Haber",
+   "link": "https://www.fibhaber.com/nevsehir-belediye-baskani-rasim-ari-ak-partiye-katildi"
+  },
+  "oksijen12": {
+   "ad": "Gazete Oksijen",
+   "link": "https://gazeteoksijen.com/turkiye/ibb-meclisinde-iki-uye-daha-yeni-partiden-ak-partiye-katildi-298355"
   }
  },
  "onde": [
@@ -121,6 +129,22 @@
   }
  ],
  "kisiler": [
+  {
+   "tur": "meclis",
+   "ad": "Gökhan Taneri Vural",
+   "yer": "Beykoz, İstanbul",
+   "onceki": "YENİ Parti",
+   "tarih": "2026-12-04",
+   "kaynak": "oksijen12"
+  },
+  {
+   "tur": "meclis",
+   "ad": "İbrahim Muhsin Çalışkan",
+   "yer": "Sultanbeyli, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-12-04",
+   "kaynak": "oksijen12"
+  },
   {
    "tur": "meclis",
    "ad": "Utkan Hasan Eminoğlu",
@@ -606,6 +630,14 @@
    "tarih": "2026-06-25",
    "kaynak": "yeniankara",
    "tarihYazi": "Haziran 2026"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Rasim Arı",
+   "yer": "Nevşehir",
+   "onceki": "İYİ Parti",
+   "tarih": "2026-06-25",
+   "kaynak": "fib"
   },
   {
    "tur": "vekil",

@@ -45,3 +45,6 @@ Seçim tarihi, 6271 sayılı Kanun'un 3. maddesindeki normal seçim günüdür (
 ## Ortak kurallar (özet, umut, kazanan)
 - Hepsi ana sayfanın üstünde açılır (`.film`), müzik kesilmez. Umut sayfası iframe ile açılır, `/deneme/umut/` tek başına da çalışır.
 - Çıkış sağ üstte "Kapat", son adımda "Siteye devam et". Müzik düğmesi her ekranda sol altta aynı yerde.
+
+## Geçişlerin oranı (yalnız deneme)
+- `veri/gecis-oranlari.json`: `gruplar` (kaçta kaçı) ve `meclisler` (önce ve şimdi sandalye dağılımı). Yüzdeler sitede hesaplanır. Kaynaksız toplam yazılmaz; yeni meclis eklemek için iki dağılım, tarih ve kaynak gerekir.
