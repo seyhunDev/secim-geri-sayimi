@@ -1,0 +1,899 @@
+{
+ "sonKontrol": "2026-12-27",
+ "kaynaklar": {
+  "yeniankara": {
+   "ad": "Yeni Ankara",
+   "link": "https://www.yeniankara.com.tr/siyaset/chpden-ak-partiye-gecen-ve-tutuklanan-belediye-baskanlari-tam-liste-185343"
+  },
+  "diken": {
+   "ad": "Diken",
+   "link": "https://www.diken.com.tr/chpden-secilip-akpye-gecen-belediye-baskanlari/"
+  },
+  "milligazete": {
+   "ad": "Milli Gazete",
+   "link": "https://www.milligazete.com.tr/ak-partiye-katilan-belediye-baskanlari-kim-hangi-partiden-chp-yrp-ve-iyi-partiden-gecen-9-baskanin-isimleri"
+  },
+  "izgazete": {
+   "ad": "İz Gazete",
+   "link": "https://www.izgazete.net/transfer-sezonu-devam-ediyor-9-belediye-baskani-daha-akpde"
+  },
+  "birgun": {
+   "ad": "BirGün",
+   "link": "https://www.birgun.net/haber/5-chp-li-1-dem-partili-1-yrp-li-belediye-baskani-partilerinden-istifa-ederek-akp-ye-katildi-729327"
+  },
+  "milliyet": {
+   "ad": "Milliyet",
+   "link": "https://www.milliyet.com.tr/7641496"
+  },
+  "referans": {
+   "ad": "Referans Gazetesi",
+   "link": "https://www.referansgazetesi.com.tr/ak-partiye-gecisler-devam-ediyor-4-belediye-baskani-rozet-takti"
+  },
+  "tugay": {
+   "ad": "Okuyoruz",
+   "link": "https://okuyoruz.com.tr/siyaset/cemil-tugay-ak-partiye-katildi-izmir"
+  },
+  "referandom": {
+   "ad": "Referandom",
+   "link": "https://www.referandom.com/milletvekilleri/parti-degisiklikleri"
+  },
+  "memurlar": {
+   "ad": "Memurlar.Net",
+   "link": "https://www.memurlar.net/haber/1171031/meclis-te-buyuk-degisim-ak-parti-ye-gecen-vekil-sayisi-16-ya-ulasti.html"
+  },
+  "takvim9": {
+   "ad": "Takvim",
+   "link": "https://www.takvim.com.tr/guncel/2026/09/29/atasehirde-chpden-istifa-eden-6-meclis-uyesi-ak-partiye-katildi"
+  },
+  "takvim8": {
+   "ad": "Takvim",
+   "link": "https://www.takvim.com.tr/guncel/2026/08/27/chpden-toplu-istifa-golbasinda-6-belediye-meclis-uyesi-ak-parti-saflarinda"
+  },
+  "dogru": {
+   "ad": "Doğru Haber",
+   "link": "https://dogruhaber.com.tr/uskudarda-4-chpli-meclis-uyesi-ak-partiye-katildi"
+  },
+  "bha": {
+   "ad": "BHA",
+   "link": "https://www.bha.net.tr/politika/istanbulda-4-belediye-meclis-uyesi-ak-partiye-katildi/470431"
+  },
+  "korfez": {
+   "ad": "Antalya Körfez",
+   "link": "https://www.antalyakorfez.com/chp-alanya-belediye-meclisinde-tek-basina-kaldi"
+  },
+  "yumurtalik": {
+   "ad": "Habere Güven",
+   "link": "https://www.habereguven.com/yumurtalik-belediye-baskani-erdinc-altiok-ak-partiye-katildi-rozetini-cumhurbaskani-erdogan-takti"
+  }
+ },
+ "onde": [
+  {
+   "ad": "Candan Yüceer",
+   "elestiri": {
+    "metin": "Özgür Özel, Yüceer’in kendisine “ağır baskılar altında olduğunu” söylediğini, küçük bir yerel tartışmayla partiden ayrıldığını anlattı.",
+    "kaynak": "İnternethaber",
+    "link": "https://www.internethaber.com/ozgur-ozelden-candan-yuceer-iddiasi-10-gun-once-foto-galerisi-2469362.htm"
+   },
+   "yanit": {
+    "metin": "Tekirdağ’a daha iyi hizmet için “yeni bir sorumluluk” aldığını söyledi.",
+    "kaynak": "Diken",
+    "link": "https://www.diken.com.tr/akpye-gecen-candan-yuceer-ve-busra-ozdemir-erdogana-mutesekkir/"
+   }
+  },
+  {
+   "ad": "Cemil Tugay",
+   "elestiri": {
+    "metin": "Özgür Özel: “Adayın yanlış olduğunu bilsem selam bile vermezdim.”",
+    "kaynak": "NTV",
+    "link": "https://www.ntv.com.tr/turkiye/ozgur-ozelden-cemil-tugaya-tepki-bilsem-selam-bile-vermezdim-1745424"
+   },
+   "yanit": {
+    "metin": "Amacını “İzmir’e yapabildiğimiz en iyi hizmetleri yapmak, İzmir’in sorunlarını çözmek” diye anlattı.",
+    "kaynak": "Aydın Haber",
+    "link": "https://aydinhaber.com.tr/erdogan-izmir-buyuksehir-baskani-cemil-tugaya-ak-parti-rozeti-takti"
+   }
+  },
+  {
+   "ad": "Burcu Köksal",
+   "elestiri": {
+    "metin": "Özgür Özel, CHP iktidara gelince kapılarını çalmamasını söyledi, ayrılanlar için “korkaklar geride kalsın” dedi.",
+    "kaynak": "Hürriyet Daily News",
+    "link": "https://www.hurriyetdailynews.com/chp-leader-slams-mayor-over-switch-to-akp-222072"
+   },
+   "yanit": {
+    "metin": "“CHP’de siyaset yapma imkânı kalmamıştı” dedi.",
+    "kaynak": "NTV",
+    "link": "https://www.ntv.com.tr/turkiye/burcu-koksal-ak-parti-genel-merkezinde-1724006"
+   }
+  },
+  {
+   "ad": "Özlem Çerçioğlu",
+   "elestiri": {
+    "metin": "Özgür Özel, geçişi “Ya içeriye tıkıl, ya AK Parti’ye katıl” sözüyle eleştirdi, yargı baskısı olduğunu öne sürdü.",
+    "kaynak": "Medyascope",
+    "link": "https://medyascope.tv/2025/08/13/ozgur-ozel-ozlem-cercioglunun-akpye-katilacagini-duyurdu"
+   },
+   "yanit": {
+    "metin": "Baskı iddiasını reddetti: “Tek derdim ülkeme ve Aydın’a hizmet etmek.”",
+    "kaynak": "Bianet",
+    "link": "https://bianet.org/haber/chpden-istifa-eden-ozlem-cercioglu-akpye-katildi-310423"
+   }
+  }
+ ],
+ "kisiler": [
+  {
+   "tur": "meclis",
+   "ad": "Utkan Hasan Eminoğlu",
+   "yer": "Alanya, Antalya",
+   "onceki": "CHP",
+   "tarih": "2026-11-30",
+   "kaynak": "korfez",
+   "tarihYazi": "Kasım 2026"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Tan Hüseyin Kıroğlu",
+   "yer": "Silivri, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-11-27",
+   "kaynak": "bha"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Mehmet Keleş",
+   "yer": "Silivri, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-11-27",
+   "kaynak": "bha"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Cansel Armutlu",
+   "yer": "Sultangazi, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-11-27",
+   "kaynak": "bha"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Ali Can Yiğit",
+   "yer": "Maltepe, İstanbul",
+   "onceki": "YENİ Parti",
+   "tarih": "2026-11-27",
+   "kaynak": "bha"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Saniye Caran",
+   "yer": "Korkuteli, Antalya",
+   "onceki": "CHP",
+   "tarih": "2026-11-19",
+   "kaynak": "korfez"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Fahri Duran",
+   "yer": "Demre, Antalya",
+   "onceki": "CHP",
+   "tarih": "2026-11-19",
+   "kaynak": "izgazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Candan Yüceer",
+   "yer": "Tekirdağ Büyükşehir",
+   "onceki": "YENİ Parti",
+   "tarih": "2026-11-19",
+   "kaynak": "izgazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Erdinç Altıok",
+   "yer": "Yumurtalık, Adana",
+   "onceki": "CHP",
+   "tarih": "2026-11-19",
+   "kaynak": "yumurtalik"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Özkan Günenç",
+   "yer": "Enez, Edirne",
+   "onceki": "CHP",
+   "tarih": "2026-11-19",
+   "kaynak": "izgazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Ramazan Karakaya",
+   "yer": "Karahallı, Uşak",
+   "onceki": "CHP",
+   "tarih": "2026-11-19",
+   "kaynak": "izgazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Bülent Kara",
+   "yer": "Tirebolu, Giresun",
+   "onceki": "İYİ Parti",
+   "tarih": "2026-11-19",
+   "kaynak": "izgazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Büşra Özdemir",
+   "yer": "Antalya Büyükşehir",
+   "onceki": "CHP",
+   "tarih": "2026-11-19",
+   "kaynak": "izgazete",
+   "vekil": true
+  },
+  {
+   "tur": "baskan",
+   "ad": "Sefer Karaahmetoğlu",
+   "yer": "Beyoğlu, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-11-19",
+   "kaynak": "izgazete",
+   "vekil": true
+  },
+  {
+   "tur": "vekil",
+   "ad": "Cemalettin Kani Torun",
+   "yer": "Bursa",
+   "onceki": "Yeni Yol",
+   "tarih": "2026-10-20",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Cemil Tugay",
+   "yer": "İzmir Büyükşehir",
+   "onceki": "CHP",
+   "tarih": "2026-10-07",
+   "kaynak": "tugay"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Vahap Akay",
+   "yer": "Çerkezköy, Tekirdağ",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "milligazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Onur Emrah Yıldız",
+   "yer": "Çiğli, İzmir",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "milligazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Halil Öztürk",
+   "yer": "Elmalı, Antalya",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "milligazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Görbil Özcan",
+   "yer": "Şenkaya, Erzurum",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "milligazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Aydın Dinçer",
+   "yer": "Marmara, Balıkesir",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "milligazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mehmet Akpınar",
+   "yer": "Dulkadiroğlu, Kahramanmaraş",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-09-29",
+   "kaynak": "milligazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mehmet Karaca",
+   "yer": "Türkoğlu, Kahramanmaraş",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-09-29",
+   "kaynak": "milligazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Muhammet Septioğlu",
+   "yer": "Palu, Elazığ",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-09-29",
+   "kaynak": "milligazete"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Bora Karakullukçu",
+   "yer": "Koyulhisar, Sivas",
+   "onceki": "İYİ Parti",
+   "tarih": "2026-09-29",
+   "kaynak": "milligazete"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Oğuz Sarul",
+   "yer": "Ataşehir, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "takvim9"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Fatih Evliyaoğlu",
+   "yer": "Ataşehir, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "takvim9"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Sinan Emrah Yıldırım",
+   "yer": "Ataşehir, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "takvim9"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Abdullah Aslan",
+   "yer": "Ataşehir, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "takvim9"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Mehmet Alver",
+   "yer": "Ataşehir, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "takvim9"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Cengiz Kayayurt",
+   "yer": "Ataşehir, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-29",
+   "kaynak": "takvim9"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Saniye Bora Fıçı",
+   "yer": "Foça, İzmir",
+   "onceki": "CHP",
+   "tarih": "2026-09-10",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mustafa Dursun",
+   "yer": "Akkışla, Kayseri",
+   "onceki": "CHP",
+   "tarih": "2026-09-10",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Şeref Güleser",
+   "yer": "Felahiye, Kayseri",
+   "onceki": "CHP",
+   "tarih": "2026-09-10",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Turan Sayılgan",
+   "yer": "Sungu, Muş",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-09-10",
+   "kaynak": "referans"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Ahmet Başbaydar",
+   "yer": "Üsküdar, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-04",
+   "kaynak": "dogru"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Ayhan Aydın",
+   "yer": "Üsküdar, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-04",
+   "kaynak": "dogru"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Hüseyin Kazan",
+   "yer": "Üsküdar, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-04",
+   "kaynak": "dogru"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Tahsin Usta",
+   "yer": "Üsküdar, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-09-04",
+   "kaynak": "dogru"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Bülent Yılmaz",
+   "yer": "Gölbaşı, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-08-27",
+   "kaynak": "takvim8"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Hamza Duran",
+   "yer": "Gölbaşı, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-08-27",
+   "kaynak": "takvim8"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Hacı Kadir Yıldırım",
+   "yer": "Gölbaşı, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-08-27",
+   "kaynak": "takvim8"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Aydın Gülhan",
+   "yer": "Gölbaşı, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-08-27",
+   "kaynak": "takvim8"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Mehmet Kanık",
+   "yer": "Gölbaşı, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-08-27",
+   "kaynak": "takvim8"
+  },
+  {
+   "tur": "meclis",
+   "ad": "Ali Özçelik",
+   "yer": "Gölbaşı, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-08-27",
+   "kaynak": "takvim8"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Yakup Odabaşı",
+   "yer": "Gölbaşı, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-08-14",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Selim Çırpanoğlu",
+   "yer": "Kahramankazan, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-08-14",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Tuncer Başoğlu",
+   "yer": "Hayrabolu, Tekirdağ",
+   "onceki": "CHP",
+   "tarih": "2026-08-14",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Engin Uysal",
+   "yer": "Domaniç, Kütahya",
+   "onceki": "CHP",
+   "tarih": "2026-08-14",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Saim Zileli",
+   "yer": "Eceabat, Çanakkale",
+   "onceki": "CHP",
+   "tarih": "2026-08-14",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Türkan Kayır",
+   "yer": "İdil, Şırnak",
+   "onceki": "DEM Parti",
+   "tarih": "2026-08-14",
+   "kaynak": "birgun"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Ali Kemal Derin",
+   "yer": "Tavşanlı, Kütahya",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-08-14",
+   "kaynak": "birgun"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Mehmet Mustafa Gürban",
+   "yer": "Gaziantep",
+   "onceki": "İYİ Parti",
+   "tarih": "2026-08-14",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Mustafa Bilici",
+   "yer": "İzmir",
+   "onceki": "Yeni Yol",
+   "tarih": "2026-08-14",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Ömer Karakaş",
+   "yer": "Aydın",
+   "onceki": "İYİ Parti",
+   "tarih": "2026-08-14",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Eren Ali Bingöl",
+   "yer": "Tuzla, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-08-01",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Orhan Çerkez",
+   "yer": "Çekmeköy, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-08-01",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Sacit Terzi",
+   "yer": "Şile, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-08-01",
+   "kaynak": "yeniankara",
+   "vekil": true
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mesut Özarslan",
+   "yer": "Keçiören, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-06-25",
+   "kaynak": "yeniankara",
+   "tarihYazi": "Haziran 2026"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mehmet Özcan",
+   "yer": "Keşan, Edirne",
+   "onceki": "CHP",
+   "tarih": "2026-06-25",
+   "kaynak": "yeniankara",
+   "tarihYazi": "Haziran 2026"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Nimet Özdemir",
+   "yer": "İstanbul",
+   "onceki": "CHP",
+   "tarih": "2026-06-24",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Levent Koç",
+   "yer": "Haymana, Ankara",
+   "onceki": "CHP",
+   "tarih": "2026-06-22",
+   "kaynak": "yeniankara"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Ersin Beyaz",
+   "yer": "İstanbul",
+   "onceki": "İYİ Parti",
+   "tarih": "2026-06-10",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Burcu Köksal",
+   "yer": "Afyonkarahisar",
+   "onceki": "CHP",
+   "tarih": "2026-05-12",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Veysel Topçu",
+   "yer": "Dinar, Afyonkarahisar",
+   "onceki": "CHP",
+   "tarih": "2026-05-12",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Kadir Kumbul",
+   "yer": "Serik, Antalya",
+   "onceki": "CHP",
+   "tarih": "2026-04-16",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Muammer Çelikbaş",
+   "yer": "Bozköy, Niğde",
+   "onceki": "CHP",
+   "tarih": "2026-04-01",
+   "kaynak": "yeniankara",
+   "tarihYazi": "İlkbahar 2026"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Hasan Turgut",
+   "yer": "Karalar, Şırnak",
+   "onceki": "CHP",
+   "tarih": "2026-01-26",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Şenol Öncül",
+   "yer": "Aşdağul, Çorum",
+   "onceki": "CHP",
+   "tarih": "2026-01-26",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Hasan Ufuk Çakır",
+   "yer": "Mersin",
+   "onceki": "CHP",
+   "tarih": "2026-01-07",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "vekil",
+   "ad": "İrfan Karatutlu",
+   "yer": "Kahramanmaraş",
+   "onceki": "DEVA",
+   "tarih": "2026-01-07",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "vekil",
+   "ad": "İsa Mesih Şahin",
+   "yer": "İstanbul",
+   "onceki": "Gelecek",
+   "tarih": "2026-01-07",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "baskan",
+   "ad": "İsa Yıldırım",
+   "yer": "Aksu, Antalya",
+   "onceki": "CHP",
+   "tarih": "2025-11-19",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Gökhan Budak",
+   "yer": "Göle, Ardahan",
+   "onceki": "CHP",
+   "tarih": "2025-10-08",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Özlem Vural Gürzel",
+   "yer": "Beykoz, İstanbul",
+   "onceki": "CHP",
+   "tarih": "2025-09-13",
+   "kaynak": "yeniankara",
+   "vekil": true
+  },
+  {
+   "tur": "baskan",
+   "ad": "Hasan Ustaoğlu",
+   "yer": "Seydişehir, Konya",
+   "onceki": "CHP",
+   "tarih": "2025-09-11",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Özlem Çerçioğlu",
+   "yer": "Aydın Büyükşehir",
+   "onceki": "CHP",
+   "tarih": "2025-08-14",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mustafa İberya Arıkan",
+   "yer": "Söke, Aydın",
+   "onceki": "CHP",
+   "tarih": "2025-08-14",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Malik Ercan",
+   "yer": "Yenipazar, Aydın",
+   "onceki": "CHP",
+   "tarih": "2025-08-14",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Osman Yıldırımkaya",
+   "yer": "Sultanhisar, Aydın",
+   "onceki": "CHP",
+   "tarih": "2025-08-14",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Umut Yılmaz",
+   "yer": "Şehitkamil, Gaziantep",
+   "onceki": "CHP",
+   "tarih": "2025-08-14",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Yasemin Fazlaca",
+   "yer": "Altınova, Yalova",
+   "onceki": "CHP",
+   "tarih": "2025-08-14",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Hasan Ekici",
+   "yer": "Konya",
+   "onceki": "Gelecek",
+   "tarih": "2025-05-14",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Mehmet Salim Ensarioğlu",
+   "yer": "İstanbul",
+   "onceki": "İYİ Parti",
+   "tarih": "2025-02-23",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Serap Yazıcı Özbudun",
+   "yer": "Antalya",
+   "onceki": "Gelecek",
+   "tarih": "2025-02-23",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Ünal Karaman",
+   "yer": "Konya",
+   "onceki": "İYİ Parti",
+   "tarih": "2025-02-23",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Hamit Tutuş",
+   "yer": "Hasankeyf, Batman",
+   "onceki": "CHP",
+   "tarih": "2025-02-19",
+   "kaynak": "diken"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Kürşad Zorlu",
+   "yer": "Ankara",
+   "onceki": "İYİ Parti",
+   "tarih": "2025-01-21",
+   "kaynak": "referandom"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Nebi Hatipoğlu",
+   "yer": "Eskişehir",
+   "onceki": "İYİ Parti",
+   "tarih": "2025-01-01",
+   "kaynak": "memurlar",
+   "tarihYazi": "Şubat 2025’ten önce"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Ahmet Ersagun Yücel",
+   "yer": "İstanbul",
+   "onceki": "İYİ Parti",
+   "tarih": "2025-01-01",
+   "kaynak": "memurlar",
+   "tarihYazi": "Şubat 2025’ten önce"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Seyithan İzsiz",
+   "yer": "İstanbul",
+   "onceki": "İYİ Parti",
+   "tarih": "2025-01-01",
+   "kaynak": "memurlar",
+   "tarihYazi": "Şubat 2025’ten önce"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Dursun Ataş",
+   "yer": "Kayseri",
+   "onceki": "İYİ Parti",
+   "tarih": "2025-01-01",
+   "kaynak": "memurlar",
+   "tarihYazi": "Şubat 2025’ten önce"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Mustafa Nedim Yamalı",
+   "yer": "Ankara",
+   "onceki": "Gelecek",
+   "tarih": "2025-01-01",
+   "kaynak": "memurlar",
+   "tarihYazi": "Şubat 2025’ten önce"
+  },
+  {
+   "tur": "vekil",
+   "ad": "Suat Pamukçu",
+   "yer": "İstanbul",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-01-01",
+   "kaynak": "memurlar",
+   "tarihYazi": "Şubat 2025’ten önce"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mustafa Güzel",
+   "yer": "Karkamış, Gaziantep",
+   "onceki": "CHP",
+   "tarih": "2024-12-05",
+   "kaynak": "diken"
+  }
+ ]
+}

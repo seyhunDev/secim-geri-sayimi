@@ -28,6 +28,60 @@
       }
     },
     {
+      "firma": "AREA",
+      "tarih": "15–18 Ara 2026",
+      "kisi": "2.021",
+      "kapsam": "Kaynakta yok",
+      "yontem": "Kaynakta yok",
+      "hataPayi": "Kaynakta yok",
+      "kaynak": "Seçim Sayacı",
+      "link": "https://secimsayaci.com/anketler/area-1-25-aralik-2026-genel",
+      "oranlar": {
+        "AK Parti": 30.0,
+        "YENİ Parti": 22.5,
+        "DEM Parti": 7.7,
+        "İYİ Parti": 6.7,
+        "MHP": 7.4,
+        "CHP": 7.4
+      }
+    },
+    {
+      "firma": "GENAR",
+      "tarih": "Aralık 2026",
+      "kisi": "Kaynakta yok",
+      "kapsam": "Kaynakta yok",
+      "yontem": "Kaynakta yok",
+      "hataPayi": "Kaynakta yok",
+      "kaynak": "Seçim Sayacı",
+      "link": "https://secimsayaci.com/anketler/genar-1-31-aralik-2026-genel",
+      "oranlar": {
+        "AK Parti": 32.8,
+        "YENİ Parti": 23.2,
+        "DEM Parti": 10.6,
+        "İYİ Parti": 6.7,
+        "MHP": 9.0,
+        "CHP": 5.3
+      }
+    },
+    {
+      "firma": "Rota",
+      "tarih": "Aralık 2026",
+      "kisi": "3.985",
+      "kapsam": "29 il",
+      "yontem": "Kaynakta yok",
+      "hataPayi": "Kaynakta yok",
+      "kaynak": "Seçim Sayacı",
+      "link": "https://secimsayaci.com/anketler/rota-1-16-aralik-2026-genel",
+      "oranlar": {
+        "AK Parti": 27.8,
+        "YENİ Parti": 33.3,
+        "DEM Parti": 9.8,
+        "İYİ Parti": 8.5,
+        "MHP": 5.4,
+        "CHP": 2.5
+      }
+    },
+    {
       "firma": "PİAR",
       "tarih": "8–11 Ara 2026",
       "kisi": "2.060",
@@ -46,6 +100,24 @@
       }
     },
     {
+      "firma": "SONAR",
+      "tarih": "Aralık 2026",
+      "kisi": "Kaynakta yok",
+      "kapsam": "Kaynakta yok",
+      "yontem": "Kaynakta yok",
+      "hataPayi": "Kaynakta yok",
+      "kaynak": "Seçim Sayacı",
+      "link": "https://secimsayaci.com/anketler/sonar-1-8-aralik-2026-genel",
+      "oranlar": {
+        "AK Parti": 27.1,
+        "YENİ Parti": 29.5,
+        "DEM Parti": 8.1,
+        "İYİ Parti": 10.1,
+        "MHP": 6.1,
+        "CHP": 3.2
+      }
+    },
+    {
       "firma": "HBS",
       "tarih": "1–7 Ara 2026",
       "kisi": "3.000",
@@ -61,6 +133,60 @@
         "İYİ Parti": 10.9,
         "MHP": 7.8,
         "CHP": 7.6
+      }
+    },
+    {
+      "firma": "Atlas",
+      "tarih": "1–6 Ara 2026",
+      "kisi": "2.400",
+      "kapsam": "Kaynakta yok",
+      "yontem": "Kaynakta yok",
+      "hataPayi": "Kaynakta yok",
+      "kaynak": "Seçim Sayacı",
+      "link": "https://secimsayaci.com/anketler/atlas-1-6-aralik-2026-genel",
+      "oranlar": {
+        "AK Parti": 31.9,
+        "YENİ Parti": 21.2,
+        "DEM Parti": 8.1,
+        "İYİ Parti": 10.6,
+        "MHP": 8.0,
+        "CHP": 6.9
+      }
+    },
+    {
+      "firma": "İLSA",
+      "tarih": "Aralık 2026",
+      "kisi": "2.000",
+      "kapsam": "Kaynakta yok",
+      "yontem": "Kaynakta yok",
+      "hataPayi": "Kaynakta yok",
+      "kaynak": "Seçim Sayacı",
+      "link": "https://secimsayaci.com/anketler/ilsa-1-6-aralik-2026-genel",
+      "oranlar": {
+        "AK Parti": 25.8,
+        "YENİ Parti": 24.8,
+        "DEM Parti": 9.0,
+        "İYİ Parti": 11.5,
+        "MHP": 4.7,
+        "CHP": 5.4
+      }
+    },
+    {
+      "firma": "MAK",
+      "tarih": "6 Kas – 6 Ara 2026",
+      "kisi": "6.400",
+      "kapsam": "51 il",
+      "yontem": "Kaynakta yok",
+      "hataPayi": "±1,23 puan",
+      "kaynak": "Seçim Sayacı",
+      "link": "https://secimsayaci.com/anketler/mak-1-23-aralik-2026-genel",
+      "oranlar": {
+        "AK Parti": 29.1,
+        "YENİ Parti": 24.6,
+        "DEM Parti": 8.5,
+        "İYİ Parti": 8.9,
+        "MHP": 7.4,
+        "CHP": 7.0
       }
     },
     {

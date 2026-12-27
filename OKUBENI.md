@@ -16,3 +16,7 @@ Derleme gerektirmez. Yerelde çalıştırmak için bu klasörde `python3 -m http
 - `veri/ikili-anketler.json` içindeki `taraf`: adayın `iktidar` ya da `muhalefet` tarafı. Seçimde sol taraf iktidar, sağ taraf muhalefettir
 
 Seçim tarihi, 6271 sayılı Kanun'un 3. maddesindeki normal seçim günüdür (7 Mayıs 2028). Meclis erken seçim kararı alırsa `veri/ayar.json` güncellenir. Sonuçlar aşaması 2023 seçiminin kesin sonuçlarını gösterir ve yalnızca deneme sayfasında görünür. 2028 sonuç bağlantısı kurulunca `sonucBagli` açılır.
+
+## Kararsızlar ve parti değiştirenler
+- `veri/kararsizlar.json`: `anketler` (firma firma), `aylar` (aynı firmanın aylık ölçümleri), `hesap` (kaydırma çubuğunun ham oranları). Yeni ay gelince üçü de güncellenir.
+- `veri/gecenler.json`: `kisiler` (`tur`: baskan, meclis, vekil), `onde` (eleştiri ve kendi açıklaması birlikte), `kaynaklar`. Sayılar listeden hesaplanır.

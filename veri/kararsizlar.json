@@ -42,5 +42,81 @@
    "kaynak": "Gündemar",
    "link": "https://www.gundemar.com/anketler/cumhurbaskanligi-secim-anketi"
   }
+ ],
+ "aylar": [
+  {
+   "ay": "Ekim",
+   "tarih": "4–10 Eki 2026",
+   "kararsiz": 18.8,
+   "oyVermez": 15.4,
+   "cevapsiz": 3.6,
+   "kaynak": "ABC Gazetesi",
+   "link": "https://abcgazetesi.com.tr/politika/asal-arastirmanin-ekim-2026-anketi-kararsiz-secmen-yuzde-188e-ulasti-875296"
+  },
+  {
+   "ay": "Kasım",
+   "tarih": "8–15 Kas 2026",
+   "kararsiz": 18.6,
+   "oyVermez": 13.6,
+   "cevapsiz": 4.5,
+   "kaynak": "Cumhuriyet",
+   "link": "https://www.cumhuriyet.com.tr/turkiye/asal-arastirma-nin-kasim-2026-secim-anketi-aciklandi-secmenin-yuzde-36-7-si-sandiktan-uzaklasti-2556922"
+  },
+  {
+   "ay": "Aralık",
+   "tarih": "10–18 Ara 2026",
+   "kararsiz": 14.2,
+   "oyVermez": 11.8,
+   "cevapsiz": 5.8,
+   "kaynak": "Gazete Emek",
+   "link": "https://www.gazeteemek.net/secim-anketinde-dikkat-ceken-sonuc-kararsizlarin-orani-yuzde-318"
+  }
+ ],
+ "hesap": [
+  {
+   "ad": "Partiler, Aralık",
+   "firma": "ASAL",
+   "tarih": "10–18 Ara 2026",
+   "kisi": "2.025",
+   "a": "AK Parti",
+   "b": "YENİ Parti",
+   "aOran": 20.8,
+   "bOran": 16.6,
+   "kararsiz": 14.2,
+   "aRenk": "#1536b5",
+   "bRenk": "#cf2418",
+   "kaynak": "Gazete Emek",
+   "link": "https://www.gazeteemek.net/secim-anketinde-dikkat-ceken-sonuc-kararsizlarin-orani-yuzde-318"
+  },
+  {
+   "ad": "Partiler, Kasım",
+   "firma": "ASAL",
+   "tarih": "8–15 Kas 2026",
+   "kisi": "2.005",
+   "a": "AK Parti",
+   "b": "YENİ Parti",
+   "aOran": 18.8,
+   "bOran": 16.1,
+   "kararsiz": 18.6,
+   "aRenk": "#1536b5",
+   "bRenk": "#cf2418",
+   "kaynak": "Cumhuriyet",
+   "link": "https://www.cumhuriyet.com.tr/turkiye/asal-arastirma-nin-kasim-2026-secim-anketi-aciklandi-secmenin-yuzde-36-7-si-sandiktan-uzaklasti-2556922"
+  },
+  {
+   "ad": "Erdoğan – İmamoğlu",
+   "firma": "Gündemar",
+   "tarih": "28–31 Tem 2026",
+   "kisi": "2.300",
+   "a": "Erdoğan",
+   "b": "İmamoğlu",
+   "aOran": 33.72,
+   "bOran": 45.57,
+   "kararsiz": 7.95,
+   "aRenk": "#1536b5",
+   "bRenk": "#0b8078",
+   "kaynak": "Gündemar",
+   "link": "https://www.gundemar.com/anketler/cumhurbaskanligi-secim-anketi"
+  }
  ]
 }
