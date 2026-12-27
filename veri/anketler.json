@@ -1,0 +1,85 @@
+{
+  "sonKontrol": "2026-12-27",
+  "partiler": [
+    "AK Parti",
+    "YENİ Parti",
+    "DEM Parti",
+    "İYİ Parti",
+    "MHP",
+    "CHP"
+  ],
+  "anketler": [
+    {
+      "firma": "ASAL",
+      "tarih": "10–18 Ara 2026",
+      "kisi": "2.025",
+      "kapsam": "28 il",
+      "yontem": "Kaynakta yok",
+      "hataPayi": "±2,41 puan",
+      "kaynak": "Politikam",
+      "link": "https://www.politikam.com/asal-arastirma-son-secim-anketi-aralik-2026-partilerin-oy-oranlari-belli-oldu",
+      "oranlar": {
+        "AK Parti": 30.5,
+        "YENİ Parti": 24.3,
+        "DEM Parti": 9.8,
+        "İYİ Parti": 7.3,
+        "MHP": 8.2,
+        "CHP": 5.6
+      }
+    },
+    {
+      "firma": "PİAR",
+      "tarih": "8–11 Ara 2026",
+      "kisi": "2.060",
+      "kapsam": "26 il",
+      "yontem": "Telefon",
+      "hataPayi": "±2,16 puan",
+      "kaynak": "Cumhuriyet",
+      "link": "https://www.cumhuriyet.com.tr/siyaset/son-ankette-erdogan-i-uzecek-sonuc-birinci-sira-degisti-yeni-parti-yukseldi-akp-geriledi-2564794",
+      "oranlar": {
+        "AK Parti": 28.1,
+        "YENİ Parti": 29.1,
+        "DEM Parti": 8.6,
+        "İYİ Parti": 9.3,
+        "MHP": 9.4,
+        "CHP": 5.1
+      }
+    },
+    {
+      "firma": "HBS",
+      "tarih": "1–7 Ara 2026",
+      "kisi": "3.000",
+      "kapsam": "Kaynakta yok",
+      "yontem": "Yüz yüze",
+      "hataPayi": "±1,98 puan",
+      "kaynak": "Cumhuriyet",
+      "link": "https://www.cumhuriyet.com.tr/turkiye/son-secim-anketinde-partilerin-oy-oranlari-belli-oldu-akp-ve-yeni-parti-arasindaki-fark-dikkat-cekti-2563792",
+      "oranlar": {
+        "AK Parti": 26.1,
+        "YENİ Parti": 23.6,
+        "DEM Parti": 9.3,
+        "İYİ Parti": 10.9,
+        "MHP": 7.8,
+        "CHP": 7.6
+      }
+    },
+    {
+      "firma": "MetroPOLL",
+      "tarih": "14–19 Kas 2026",
+      "kisi": "1.206",
+      "kapsam": "28 il",
+      "yontem": "Kaynakta yok",
+      "hataPayi": "±2,76 puan",
+      "kaynak": "Cumhuriyet",
+      "link": "https://www.cumhuriyet.com.tr/turkiye/son-secim-anketi-aciklandi-secmenin-yuzde-29-4-u-parti-tercihi-belirtmedi-2562430",
+      "oranlar": {
+        "AK Parti": 34.3,
+        "YENİ Parti": 28.2,
+        "DEM Parti": 8.8,
+        "İYİ Parti": 8.1,
+        "MHP": 3.6,
+        "CHP": 2.6
+      }
+    }
+  ]
+}

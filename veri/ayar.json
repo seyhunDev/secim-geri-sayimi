@@ -1,0 +1,65 @@
+{
+  "denemeYayini": true,
+  "sonuclarOrnek": true,
+  "secim": {
+    "gun": "2028-05-07",
+    "acilis": "08:00",
+    "kapanis": "17:00",
+    "yayin": "21:00",
+    "utc": "+03:00"
+  },
+  "bilesenler": {
+    "genel": [
+      "yaris",
+      "neden",
+      "kitle",
+      "anket",
+      "sistem"
+    ],
+    "son10": [
+      "takvim",
+      "hazirlik",
+      "sistem"
+    ],
+    "son5": [
+      "adimlar",
+      "saatler",
+      "sistem"
+    ],
+    "son1": [
+      "saatSaat",
+      "hazirlik",
+      "adimlar"
+    ],
+    "secim": [
+      "akis",
+      "sira",
+      "adimlar"
+    ],
+    "sonuc": [
+      "ilerleme",
+      "iller",
+      "sonra"
+    ]
+  },
+  "hazirlik": {
+    "son10": [
+      "Sandığımı öğrendim",
+      "T.C. numaralı kimliğim hazır",
+      "Pazar günkü yolumu planladım",
+      "Bir yakınıma hatırlattım"
+    ],
+    "son1": [
+      "Kimliğim",
+      "Okulum ve sandık numaram",
+      "Gideceğim saat"
+    ]
+  },
+  "besGun": [
+    "Sandığını öğren",
+    "Kimliğini bul",
+    "Pusulaları tanı",
+    "Yolunu planla",
+    "Erken yat"
+  ]
+}

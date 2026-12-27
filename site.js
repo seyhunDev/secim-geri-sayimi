@@ -1,0 +1,218 @@
+// Seçim geri sayımı. Aşamayı seçim tarihinden hesaplar, deneme sayfasında elle seçtirir.
+(() => {
+  const GUN = 864e5, SAAT = 36e5, DK = 6e4;
+  const DILIM = 'Europe/Istanbul';
+  const ADLAR = {
+    yaris: 'Aday yarışı', neden: 'Neden önemli', kitle: 'Seçmen kitlesi', anket: 'Anketler', sistem: 'Seçim sistemi', takvim: 'Takvim',
+    hazirlik: 'Hazırlık listesi', adimlar: 'Oy verme adımları', saatler: 'Oy verme saatleri', saatSaat: 'Saat saat son gün',
+    akis: 'Günün akışı', sira: 'Sırada bekleyenler', ilerleme: 'Sayım ilerlemesi', iller: 'İl sonuçları', sonra: 'Bundan sonra',
+  };
+  const DONEMLER = [['genel', 'Genel'], ['son10', 'Son 10 gün'], ['son5', 'Son 5 gün'], ['son1', 'Son 1 gün'], ['secim', 'Seçim anı'], ['kapandi', 'Sandıklar kapandı'], ['sonuc', 'Sonuçlar']];
+  const RENK = { son10: '#5fd3ca', son1: '#5fd3ca' };
+  const G = window.GOMULU; // tek dosyalık sürümde veriler sayfanın içinde gelir
+  const KOK = document.documentElement.dataset.kok || './';
+  let deneme = document.documentElement.dataset.mod === 'deneme';
+
+  const el = (id) => document.getElementById(id);
+  const iki = (n) => String(n).padStart(2, '0');
+  const yaz = (secenek, t) => new Intl.DateTimeFormat('tr-TR', { timeZone: DILIM, ...secenek }).format(t);
+  const saatYaz = (t) => yaz({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }, t).replace(':', '.');
+  const gunAy = (t) => yaz({ day: 'numeric', month: 'long' }, t);
+  const gunAdi = (t) => yaz({ weekday: 'long' }, t);
+  const kacis = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const yuzde = (n) => '%' + (Math.round((n + 1e-9) * 10) / 10).toFixed(1).replace('.', ',');
+  const oku = (k, yedek) => { try { return JSON.parse(localStorage.getItem('secim.' + k)) ?? yedek; } catch { return yedek; } };
+  const sakla = (k, v) => { try { localStorage.setItem('secim.' + k, JSON.stringify(v)); } catch { /* depolama kapalı olabilir */ } };
+
+  async function getir(yol, tur) {
+    if (G) return G[yol];
+    const y = await fetch(KOK + yol);
+    if (!y.ok) throw new Error(yol + ' ' + y.status);
+    return y[tur]();
+  }
+
+  let ayar, anketler, ikili, sayfalar, secim, donem = 'genel', kayma = 0, cizilen = '', kapali;
+
+  function secimHesapla(s) {
+    const an = (saat) => Date.parse(`${s.gun}T${saat}:00${s.utc}`);
+    const acilis = an(s.acilis);
+    return { acilis, kapanis: an(s.kapanis), yayin: an(s.yayin), ikinci: acilis + 14 * GUN };
+  }
+  function asamaBul(t) {
+    if (t >= secim.yayin) return 'sonuc';
+    if (t >= secim.acilis) return 'secim';
+    const kalan = secim.acilis - t;
+    return kalan <= GUN ? 'son1' : kalan <= 5 * GUN ? 'son5' : kalan <= 10 * GUN ? 'son10' : 'genel';
+  }
+  // Deneme sayfasında her dönem için o döneme düşen örnek bir an
+  function ornekAn(d) {
+    const a = secim.acilis;
+    return {
+      genel: Math.min(Date.now(), a - 11 * GUN), son10: a - 9 * GUN - 14 * SAAT, son5: a - 4 * GUN - 11 * SAAT - 20 * DK,
+      son1: a - 14 * SAAT - 20 * DK, secim: a + (secim.kapanis - a) * 0.38, kapandi: secim.kapanis + (secim.yayin - secim.kapanis) / 2,
+      sonuc: secim.yayin + 40 * DK,
+    }[d];
+  }
+  const simdi = () => Date.now() + (deneme ? kayma : 0);
+
+  function anketCiz(kutu) {
+    const { partiler, anketler: liste } = anketler, ust = 40;
+    const satir = partiler.map((p) => {
+      const v = liste.map((a) => a.oranlar[p]).filter((x) => x != null), o = v.reduce((x, y) => x + y, 0) / v.length;
+      const nokta = v.map((x) => `<span style="position:absolute;left:${x / ust * 100}%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:currentColor;opacity:.45"></span>`).join('');
+      return `<div style="display:grid;grid-template-columns:92px minmax(0,1fr) 58px;align-items:center;gap:12px;font-size:17px"><span>${kacis(p)}</span><div aria-hidden="true" style="position:relative;height:28px"><div style="position:absolute;left:0;right:0;top:13.5px;height:1px;background:#0a133333"></div>${nokta}<span style="position:absolute;left:${o / ust * 100}%;top:2px;width:4px;height:24px;margin-left:-2px;background:currentColor"></span></div><strong style="text-align:right;font-weight:650;font-variant-numeric:tabular-nums">${yuzde(o)}</strong></div>`;
+    }).join('');
+    const tablo = (it) => '<dl style="margin:0;flex:1 1 200px;min-width:0">' + it.map(([a, b]) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;line-height:1.4"><dt>${kacis(a)}</dt><dd style="margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums">${kacis(b)}</dd></div>`).join('') + '</dl>';
+    const ayrinti = liste.map((a, i) => {
+      const oran = partiler.filter((p) => a.oranlar[p] != null).map((p) => [p, yuzde(a.oranlar[p])]);
+      const diger = 100 - Object.values(a.oranlar).reduce((x, y) => x + y, 0);
+      const link = /^https:\/\//.test(a.link) ? `<a href="${kacis(a.link)}" target="_blank" rel="noopener" style="color:#1536b5;font-size:15px;display:inline-flex;align-items:center;min-height:44px">Kaynağı aç: ${kacis(a.kaynak)}</a>` : '';
+      return `<details${i ? '' : ' open'} style="border-top:1px solid #0a133326"><summary style="min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-size:17px;list-style:none"><strong style="font-weight:650">${kacis(a.firma)}</strong><span style="font-size:15px;display:flex;align-items:center;gap:12px">${kacis(a.tarih)}<span class="ok" aria-hidden="true"></span></span></summary><div style="padding:2px 0 20px"><div style="display:flex;flex-wrap:wrap;gap:8px 32px">${tablo([...oran, ['Diğer partiler', yuzde(diger)]])}${tablo([['Görüşülen', a.kisi + ' kişi'], ['Kapsam', a.kapsam], ['Yöntem', a.yontem], ['Hata payı', a.hataPayi]])}</div>${link}</div></details>`;
+    }).join('');
+    kutu.innerHTML = satir + '<div>' + ayrinti + '</div>';
+  }
+
+  function hazirlikCiz(kutu, asama) {
+    const isler = ayar.hazirlik[asama], anahtar = 'hazirlik.' + asama;
+    let ok = oku(anahtar, []);
+    kutu.innerHTML = isler.map((ad) => `<button type="button" style="appearance:none;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent);color:inherit;font:inherit;text-align:left;display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 0;cursor:pointer"><span aria-hidden="true" class="isaret" style="flex:none;width:26px;height:26px;box-sizing:border-box;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 18 18"><path d="M3 9.5 7.2 14 15 4.5" fill="none" stroke="#0a1333" stroke-width="3"/></svg></span><span style="font-size:17px;line-height:1.35">${kacis(ad)}</span></button>`).join('');
+    const boya = () => {
+      [...kutu.children].forEach((b, i) => {
+        const v = ok.includes(i), im = b.querySelector('.isaret');
+        b.setAttribute('aria-pressed', v); im.style.background = v ? RENK[asama] : 'transparent'; im.firstChild.style.opacity = v ? 1 : 0;
+      });
+      degerYaz({ tamam: ok.length, toplam: isler.length });
+    };
+    [...kutu.children].forEach((b, i) => b.addEventListener('click', () => { ok = ok.includes(i) ? ok.filter((x) => x !== i) : [...ok, i]; sakla(anahtar, ok); boya(); }));
+    boya();
+  }
+
+  function degerYaz(d) {
+    for (const [k, v] of Object.entries(d)) document.querySelectorAll(`#sayfa [data-v="${k}"]`).forEach((e) => { if (e.textContent !== String(v)) e.textContent = v; });
+  }
+
+  function sayfaCiz(asama) {
+    const s = el('sayfa');
+    if (asama === 'sonuc' && ayar.sonuclarOrnek && !deneme) {
+      s.innerHTML = '<div class="bekle"><h1>Sonuçlar bekleniyor</h1><p>Resmî sonuç bağlantısı kurulunca sonuçlar burada görünecek.</p></div>';
+      document.body.style.background = '#fff';
+      return;
+    }
+    s.innerHTML = sayfalar[asama];
+    document.body.style.background = s.querySelector('[data-zemin]').dataset.zemin;
+    s.querySelectorAll('[data-bilesen]').forEach((b) => {
+      b.hidden = !ayar.bilesenler[asama].includes(b.dataset.bilesen) || (deneme && (kapali[asama] || []).includes(b.dataset.bilesen));
+    });
+    const a = s.querySelector('[data-anket]'), h = s.querySelector('[data-isler]');
+    if (a) anketCiz(a);
+    if (h) hazirlikCiz(h, asama);
+    const y = s.querySelector('[data-yaris]');
+    if (y && window.yarisKur) window.yarisKur(y, ikili);
+    const { acilis, kapanis, yayin, ikinci } = secim, tarih = (t) => gunAy(t) + ', ' + saatYaz(t), gs = (t) => gunAdi(t) + ' ' + saatYaz(t);
+    const onceki18 = acilis - 14 * SAAT, uzun = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
+    degerYaz({
+      tarihYazi: yaz(uzun, acilis), ikinciTarihYazi: yaz(uzun, ikinci), ikinciTarih: tarih(ikinci),
+      acilisTarih: tarih(acilis), kapanisTarih: tarih(kapanis), yayinTarih: tarih(yayin), propagandaTarih: tarih(onceki18),
+      acilisSaat: saatYaz(acilis), kapanisSaat: saatYaz(kapanis), yayinSaat: saatYaz(yayin),
+      acilisGun: gs(acilis), propagandaGun: gs(onceki18), alkolGun: gs(acilis - 2 * SAAT),
+      anketTarih: yaz({ day: 'numeric', month: 'long', year: 'numeric' }, Date.parse(anketler.sonKontrol + 'T12:00:00Z')),
+    });
+  }
+
+  function akisCiz(asama, t) {
+    const s = el('sayfa'), { acilis, kapanis, yayin } = secim, kalan = acilis - t;
+    const kur = (k, imza, html) => { const e = s.querySelector(k); if (e && e.dataset.imza !== imza) { e.dataset.imza = imza; e.innerHTML = html(); } return e; };
+    const bugun10 = 9 - Math.floor(kalan / GUN);
+    const g = kur('[data-gunler]', 'g' + bugun10, () => Array.from({ length: 10 }, (_, i) => `<div style="height:14px;border-radius:7px;background:${i <= bugun10 ? '#0a1333' : '#fff'}"></div>`).join(''));
+    if (g) g.setAttribute('aria-label', `Son on günün ${bugun10 + 1}. günü`);
+    const b5 = 4 - Math.floor(kalan / GUN);
+    kur('[data-bes]', 'b' + b5, () => ayar.besGun.map((ad, i) => `<li${i === b5 ? ' aria-current="date"' : ''} style="flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px"><div style="height:${30 * (5 - i)}px;background:${i === b5 ? '#0a1333' : i < b5 ? '#0a133340' : '#fff'}"></div><span style="font-size:16px;line-height:1.35"><strong style="font-weight:750">${yaz({ weekday: 'short' }, acilis - (5 - i) * GUN)}</strong><span class="gz"> ${kacis(ad)}</span></span></li>`).join(''));
+    const saat = 23 - Math.floor(kalan / SAAT);
+    kur('[data-saatler]', 's' + saat, () => Array.from({ length: 24 }, (_, i) => { const n = i === 10 || i === 23; return `<div style="flex:1;height:${n ? 56 : 28}px;background:${i < saat ? '#ffffff40' : i === saat || n ? '#5fd3ca' : '#fff'}"></div>`; }).join(''));
+    const il = s.querySelector('[data-ilerleme]');
+    if (il) il.style.width = Math.min(100, Math.max(0, (t - acilis) / (yayin - acilis) * 100)) + '%';
+    if (asama === 'secim') {
+      const acik = t < kapanis;
+      degerYaz(acik ? { secimBaslik: 'Sandıklar açık', secimSayac: 'Kapanışa kalan', secimKisa: 'Kapanışa' } : { secimBaslik: 'Sandıklar kapandı', secimSayac: 'Yayın yasağının bitişine kalan', secimKisa: 'Yasağın bitişine' });
+      s.querySelectorAll('header a, [data-bilesen="sira"], [data-bilesen="adimlar"]').forEach((e) => { if (!acik) e.hidden = true; });
+    }
+  }
+
+  function tik() {
+    const t = simdi(), asama = asamaBul(t), imza = [asama, asama === 'secim' && t >= secim.kapanis, deneme].join();
+    if (imza !== cizilen) { cizilen = imza; sayfaCiz(asama); }
+    const hedef = asama === 'secim' ? (t < secim.kapanis ? secim.kapanis : secim.yayin) : asama === 'sonuc' ? secim.ikinci : secim.acilis;
+    const s = Math.max(0, Math.ceil((hedef - t) / 1000)), gun = Math.floor(s / 86400), saat = iki(Math.floor(s / 3600) % 24), dk = iki(Math.floor(s / 60) % 60), sn = iki(s % 60);
+    degerYaz({ gun, saat, dk, sn, toplamSaat: iki(Math.floor(s / 3600)), kisa: (gun ? gun + ' gün ' : '') + saat + ':' + dk + ':' + sn, simdi: saatYaz(t) });
+    akisCiz(asama, t);
+  }
+
+  function panelCiz() {
+    const p = el('panel');
+    if (!deneme) {
+      p.className = 'serit';
+      p.innerHTML = ayar.denemeYayini ? '<div><span>Deneme sürümü. Seçim tarihi örnektir.</span><a data-git="deneme" href="deneme/">Dönemleri dene</a></div>' : '';
+      return;
+    }
+    const d = ayar.secimDeneme, asama = donem === 'kapandi' ? 'secim' : donem;
+    const acikti = p.querySelector('details')?.open;
+    p.className = 'panel';
+    p.innerHTML = `<div><div class="ust"><h2>Deneme sayfası</h2><a data-git="canli" href="../">Siteye dön</a></div>
+<div class="donem" role="group" aria-label="Dönem">${DONEMLER.map(([k, ad]) => `<button type="button" data-donem="${k}" aria-pressed="${k === donem}">${ad}</button>`).join('')}</div>
+<details${acikti ? ' open' : ''}><summary>Tarih ve bileşenler<span class="ok" aria-hidden="true"></span></summary>
+<div class="secenek"><label>Seçim günü <input type="date" name="gun" value="${kacis(d.gun)}" required></label><label>Açılış <input type="time" name="acilis" value="${kacis(d.acilis)}" required></label><label>Kapanış <input type="time" name="kapanis" value="${kacis(d.kapanis)}" required></label></div>
+<div class="secenek" role="group" aria-label="Bu sayfanın bileşenleri">${ayar.bilesenler[asama].map((b) => `<label><input type="checkbox" data-b="${b}"${(kapali[asama] || []).includes(b) ? '' : ' checked'}>${ADLAR[b]}</label>`).join('')}</div>
+<p id="hata" role="alert" style="margin:0"></p><button type="button" data-sifirla>Denemeyi sıfırla</button></details></div>`;
+    p.querySelector('.donem [aria-pressed=true]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
+  function donemSec(d) { donem = d; kayma = ornekAn(d) - Date.now(); cizilen = ''; sakla('donem', d); tik(); }
+  function kipKur(yeni) {
+    deneme = yeni; cizilen = '';
+    secim = secimHesapla(deneme ? ayar.secimDeneme : ayar.secim);
+    panelCiz();
+    if (deneme) donemSec(donem); else tik();
+  }
+
+  function olaylar() {
+    const p = el('panel');
+    p.addEventListener('click', (e) => {
+      const git = e.target.closest('[data-git]'), d = e.target.closest('[data-donem]');
+      if (git && G) { e.preventDefault(); kipKur(git.dataset.git === 'deneme'); scrollTo(0, 0); }
+      if (d) { donem = d.dataset.donem; panelCiz(); donemSec(donem); p.querySelector(`[data-donem="${donem}"]`).focus(); }
+      if (e.target.closest('[data-sifirla]')) { kapali = {}; ayar.secimDeneme = { ...ayar.secim }; sakla('kapali', kapali); sakla('tarih', null); kipKur(true); }
+    });
+    p.addEventListener('change', (e) => {
+      const { b } = e.target.dataset, asama = donem === 'kapandi' ? 'secim' : donem;
+      if (b) {
+        const l = kapali[asama] || [];
+        kapali[asama] = e.target.checked ? l.filter((x) => x !== b) : [...l, b];
+        sakla('kapali', kapali); cizilen = ''; tik();
+      } else if (e.target.name) {
+        const y = { ...ayar.secimDeneme, [e.target.name]: e.target.value }, h = secimHesapla(y);
+        const hata = !(h.acilis < h.kapanis && h.kapanis < h.yayin) ? `Açılış kapanıştan, kapanış da ${y.yayin.replace(':', '.')} yayın saatinden önce olmalı.` : '';
+        el('hata').textContent = hata;
+        if (!hata) { ayar.secimDeneme = y; sakla('tarih', y); secim = h; donemSec(donem); }
+      }
+    });
+  }
+
+  async function basla() {
+    const adlar = ['genel', 'son10', 'son5', 'son1', 'secim', 'sonuc'];
+    try {
+      const [a, k, i, ...s] = await Promise.all([getir('veri/ayar.json', 'json'), getir('veri/anketler.json', 'json'), getir('veri/ikili-anketler.json', 'json'), ...adlar.map((x) => getir(`asamalar/${x}.html`, 'text'))]);
+      ayar = a; anketler = k; ikili = i; sayfalar = Object.fromEntries(adlar.map((x, n) => [x, s[n]]));
+    } catch (e) {
+      console.error(e);
+      el('sayfa').innerHTML = '<div class="bekle"><h1>Sayfa açılamadı</h1><p>Sayfayı yenileyip yeniden dene.</p></div>';
+      return;
+    }
+    kapali = oku('kapali', {});
+    const t = oku('tarih', null);
+    ayar.secimDeneme = t && Number.isFinite(secimHesapla(t).acilis) ? t : { ...ayar.secim };
+    const d = oku('donem', 'genel');
+    donem = DONEMLER.some(([x]) => x === d) ? d : 'genel';
+    olaylar(); kipKur(deneme); setInterval(tik, 250);
+  }
+  basla();
+})();
