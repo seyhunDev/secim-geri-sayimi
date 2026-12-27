@@ -1,7 +1,7 @@
 // Aday düellosu: sahne iki adayın rengine bölünür, sınır çizgisi anket ortalamasıdır.
 // Üstteki sınır "şimdi"yi gösterir, geçmiş aylar aşağı doğru akar.
 window.yarisKur = (kutu, veri) => {
-  const HIZ = 1100, SATIR = 46, NS = 'http://www.w3.org/2000/svg'; // bir ayın süresi (ms), geçmişte bir ayın yüksekliği (px)
+  const HIZ = 2200, SATIR = 46, NS = 'http://www.w3.org/2000/svg'; // bir ayın süresi (ms), geçmişte bir ayın yüksekliği (px)
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const kacis = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const yuv = (n) => Math.round((n + 1e-9) * 10) / 10;
@@ -23,42 +23,80 @@ window.yarisKur = (kutu, veri) => {
   let t = 0, acilis = 0, oynuyor = false, son = 0, kare = 0, gosterilen = -1, onde = null, olcu = null;
 
   kutu.innerHTML = `<div class="duello-giris"><h2>Kim önde?</h2><p>İki aday seç. İkinci turda karşılaşsalardı kim öne geçerdi, gerçek anketlerle ay ay izle.</p></div>
+<div class="tam-ust"><p><span>Seçime </span><strong data-v="kisa"></strong></p><button type="button" data-kaynak hidden>Kaynaklar</button><button type="button" data-kapat>Kapat</button></div>
 <div class="sahne" data-kip="secim">
   <svg aria-hidden="true" data-nehir><rect data-sag width="100%" height="100%"/><path data-sol/><g data-gecmis></g><line data-orta stroke="#fff" stroke-width="1.5" stroke-dasharray="3 7" opacity=".7"/><path data-sinir fill="none" stroke="#fff" stroke-width="3"/><circle data-uc r="8" fill="#fff"/></svg>
-  <div class="secim">${['a', 'b'].map((k) => `<div class="yan ${k}"><p class="on" data-on="${k}"></p><p class="soyad" data-soyad="${k}"></p><p class="bilgi" data-bilgi="${k}"></p><div class="diger" role="group" aria-label="${k === 'a' ? 'Soldaki' : 'Sağdaki'} aday">${sirali.map((a) => `<button type="button" data-taraf="${k}" data-aday="${a.id}">${kacis(a.kisa)} <span>%${sayi(genelOrt[a.id])}</span></button>`).join('')}</div></div>`).join('')}
+  <div class="secim">${['a', 'b'].map((k) => `<div class="yan ${k}"><p class="on" data-on="${k}"></p><p class="soyad" data-soyad="${k}"></p><p class="bilgi" data-bilgi="${k}"></p><p class="kars" data-kars="${k}"></p><div class="diger" role="group" aria-label="${k === 'a' ? 'Soldaki' : 'Sağdaki'} aday">${sirali.map((a) => `<button type="button" data-taraf="${k}" data-aday="${a.id}">${kacis(a.kisa)} <span></span></button>`).join('')}</div></div>`).join('')}
     <button type="button" class="basla" data-basla>Başlat</button></div>
   <div class="yaris-ust" inert><p class="ay" data-ay></p>${['a', 'b'].map((k) => `<div class="yan ${k}" data-yan="${k}"><p class="ad" data-ad="${k}"></p><p class="oran" data-oran="${k}"></p><p class="durum" data-durumu="${k}"></p></div>`).join('')}</div>
-  <div class="kumanda" inert><button type="button" class="oynat" data-oynat aria-label="Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg></button><input type="range" data-kaydir min="0" step="0.01" aria-label="Dönem"><select data-firma aria-label="Anket firması"></select><button type="button" class="degis" data-degistir>Adayları değiştir</button></div>
+  <div class="kumanda" inert><p class="olay" data-manset></p><button type="button" class="oynat" data-oynat aria-label="Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"/></svg></button><input type="range" data-kaydir min="0" step="0.01" aria-label="Dönem"><span class="sec"><select data-firma aria-label="Anket firması"></select></span><button type="button" class="degis" data-degistir>Adayları değiştir</button></div>
 </div>
-<div class="duello-alt"><p data-olay role="status"></p><div data-liste></div><p class="yaris-not" data-not></p></div>`;
+<div class="duello-alt"><p data-olay role="status"></p><div data-olaylar></div><div data-pano></div><div data-liste></div><p class="yaris-not" data-not></p></div>`;
 
-  const NOT = 'Varsayımsal ikinci tur yarışıdır, tahmin değildir. Sahnedeki küçük noktalar o ayın tek tek anketleridir. Her ay farklı firmalar anket yaptığı için ortalama, oylar değişmeden de oynayabilir. Henüz resmî aday yok. <a href="https://secimsayaci.com/2028-cumhurbaskani-adaylari" target="_blank" rel="noopener">Adaylık durumu</a>';
+  const NOT = 'Olaylar aynı ayda yaşandığı için gösteriliyor, oy oranını değiştirdikleri kanıtlanmış değil. Varsayımsal ikinci tur yarışıdır, tahmin değildir. Sahnedeki küçük noktalar o ayın tek tek anketleridir. Her ay farklı firmalar anket yaptığı için ortalama, oylar değişmeden de oynayabilir. Henüz resmî aday yok. <a href="https://secimsayaci.com/2028-cumhurbaskani-adaylari" target="_blank" rel="noopener">Adaylık durumu</a>';
   const sahne = $('.sahne'), sol = $('[data-sol]'), sinir = $('[data-sinir]'), gecmis = $('[data-gecmis]'), uc = $('[data-uc]');
+
+  /* ---- tam ekran ----
+     Katman her cihazda pencereyi doldurur. Tarayıcı izin verirse gerçek tam ekrana da geçilir (iPhone Safari vermez). */
+  let tam = false, disarida = [];
+  function tamAc() {
+    if (tam) return;
+    tam = true;
+    kutu.classList.add('tam');
+    for (let e = kutu; e !== document.body; e = e.parentElement) for (const k of e.parentElement.children) if (k !== e && !k.inert) { k.inert = true; disarida.push(k); }
+    kutu.requestFullscreen?.({ navigationUI: 'hide' }).then(() => { if (!tam) document.exitFullscreen(); }, () => {});
+    olc(); if (donemler.length) gecmisKur(); ciz();
+  }
+  function tamBirak() {
+    tam = false; oynuyor = false; cancelAnimationFrame(kare);
+    disarida.forEach((k) => { k.inert = false; }); disarida = [];
+    document.removeEventListener('fullscreenchange', tamDegisti); document.removeEventListener('keydown', tamTus);
+  }
+  function tamKapat() {
+    if (!tam) return;
+    const yaris = sahne.dataset.kip === 'yaris';
+    tamBirak(); dinle();
+    if (document.fullscreenElement === kutu) document.exitFullscreen();
+    kutu.scrollTop = 0; kutu.classList.remove('tam');
+    if (yaris) { acilis = 1; t = Math.round(t); } else acilis = 0;
+    olc(); if (donemler.length) gecmisKur(); ciz(); dugme();
+    sahne.scrollIntoView({ block: 'start' });
+    $(yaris ? '[data-oynat]' : '[data-basla]').focus({ preventScroll: true });
+  }
+  let gercek = false;
+  function tamDegisti() { const s = document.fullscreenElement === kutu; if (gercek && !s) tamKapat(); gercek = s; }
+  function tamTus(e) { if (e.key === 'Escape') tamKapat(); }
+  function dinle() { document.addEventListener('fullscreenchange', tamDegisti); document.addEventListener('keydown', tamTus); }
+  dinle();
 
   /* ---- seçim ---- */
   function secimYaz() {
     A = aday[taraf.a]; B = aday[taraf.b];
     sahne.style.setProperty('--a', A.renk); sahne.style.setProperty('--b', B.renk);
+    const ikiliOrt = (x, y) => { const l = cift(x, y); return l.length ? ort(l.map((k) => (k.a === x ? k.aOran : 100 - k.aOran))) : null; };
+    const ortA = yuv(ikiliOrt(A.id, B.id));
     for (const [k, x, diger] of [['a', A, taraf.b], ['b', B, taraf.a]]) {
       $(`[data-on=${k}]`).textContent = x.ad.slice(0, -x.kisa.length).trim();
       $(`[data-soyad=${k}]`).textContent = x.kisa;
       $(`[data-bilgi=${k}]`).textContent = x.bilgi;
       $(`[data-ad=${k}]`).textContent = x.kisa;
+      $(`[data-kars=${k}]`).textContent = '%' + sayi(k === 'a' ? ortA : 100 - ortA);
       kutu.querySelectorAll(`[data-taraf=${k}]`).forEach((b) => {
         const id = b.dataset.aday, yok = id !== diger && !cift(id, diger).length;
         b.setAttribute('aria-pressed', id === x.id);
         b.disabled = yok; b.title = yok ? `${aday[diger].kisa} ile ikili anketi yok` : '';
+        b.querySelector('span').textContent = id === diger ? '' : yok ? 'anket yok' : '%' + sayi(id === x.id ? (k === 'a' ? ortA : 100 - ortA) : ikiliOrt(id, diger));
       });
     }
     const l = cift(A.id, B.id), ay = l.map((k) => k.ay).sort();
-    $('[data-olay]').textContent = `${ayAdi(ay[0])} ile ${ayAdi(ay.at(-1))} arasında ${new Set(l.map((k) => k.firma)).size} firmanın ${l.length} anketi var. Adaylar, bütün rakiplere karşı yapılan ikili anketlerdeki ortalama oranlarına göre sıralı. Herkesin rakibi ve anket firmaları aynı olmadığı için sıra kesin bir üstünlük göstermez.`;
+    $('[data-olay]').textContent = `${ayAdi(ay[0])} ile ${ayAdi(ay.at(-1))} arasında ${new Set(l.map((k) => k.firma)).size} firmanın ${l.length} anketi var. Oranlar, iki adayın birbirine karşı bütün anketlerinin ortalamasıdır. Adayların sırası, bütün rakiplere karşı yapılan ikili anketlerdeki ortalamalarına göredir. Herkesin rakibi ve anket firmaları aynı olmadığı için sıra kesin bir üstünlük göstermez.`;
   }
   function kip(yeni) {
     sahne.dataset.kip = yeni;
     const y = yeni === 'yaris';
     $('.secim').inert = y; $('.yaris-ust').inert = !y; $('.kumanda').inert = !y;
-    $('[data-not]').innerHTML = y ? NOT : '';
-    if (!y) $('[data-liste]').innerHTML = '';
+    $('[data-not]').innerHTML = y ? NOT : ''; $('[data-kaynak]').hidden = !y;
+    if (!y) for (const s of ['liste', 'olaylar', 'pano']) $(`[data-${s}]`).innerHTML = '';
   }
 
   /* ---- veri ---- */
@@ -83,10 +121,10 @@ window.yarisKur = (kutu, veri) => {
 
   /* ---- çizim ---- */
   function olc() {
-    const w = sahne.clientWidth, h = sahne.clientHeight, k = $('.kumanda').offsetHeight, dar = w < 700;
-    olcu = { w, h: h - k, bas: dar ? 262 : Math.min(h * 0.52, 400), kenar: dar ? 20 : Math.max(32, w * 0.06) };
+    const w = sahne.clientWidth, h = sahne.clientHeight, k = $('.kumanda').offsetHeight, dar = w < 700, ay = $('.ay'), yanlar = [...kutu.querySelectorAll('.yaris-ust .yan')];
+    olcu = { w, h: h - k, ust: ay.offsetTop + ay.offsetHeight + 8, bas: Math.max(...yanlar.map((y) => y.offsetTop + y.offsetHeight)) + 28, kenar: dar ? 20 : Math.max(32, w * 0.06) };
     const o = $('[data-orta]');
-    o.setAttribute('x1', w / 2); o.setAttribute('x2', w / 2); o.setAttribute('y1', dar ? 74 : 112); o.setAttribute('y2', olcu.h);
+    o.setAttribute('x1', w / 2); o.setAttribute('x2', w / 2); o.setAttribute('y1', olcu.ust); o.setAttribute('y2', olcu.h);
   }
   function gecmisKur() {
     gecmis.replaceChildren(...donemler.map((d, i) => {
@@ -96,14 +134,14 @@ window.yarisKur = (kutu, veri) => {
     }));
   }
   function ciz() {
-    const { w, h, bas } = olcu, yaris = sahne.dataset.kip === 'yaris', x = (v) => (50 + (v - 50) * acilis) / 100 * w;
+    const { w, h, ust, bas } = olcu, yaris = sahne.dataset.kip === 'yaris', x = (v) => (50 + (v - 50) * acilis) / 100 * w;
     const p = azHareket ? Math.round(t) : t;
     if (!yaris && acilis === 0) {
-      sol.setAttribute('d', `M0 0H${w / 2}V${h + 200}H0Z`); sinir.setAttribute('d', ''); uc.setAttribute('cy', -50); gecmis.style.display = 'none';
+      sol.setAttribute('d', `M0 0H${w / 2}V${h + 2000}H0Z`); sinir.setAttribute('d', ''); uc.setAttribute('cy', -50); gecmis.style.display = 'none';
       return;
     }
     gecmis.style.display = '';
-    const v = deger(p); const ust = w < 700 ? 74 : 112; let d = `${x(v).toFixed(1)} ${ust}V${bas}`;
+    const v = deger(p); let d = `${x(v).toFixed(1)} ${ust}V${bas}`;
     for (let y = bas; y <= h + 8; y += 6) d += `L${x(deger(p - (y - bas) / SATIR)).toFixed(1)} ${y.toFixed(0)}`;
     sol.setAttribute('d', `M0 0H${x(v).toFixed(1)}L${d}L0 ${h + 200}Z`); sinir.setAttribute('d', 'M' + d);
     uc.setAttribute('cx', x(v)); uc.setAttribute('cy', bas);
@@ -120,17 +158,43 @@ window.yarisKur = (kutu, veri) => {
     const lider = Math.abs(v - 50) < 0.03 ? onde : v >= 50 ? 'a' : 'b';
     if (lider !== onde || i !== gosterilen) durumYaz(lider, i);
   }
+  // Geride kalanın önde çıktığı en yeni anket, o aya kadar
+  function ondeOldugu(k, i) {
+    for (let j = i; j >= 0; j--) {
+      const m = donemler[j].an.filter((x) => (k === 'a' ? x.v > 50 : x.v < 50)).sort((x, y) => (k === 'a' ? y.v - x.v : x.v - y.v))[0];
+      if (m) return `Önde: %${sayi(k === 'a' ? m.v : 100 - m.v)} ${m.firma}, ${ayAdi(m.ay, false)}`;
+    }
+    return '';
+  }
+  const kaynak = (x) => `<a href="${kacis(x.link)}" target="_blank" rel="noopener">${kacis(x.kaynak)}</a>`;
+  const gunAdi = (t) => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(t + 'T00:00:00Z'));
+  function olaylariYaz(ay) {
+    const l = veri.olaylar.filter((o) => o.tarih.startsWith(ay)), ilgi = (o) => (o.kim.some((k) => k === A.id || k === B.id) ? 0 : o.kim.length ? 2 : 1);
+    l.sort((x, y) => ilgi(x) - ilgi(y) || x.tarih.localeCompare(y.tarih));
+    $('[data-manset]').innerHTML = l.length ? `<strong>${gunAdi(l[0].tarih)}</strong> ${kacis(l[0].metin)}. ${kaynak(l[0])}` : '';
+    $('[data-olaylar]').innerHTML = l.length ? `<h3>${ayAdi(ay)} ayında öne çıkan olaylar</h3><ul>${l.map((o) => `<li><strong>${gunAdi(o.tarih)}</strong> ${kacis(o.metin)}. ${kaynak(o)}</li>`).join('')}</ul>` : '';
+  }
+  function panoYaz() {
+    const hepsi = cift(A.id, B.id), firmalar = [...new Set(hepsi.map((k) => k.firma))];
+    const sonuclar = firmalar.map((f) => { const k = hepsi.filter((x) => x.firma === f).sort((x, y) => y.ay.localeCompare(x.ay))[0]; return { f, ay: k.ay, link: k.link, v: k.a === A.id ? k.aOran : 100 - k.aOran }; });
+    const blok = (x, sol) => {
+      const l = sonuclar.map((s) => ({ ...s, v: sol ? s.v : 100 - s.v })).filter((s) => s.v > 50).sort((p, q) => q.v - p.v), e = veri.etkenler[x.id];
+      const madde = (m) => `<li>${kacis(m.metin)} ${kaynak(m)}</li>`;
+      return `<section style="--renk:${x.renk}"><h3>${kacis(x.kisa)}</h3><h4>Nerede önde</h4><ul>${l.length ? `<li>Son ölçümünde onu önde gösteren firmalar: ${l.map((s) => `<a href="${kacis(s.link)}" target="_blank" rel="noopener">${kacis(s.f)}</a> %${sayi(s.v)} (${ayAdi(s.ay)})`).join(', ')}.</li>` : '<li>Bu ikilide firmaların son ölçümlerinde önde değil.</li>'}${e.guclu.map(madde).join('')}</ul><h4>Onu zorlayan etkenler</h4><ul>${e.zor.map(madde).join('')}</ul></section>`;
+    };
+    $('[data-pano]').innerHTML = `<div class="pano">${blok(A, true)}${blok(B, false)}</div><p class="tercih">Geride görünmek kaybetmek demek değil, tercih seçmenin. Aralık 2026’da kararsızlar, oy kullanmayacaklar ve cevap vermeyenler toplam %31,8’di (ASAL). <a href="https://www.gazeteemek.net/secim-anketinde-dikkat-ceken-sonuc-kararsizlarin-orani-yuzde-318" target="_blank" rel="noopener">Gazete Emek</a></p>`;
+  }
   function durumYaz(lider, i) {
     const degisti = onde && lider !== onde;
     onde = lider;
     for (const k of ['a', 'b']) {
       const y = $(`[data-yan=${k}]`), e = $(`[data-durumu=${k}]`);
       y.classList.toggle('onde', k === lider);
-      if (k !== lider) { e.textContent = ''; y.classList.remove('gecti'); }
+      if (k !== lider) { e.textContent = ondeOldugu(k, i); y.classList.remove('gecti'); }
       else if (degisti) { y.classList.remove('gecti'); void y.offsetWidth; y.classList.add('gecti'); e.textContent = 'Öne geçti'; }
       else if (!y.classList.contains('gecti') || !gecis(i)) { y.classList.remove('gecti'); e.textContent = `${sayi(2 * donemler[i].v - 100)} puan önde`; }
     }
-    if (i !== gosterilen) { gosterilen = i; $('[data-ay]').textContent = ayAdi(donemler[i].ay); $('[data-kaydir]').setAttribute('aria-valuetext', ayAdi(donemler[i].ay)); ayrintiYaz(i); }
+    if (i !== gosterilen) { gosterilen = i; $('[data-ay]').textContent = ayAdi(donemler[i].ay); $('[data-kaydir]').setAttribute('aria-valuetext', ayAdi(donemler[i].ay)); ayrintiYaz(i); olaylariYaz(donemler[i].ay); }
   }
   function ayrintiYaz(i) {
     const d = donemler[i], o = donemler[i - 1], fark = Math.abs(2 * d.v - 100), lider = (d.v >= 50 ? A : B).kisa;
@@ -165,7 +229,7 @@ window.yarisKur = (kutu, veri) => {
   function dugme() {
     const biten = t >= donemler.length - 1, b = $('[data-oynat]');
     b.setAttribute('aria-label', oynuyor ? 'Durdur' : biten ? 'Baştan oynat' : 'Oynat');
-    b.querySelector('path').setAttribute('d', oynuyor ? 'M6 4h4v16H6zM14 4h4v16h-4z' : biten ? 'M12 5a7 7 0 1 1-6.7 5h2.6A4.6 4.6 0 1 0 12 7.4V11L6.5 6 12 1z' : 'M7 4v16l13-8z');
+    b.querySelector('path').setAttribute('d', oynuyor ? 'M6 4h4v16H6zM14 4h4v16h-4z' : biten ? 'M12 4a8 8 0 1 0 8 8h-2.6A5.4 5.4 0 1 1 12 6.6V10l5.5-4.7L12 .6z' : 'M7 4v16l13-8z');
   }
   function oynat() {
     if (donemler.length < 2) { oynuyor = false; dugme(); return; }
@@ -186,17 +250,20 @@ window.yarisKur = (kutu, veri) => {
     canlandir(260, (x) => { t = x === 1 ? hedef : ilk + (hedef - ilk) * x; }, dugme); dugme();
   }
   function basla() {
+    tamAc();
     firma = '';
     const f = [...new Set(cift(A.id, B.id).map((k) => k.firma))].sort((x, y) => x.localeCompare(y, 'tr'));
     $('[data-firma]').innerHTML = '<option value="">Bütün firmalar</option>' + f.map((x) => `<option>${kacis(x)}</option>`).join('');
-    kip('yaris'); olc(); donemKur(); acilis = 0; oynuyor = true; dugme();
-    sahne.scrollIntoView({ block: 'start', behavior: azHareket ? 'auto' : 'smooth' });
+    kip('yaris'); panoYaz(); olc(); donemKur(); acilis = 0; oynuyor = true; dugme();
     $('[data-oynat]').focus({ preventScroll: true });
     canlandir(1100, (x) => { acilis = x; }, oynat);
   }
 
   $('[data-basla]').addEventListener('click', basla);
-  $('[data-oynat]').addEventListener('click', () => { if (oynuyor) { acilis = 1; git(t); } else oynat(); });
+  $('[data-oynat]').addEventListener('click', () => { if (oynuyor) { acilis = 1; git(t); } else { tamAc(); acilis = 1; oynat(); } });
+  $('[data-kapat]').addEventListener('click', tamKapat);
+  $('[data-kaynak]').addEventListener('click', () => kutu.scrollTo({ top: kutu.scrollTop > 40 ? 0 : sahne.offsetHeight, behavior: azHareket ? 'auto' : 'smooth' }));
+  kutu.addEventListener('scroll', () => { $('[data-kaynak]').textContent = kutu.scrollTop > 40 ? 'Yarışa dön' : 'Kaynaklar'; });
   $('[data-degistir]').addEventListener('click', () => { oynuyor = false; kip('secim'); secimYaz(); canlandir(500, (x) => { acilis = Math.min(acilis, 1 - x); }); $('[data-basla]').focus({ preventScroll: true }); });
   $('[data-firma]').addEventListener('change', (e) => { firma = e.target.value; donemKur(); acilis = 1; ciz(); oynat(); });
   const kay = $('[data-kaydir]');
@@ -210,11 +277,11 @@ window.yarisKur = (kutu, veri) => {
     const k = b.dataset.taraf, o = k === 'a' ? 'b' : 'a', id = b.dataset.aday;
     if (taraf[o] === id) taraf[o] = taraf[k]; // diğer taraftaki aday seçilirse yer değiştirirler
     taraf[k] = id;
-    secimYaz();
+    secimYaz(); tamAc();
   }));
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => {
-      if (!kutu.isConnected) { ro.disconnect(); return; }
+      if (!kutu.isConnected) { ro.disconnect(); tamBirak(); return; }
       if (olcu && sahne.clientWidth === olcu.w && sahne.clientHeight - $('.kumanda').offsetHeight === olcu.h) return;
       olc(); if (donemler.length) gecmisKur(); ciz();
     });

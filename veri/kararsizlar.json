@@ -1,0 +1,46 @@
+{
+ "sonKontrol": "2026-12-27",
+ "anketler": [
+  {
+   "firma": "ASAL",
+   "tarih": "10–18 Ara 2026",
+   "kisi": "2.025",
+   "soru": "Milletvekili seçimi",
+   "kararsiz": 14.2,
+   "oyVermez": 11.8,
+   "cevapsiz": 5.8,
+   "kaynak": "Gazete Emek",
+   "link": "https://www.gazeteemek.net/secim-anketinde-dikkat-ceken-sonuc-kararsizlarin-orani-yuzde-318"
+  },
+  {
+   "firma": "AREA",
+   "tarih": "15–18 Ara 2026",
+   "kisi": "2.021",
+   "soru": "Milletvekili seçimi",
+   "kararsiz": 19.4,
+   "kaynak": "Gazete Pencere",
+   "link": "https://www.gazetepencere.com/siyaset/son-anket-kararsizlar-ikinci-parti-oldu-iste-son-oranlar-727657h"
+  },
+  {
+   "firma": "MetroPOLL",
+   "tarih": "14–19 Kas 2026",
+   "kisi": "1.206",
+   "soru": "Milletvekili seçimi",
+   "kararsiz": 10.8,
+   "protesto": 14.7,
+   "cevapsiz": 3.9,
+   "kaynak": "Cumhuriyet",
+   "link": "https://www.cumhuriyet.com.tr/turkiye/son-secim-anketi-aciklandi-secmenin-yuzde-29-4-u-parti-tercihi-belirtmedi-2562430"
+  },
+  {
+   "firma": "Gündemar",
+   "tarih": "28–31 Tem 2026",
+   "kisi": "2.300",
+   "soru": "İkinci tur, Erdoğan ve İmamoğlu",
+   "kararsiz": 7.95,
+   "protesto": 12.76,
+   "kaynak": "Gündemar",
+   "link": "https://www.gundemar.com/anketler/cumhurbaskanligi-secim-anketi"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
   const GUN = 864e5, SAAT = 36e5, DK = 6e4;
   const DILIM = 'Europe/Istanbul';
   const ADLAR = {
-    yaris: 'Aday yarışı', neden: 'Neden önemli', kitle: 'Seçmen kitlesi', anket: 'Anketler', sistem: 'Seçim sistemi', takvim: 'Takvim',
+    yaris: 'Aday yarışı', kararsiz: 'Kararsızlar', neden: 'Neden önemli', kitle: 'Seçmen kitlesi', anket: 'Anketler', sistem: 'Seçim sistemi', takvim: 'Takvim',
     hazirlik: 'Hazırlık listesi', adimlar: 'Oy verme adımları', saatler: 'Oy verme saatleri', saatSaat: 'Saat saat son gün',
     akis: 'Günün akışı', sira: 'Sırada bekleyenler', ilerleme: 'Sayım ilerlemesi', iller: 'İl sonuçları', sonra: 'Bundan sonra',
   };
@@ -31,7 +31,7 @@
     return y[tur]();
   }
 
-  let ayar, anketler, ikili, sayfalar, secim, donem = 'genel', kayma = 0, cizilen = '', kapali;
+  let ayar, anketler, ikili, kararsizlar, sayfalar, secim, donem = 'genel', kayma = 0, cizilen = '', kapali;
 
   function secimHesapla(s) {
     const an = (saat) => Date.parse(`${s.gun}T${saat}:00${s.utc}`);
@@ -72,6 +72,17 @@
     kutu.innerHTML = satir + '<div>' + ayrinti + '</div>';
   }
 
+  function kararsizCiz(kutu) {
+    const TUR = [['kararsiz', 'Kararsız'], ['oyVermez', 'Oy kullanmayacak'], ['protesto', 'Protesto oyu'], ['cevapsiz', 'Fikri yok, cevap yok']];
+    const l = kararsizlar.anketler, toplam = (a) => TUR.reduce((t, [k]) => t + (a[k] || 0), 0), ilk = l[0];
+    // 100 nokta, 100 seçmen: ilk anketteki her grup kendi sayısı kadar nokta alır
+    const nokta = TUR.flatMap(([k]) => Array(Math.round(ilk[k] || 0)).fill(k)), n = nokta.length;
+    const adlar = (a) => TUR.filter(([k]) => a[k] != null).map(([k, ad]) => `<span class="${k}">${ad} ${yuzde(a[k])}</span>`).join('');
+    kutu.innerHTML = `<div><div class="ozet"><h2>Kararsızlar sonucu değiştirebilir</h2><p class="buyuk">${yuzde(toplam(ilk))}</p><p>Her 100 seçmenden ${n}’si bir parti tercihi belirtmedi. Yarıştaki oranlar bu kişiler çıkarıldıktan sonra hesaplanır.</p></div>
+<div class="yuz"><div class="noktalar" role="img" aria-label="100 seçmenden ${n} kişi tercih belirtmedi">${Array.from({ length: 100 }, (_, i) => `<i class="${nokta[i] || ''}"></i>`).join('')}</div><p class="turler">${adlar(ilk)}</p></div>
+<ul>${l.map((a) => `<li><span><strong>${kacis(a.firma)}</strong> ${kacis(a.tarih)}, ${kacis(a.kisi)} kişi. ${kacis(a.soru)}. <a href="${kacis(a.link)}" target="_blank" rel="noopener">${kacis(a.kaynak)}</a></span><strong class="top">${yuzde(toplam(a))}</strong><span class="cubuk" aria-hidden="true">${TUR.map(([k]) => (a[k] ? `<i class="${k}" style="width:${a[k]}%"></i>` : '')).join('')}</span><span class="turler">${adlar(a)}</span></li>`).join('')}</ul></div>`;
+  }
+
   function hazirlikCiz(kutu, asama) {
     const isler = ayar.hazirlik[asama], anahtar = 'hazirlik.' + asama;
     let ok = oku(anahtar, []);
@@ -106,6 +117,8 @@
     const a = s.querySelector('[data-anket]'), h = s.querySelector('[data-isler]');
     if (a) anketCiz(a);
     if (h) hazirlikCiz(h, asama);
+    const kz = s.querySelector('[data-kararsiz]');
+    if (kz) kararsizCiz(kz);
     const y = s.querySelector('[data-yaris]');
     if (y && window.yarisKur) window.yarisKur(y, ikili);
     const { acilis, kapanis, yayin, ikinci } = secim, tarih = (t) => gunAy(t) + ', ' + saatYaz(t), gs = (t) => gunAdi(t) + ' ' + saatYaz(t);
@@ -200,8 +213,8 @@
   async function basla() {
     const adlar = ['genel', 'son10', 'son5', 'son1', 'secim', 'sonuc'];
     try {
-      const [a, k, i, ...s] = await Promise.all([getir('veri/ayar.json', 'json'), getir('veri/anketler.json', 'json'), getir('veri/ikili-anketler.json', 'json'), ...adlar.map((x) => getir(`asamalar/${x}.html`, 'text'))]);
-      ayar = a; anketler = k; ikili = i; sayfalar = Object.fromEntries(adlar.map((x, n) => [x, s[n]]));
+      const [a, k, i, o, kz, ...s] = await Promise.all([getir('veri/ayar.json', 'json'), getir('veri/anketler.json', 'json'), getir('veri/ikili-anketler.json', 'json'), getir('veri/olaylar.json', 'json'), getir('veri/kararsizlar.json', 'json'), ...adlar.map((x) => getir(`asamalar/${x}.html`, 'text'))]);
+      ayar = a; anketler = k; ikili = { ...i, ...o }; kararsizlar = kz; sayfalar = Object.fromEntries(adlar.map((x, n) => [x, s[n]]));
     } catch (e) {
       console.error(e);
       el('sayfa').innerHTML = '<div class="bekle"><h1>Sayfa açılamadı</h1><p>Sayfayı yenileyip yeniden dene.</p></div>';
