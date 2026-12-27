@@ -4,12 +4,12 @@
 .film-ac:hover{background:var(--kobalt)}
 .film-ac:focus-visible{outline-color:var(--kobalt)}
 .film{--k:max(clamp(20px,5vw,84px),env(safe-area-inset-left),env(safe-area-inset-right));--d:88px;position:fixed;inset:0;z-index:110;overflow:hidden;background:#0a1333;user-select:none;-webkit-user-select:none;cursor:pointer;font-stretch:100%}
+.film{animation:f-belir .35s both}
 .film p{margin:0;word-spacing:.09em}
 .film-acik{overflow:hidden}
 .film-acik .muzik{z-index:120}
 
 
-@media (min-width:701px){.film-acik .muzik{right:auto;left:var(--fk,max(clamp(20px,5vw,84px),env(safe-area-inset-left)))}}
 .f-ust-cubuk{position:absolute;inset:0 0 auto;z-index:3;padding:calc(12px + env(safe-area-inset-top)) var(--k) 0}
 .f-cizgi{display:flex;gap:6px;margin:0 -3px}
 .f-cizgi button{flex:1;height:24px;padding:0;border:0;background:none;position:relative;cursor:pointer}
@@ -100,7 +100,7 @@
 
 }
 @media (min-width:701px){.film{--d:128px}.f-kaynak{bottom:calc(76px + env(safe-area-inset-bottom))}}
-@media (max-height:520px){.film{--d:64px!important}.f-ic{top:64px}.f-kaynak{bottom:20px!important;left:calc(var(--k) + 180px)}}
+@media (max-height:520px){.film{--d:64px!important}.f-ic{top:64px}.f-kaynak{bottom:20px!important;left:calc(var(--k) + 60px)}}
 @media (prefers-reduced-motion:reduce){.film *{animation-duration:.01s!important;animation-delay:0s!important}}
 .film-ac .kisa{display:none}
 @media (max-width:700px){.film-ac{margin-top:12px;padding:0 14px 0 12px}.film-ac .uzun{display:none}.film-ac .kisa{display:inline}}
@@ -108,3 +108,6 @@ a.film-ac{box-sizing:border-box;text-decoration:none;margin-right:10px;backgroun
 a.film-ac:before{display:none}
 a.film-ac:hover{background:#155c36}
 @media (max-width:700px){a.film-ac{padding:0 14px}}
+/* Umut yeşert ana sayfanın içinde açılır, müzik kesilmez */
+.umut-film{background:#0a1333}
+.umut-film iframe{display:block;width:100%;height:100%;border:0}

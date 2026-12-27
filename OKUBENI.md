@@ -41,3 +41,7 @@ Seçim tarihi, 6271 sayılı Kanun'un 3. maddesindeki normal seçim günüdür (
 
 ## Kaydırma
 - `site.js`, `oturKur`: kaydırma durunca, gidilen yöndeki bölüm yarıyı geçtiyse yerine oturur. CSS scroll-snap kullanma, yavaş kaydıranı geri çekip sayfayı kilitliyor. Test: otur-dene.cjs.
+
+## Ortak kurallar (özet, umut, kazanan)
+- Hepsi ana sayfanın üstünde açılır (`.film`), müzik kesilmez. Umut sayfası iframe ile açılır, `/deneme/umut/` tek başına da çalışır.
+- Çıkış sağ üstte "Kapat", son adımda "Siteye devam et". Müzik düğmesi her ekranda sol altta aynı yerde.

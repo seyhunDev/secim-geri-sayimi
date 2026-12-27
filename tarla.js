@@ -63,6 +63,7 @@
     const gecen = gecenGun();
     h.classList.add('tarlali');
     h.querySelector('.secim-tarihi').insertAdjacentHTML('afterend', '<a class="film-ac umut-ac" href="umut/">Umut yeşert</a>');
+    h.querySelector('.umut-ac').addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); umutAc(e.currentTarget); });
     s.insertAdjacentHTML('afterend', `<p class="tarla-not">2023 seçiminden bu yana geçen her gün bir filiz: ${sayi(gecen)} filiz yeşerdi, ${sayi(TOPLAM - gecen)} tohum sırasını bekliyor.</p>`);
     tuval = document.createElement('canvas'); tuval.className = 'tarla'; tuval.setAttribute('aria-hidden', 'true');
     h.append(tuval); c = tuval.getContext('2d'); basla = undefined; imlec = -1e4;
@@ -73,4 +74,27 @@
   document.addEventListener('visibilitychange', uyan);
   new MutationObserver(kur).observe(document.getElementById('sayfa'), { childList: true });
   document.fonts.ready.then(kur);
+
+  // Umut sayfası buranın üstünde açılır; ayrı sayfaya gidilseydi müzik kesilirdi
+  function umutAc(odak) {
+    const f = document.createElement('div');
+    f.className = 'film umut-film'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.setAttribute('aria-label', 'Umut yeşert');
+    f.innerHTML = '<iframe src="umut/" title="Umut yeşert"></iframe>';
+    const disarida = [...document.body.children].filter((e) => !e.inert && !e.matches('.muzik,script'));
+    disarida.forEach((e) => { e.inert = true; });
+    document.body.append(f); document.documentElement.classList.add('film-acik');
+    document.dispatchEvent(new CustomEvent('film', { detail: true }));
+    const cer = f.firstChild;
+    cer.addEventListener('load', () => cer.contentWindow.focus());
+    const mesaj = (e) => { if (e.origin === location.origin && e.source === cer.contentWindow && e.data === 'umut-kapat') kapat(); };
+    const tus = (e) => { if (e.key === 'Escape') kapat(); };
+    function kapat() {
+      removeEventListener('message', mesaj); document.removeEventListener('keydown', tus);
+      f.remove(); document.documentElement.classList.remove('film-acik');
+      disarida.forEach((e) => { e.inert = false; });
+      document.dispatchEvent(new CustomEvent('film', { detail: false }));
+      odak.focus({ preventScroll: true });
+    }
+    addEventListener('message', mesaj); document.addEventListener('keydown', tus);
+  }
 })();

@@ -5,6 +5,14 @@
   const ISLER = ['Uzun süredir konuşmadığın birini ara.', 'Komşuna selam ver, hâlini sor.', 'Bir kitaptan on sayfa oku.', 'On dakika yürü, telefonun cebinde kalsın.', 'Sevdiğin bir yemeği biriyle paylaş.', 'Emeğine değer verdiğin birine teşekkür et.', 'Sokaktaki hayvanlar için bir kap su bırak.', 'Bir çiçeği sula ya da gerçek bir tohum ek.', 'Zor bir günü nasıl atlattığını hatırla.', 'Sevdiğin bir türküyü sonuna kadar dinle.', 'Güzel bir çocukluk anını birine anlat.', 'Bugün bir işi özenle bitir.', 'Farklı düşünen birini sözünü kesmeden dinle.', 'Bir büyüğüne gençliğini sor.', 'Kullanmadığın bir eşyayı ihtiyacı olana ver.', 'Gün batımını izle.', 'Mahallende küçük bir yeri temizle.', 'Bir çocuğa güzel bir söz söyle.', 'Kendine yarım saat ayır, acele etme.', 'Yeni bir tarif dene.', 'Seçimin ertesi sabahı için kendine kısa bir mektup yaz.'];
   const { secim } = await (await fetch(document.documentElement.dataset.kok + 'veri/ayar.json')).json();
   const SON = Date.parse(`${secim.gun}T${secim.acilis}:00${secim.utc}`), GUN = 864e5;
+  // Ana sayfanın içinde açıldıysa kapatınca sayfa değişmez, müzik sürer; tek başına açıldıysa bağlantı çalışır
+  const icte = window !== parent, cikis = document.querySelector('body>header a');
+  const don = () => { if (icte) parent.postMessage('umut-kapat', location.origin); else location.href = cikis.href; };
+  if (icte) {
+    document.body.classList.add('icte'); cikis.textContent = 'Kapat';
+    cikis.addEventListener('click', (e) => { e.preventDefault(); don(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') don(); });
+  }
   const el = (id) => document.getElementById(id), iki = (n) => String(n).padStart(2, '0');
   const bugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(Date.now());
   const gunNo = () => Math.floor(Date.parse(bugun()) / GUN), azalt = matchMedia('(prefers-reduced-motion:reduce)');
@@ -20,12 +28,13 @@
     if (!d.ekildi) yaz('<h1>Beklerken umut yeşertelim</h1><p>Uzun bir gece gibi geliyorsa yalnız değilsin. Bir tohum bırak, gerisini birlikte büyütelim.</p><button type="button" class="ana" data-ek>Tohumu ek</button>');
     else if (!d.soz) yaz(`<h1>Nasıl bir hayat için?</h1><p>Bir söz seç, ağacın onun rengiyle açsın.</p><div class="sozler">${Object.entries(SOZLER).map(([s, r]) => `<button type="button" data-soz="${s}" style="--r:${r}">${s}</button>`).join('')}</div>`);
     else if (d.son !== bugun()) yaz(`<h1>${d.soz} bir hayat için</h1><p>Bugün umudunu büyütecek küçük iş:</p><p class="is">${ISLER[gunNo() % ISLER.length]}</p><button type="button" class="ana" data-yap>Yaptım</button><p class="kucuk">Toprağa dokun, çiçek de ek.</p>`);
-    else yaz(`<h1>Bugün de büyüdü</h1><p>Ağacın ${d.gun} günlük. Yarın yeni bir küçük iş seni bekliyor.</p><p class="kucuk">${d.cicek.length ? `Bahçende ${d.cicek.length} çiçek var. ` : ''}Toprağa dokun, çiçek ek.</p><button type="button" class="geri" data-sil>Baştan başla</button>`);
+    else yaz(`<h1>Bugün de büyüdü</h1><p>Ağacın ${d.gun} günlük. Yarın yeni bir küçük iş seni bekliyor.</p><p class="kucuk">${d.cicek.length ? `Bahçende ${d.cicek.length} çiçek var. ` : ''}Toprağa dokun, çiçek ek.</p><button type="button" class="ana" data-don>Siteye devam et</button><button type="button" class="geri" data-sil>Baştan başla</button>`);
   }
   let silOnay = false;
   el('soz').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if ('ek' in b.dataset) ek();
+    else if ('don' in b.dataset) don();
     else if (b.dataset.soz) { d.soz = b.dataset.soz; sakla(); acilis = simdi; metin(); sac(60); }
     else if ('yap' in b.dataset) { d.son = bugun(); d.gun += 1; sakla(); metin(); sac(90); }
     else if ('sil' in b.dataset) { if (!silOnay) { silOnay = true; b.textContent = 'Ağacın silinecek, emin misin? Evet, sil'; return; } silOnay = false; d = { ...BOS, cicek: [] }; sakla(); boy = 0; safak = 0; tohum = 0; acilis = 0; metin(); }

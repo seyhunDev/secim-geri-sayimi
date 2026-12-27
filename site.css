@@ -422,14 +422,14 @@ html{scroll-padding-top:var(--cubuk)}
 .hesap>*{min-width:0}
 @media (max-width:400px){.hesap .secim-dugme{gap:4px}.hesap .secim-dugme button{padding:0 5px;font-size:13px;letter-spacing:-.02em}}
 /* arka plan müziği (muzik.js) */
-.muzik{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6}
+.muzik{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:6}
 .muzik button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--murekkep);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 0 0 1.5px #ffffffb3}
 .muzik button:focus-visible{outline:3px solid #1536b5;outline-offset:3px}
 .muzik svg{width:20px;height:20px}
 
 
 
-@media (max-width:700px){.muzik{right:auto;left:max(16px,env(safe-area-inset-left))}.muzik button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.muzik button{width:44px;padding:0;justify-content:center}}
+.muzik button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.muzik button{width:44px;padding:0;justify-content:center}
 /* yarışı başlat: küçük, düz */
 .sahne .basla{display:inline-flex;align-items:center;gap:9px;width:auto!important;height:44px!important;padding:0 20px 0 17px!important;border:0;border-radius:4px;background:var(--murekkep);color:#fff;font-size:16px;font-weight:600;transition:background .2s,color .2s}
 .sahne .basla:before{content:"";border-left:9px solid;border-block:6px solid transparent}
@@ -451,5 +451,5 @@ html{scroll-padding-top:var(--cubuk)}
 .muzik button[aria-pressed=true] .cizik{display:none}
 .muzik.bekliyor button{background:#5fd3ca;color:#0a1333;box-shadow:0 0 0 0 #5fd3ca;animation:muzik-cagir 2.4s 1.5s 4 ease-out}
 @keyframes muzik-cagir{70%,100%{box-shadow:0 0 0 16px #5fd3ca00}}
-@media (max-width:700px){.muzik.bekliyor.ustte button{width:auto;padding:0 16px 0 12px}.muzik.bekliyor.ustte button span{position:static;width:auto;height:auto;clip-path:none}}
+.muzik.bekliyor.ustte button{width:auto;padding:0 16px 0 12px}.muzik.bekliyor.ustte button span{position:static;width:auto;height:auto;clip-path:none}
 @media (prefers-reduced-motion:reduce){.muzik.bekliyor button{animation:none}}

@@ -43,7 +43,7 @@
       const yuz = (a) => { const f = foto.kisiler[a.ad]; return f ? `<img src="${kok}${kacis(f.dosya)}" alt="">` : ''; };
       l.push({ s: 5.4, z: '#0a1333', y: '#fff', h: `<div class="f-duello" style="--a:${A.renk};--b:${B.renk};--x:${cift.aOran}%"><span class="a"></span><span class="b"></span></div><div class="f-ic f-ikili"><p class="f-baslik">${kelime('Yarışta son durum')}</p><div class="f-iki">${[[A, cift.aOran], [B, bo]].map(([a, o], i) => `<div class="${i ? 'b' : 'a'}">${yuz(a)}<p>${kacis(a.kisa)}</p><strong${o > 50 ? ' class="onde"' : ''}>%<span data-say="${o}|50|1">50,0</span></strong></div>`).join('')}</div></div>${kaynak(`${cift.firma}, ${cift.tarih}, ${kisiYaz(cift.kisi)}. Varsayımsal ikinci tur, tahmin değildir`, cift.link)}` });
     }
-    l.push({ s: 5, z: '#5fd3ca', y: '#0a1333', son: true, h: `<div class="f-ic f-son"><p class="f-soz">${kelime(gunu(secim.gun, { day: 'numeric', month: 'long', year: 'numeric' }))}</p><p class="f-alt">${kelime(`${gunu(secim.gun, { weekday: 'long' })}, sandıklar ${secim.acilis.replace(':', '.')}’de açılıyor`, 0.4)}</p><p class="f-son-dugme"><button type="button" data-bastan>Yeniden izle</button><button type="button" data-cik>Siteye dön</button></p></div>` });
+    l.push({ s: 5, z: '#5fd3ca', y: '#0a1333', son: true, h: `<div class="f-ic f-son"><p class="f-soz">${kelime(gunu(secim.gun, { day: 'numeric', month: 'long', year: 'numeric' }))}</p><p class="f-alt">${kelime(`${gunu(secim.gun, { weekday: 'long' })}, sandıklar ${secim.acilis.replace(':', '.')}’de açılıyor`, 0.4)}</p><p class="f-son-dugme"><button type="button" data-cik>Siteye devam et</button><button type="button" data-bastan>Yeniden izle</button></p></div>` });
     return l;
   }
 
@@ -87,7 +87,6 @@
     disarida.forEach((e) => { e.inert = true; });
     document.body.append(film); document.documentElement.classList.add('film-acik');
     film.addEventListener('click', tikla); document.addEventListener('keydown', tus);
-    document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
     document.dispatchEvent(new CustomEvent('film', { detail: true }));
     durdur(false); goster(0); film.querySelector('[data-dur]').focus({ preventScroll: true });
     onceki = performance.now(); kare = requestAnimationFrame(adim);
@@ -97,7 +96,6 @@
     cancelAnimationFrame(kare); document.removeEventListener('keydown', tus);
     film.remove(); film = null; document.documentElement.classList.remove('film-acik');
     disarida.forEach((e) => { e.inert = false; });
-    if (document.fullscreenElement === document.documentElement) document.exitFullscreen();
     document.dispatchEvent(new CustomEvent('film', { detail: false }));
     oncekiOdak?.focus({ preventScroll: true });
   }

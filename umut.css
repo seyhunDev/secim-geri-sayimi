@@ -25,3 +25,6 @@ body>header p{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
 @media (max-width:700px){#soz{padding-top:8px}}
 @media (max-width:700px) and (max-height:760px){#soz h1{font-size:30px}#soz p{margin-top:8px}#soz .is{font-size:20px}#soz .ana{margin-top:12px}}
 @media (prefers-reduced-motion:reduce){#soz>*{animation:none}body{transition:none}}
+/* ana sayfanın içinde: Kapat, öbür ekranlardaki gibi sağ üstte */
+.icte>header{flex-direction:row-reverse}.icte>header a{text-decoration:none;font-weight:600}
+#soz .geri{display:block}

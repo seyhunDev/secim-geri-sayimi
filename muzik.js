@@ -2,6 +2,7 @@
 // veri/ayar.json > muzik: { "dosya": "muzik/umut.mp3", "ses": 0-100, "yukselme": sn, "dongu": [baş, son] }
 // "dongu" dosyanın dikişsiz dönen aralığıdır; yazılmazsa dosya baştan sona döner. Dosyanın kullanım hakkı alınmış olmalı.
 (async () => {
+  if (window !== parent) return; // ana sayfanın içinde açılan umut sayfasında müzik zaten çalıyor
   const kok = document.documentElement.dataset.kok || './';
   const m = (await (await fetch(kok + 'veri/ayar.json')).json()).muzik;
   const Ses = window.AudioContext || window.webkitAudioContext;
@@ -15,7 +16,7 @@
   kutu.innerHTML = '<button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="cizik" d="M4 3 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Müziği aç</span></button>';
   document.body.append(kutu);
   const dugme = kutu.querySelector('button'), yazi = dugme.querySelector('span');
-  // İlk çalana dek düğme belirgin; telefonda yazısı yalnız sayfanın başında görünür
+  // İlk çalana dek düğme belirgin; yazısı yalnız sayfanın başında görünür
   const ust = () => kutu.classList.toggle('ustte', scrollY < innerHeight / 3);
   addEventListener('scroll', ust, { passive: true });
   let c, kol, hazirlik, acik = false, dur;
@@ -32,7 +33,7 @@
     const t = c.currentTime, g = kol.gain, su = g.value;
     g.cancelScheduledValues(t); g.setValueAtTime(su, t); g.linearRampToValueAtTime(v, t + sn);
   }
-  const boya = () => { dugme.setAttribute('aria-pressed', acik); yazi.textContent = acik ? 'Müziği kapat' : 'Müziği aç'; };
+  const boya = () => { dugme.setAttribute('aria-pressed', acik); dugme.title = yazi.textContent = acik ? 'Müziği kapat' : 'Müziği aç'; };
   const cal = () => { if (acik && !document.hidden) { git(hedef * 0.3, sure * 0.55); kol.gain.linearRampToValueAtTime(hedef, c.currentTime + sure); } };
   function ac() {
     acik = true; kutu.classList.remove('bekliyor'); removeEventListener('scroll', ust); boya(); clearTimeout(dur);
