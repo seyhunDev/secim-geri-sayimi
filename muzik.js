@@ -27,10 +27,12 @@
     ses(0);
     sayac = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / sure); ses(hedef * p * p); if (p === 1) clearInterval(sayac); }, 200);
   }
+  let filmde = false;
   const gorunur = () => { const k = ekran.getBoundingClientRect(); return !ekran.hidden && k.bottom > 0 && k.top < innerHeight; };
   function yerlestir() {
     ekran.hidden = false;
-    if (gorunur()) return;
+    if (filmde) { ekran.classList.add('filmde'); return; }
+    if (ekran.style.top && gorunur()) return;
     ekran.style.top = `${scrollY + innerHeight - 200 - (innerWidth > 700 ? 72 : 16)}px`;
   }
   function cal() {
@@ -63,13 +65,19 @@
 
   // Tarayıcılar sesi ancak ilk tıklama, dokunma ya da tuştan sonra açar
   const OLAY = ['click', 'touchend', 'keydown'];
-  const ilk = (e) => { if (e.target instanceof Node && kutu.contains(e.target) || !navigator.userActivation?.isActive && navigator.userActivation) return; birak(); ac(); };
+  const ilk = (e) => { if (e.target instanceof Node && kutu.contains(e.target) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; birak(); ac(); };
   function birak() { OLAY.forEach((o) => removeEventListener(o, ilk)); }
   if (oku()) OLAY.forEach((o) => addEventListener(o, ilk));
   // Tam ekran yarış oynatıcıyı örtecekse müzik susar, dönünce sürer. Ses dosyası sekme gizlenince de susar.
   function duraklat(v) { if (ara === v) return; ara = v; if (!acik) return; if (v) sus(); else cal(); }
   let gizli = false, ortulu = false, bekle;
   document.addEventListener('visibilitychange', () => { gizli = !!dosya && document.hidden; duraklat(gizli || ortulu); });
+  // Haftanın özeti açıkken oynatıcı görünüyorsa filmin üstünde, köşede durur
+  document.addEventListener('film', (e) => {
+    filmde = e.detail;
+    if (filmde) ekran.classList.toggle('filmde', acik && gorunur());
+    else if (ekran.classList.contains('filmde')) { ekran.classList.remove('filmde'); if (acik) yerlestir(); }
+  });
   document.addEventListener('yaristam', (e) => { 
     clearTimeout(bekle);
     // Yarış kapanınca sayfa yerine otursun, oynatıcı ondan sonra görünür yere konsun

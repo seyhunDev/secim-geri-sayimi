@@ -27,3 +27,6 @@ Seçim tarihi, 6271 sayılı Kanun'un 3. maddesindeki normal seçim günüdür (
 
 ## Müzik (yalnız deneme)
 - `veri/ayar.json` içinde `muzik`. `youtube` ile 200x200 oynatıcı başladığı ekranda görünür, sayfayla kayar (YouTube kuralı). Kullanım hakkı alınmış bir dosya `muzik/` klasörüne konup `dosya` ile verilirse yalnız düğme görünür.
+
+## Haftanın özeti (yalnız deneme)
+- `hafta.js` ve `hafta.css`. Film veri dosyalarından kendiliğinden kurulur, `veri/olaylar.json` içindeki `sonKontrol` gününe kadarki son 7 günü anlatır. Yenilemek için verileri ve bu tarihi güncellemek yeterli.
