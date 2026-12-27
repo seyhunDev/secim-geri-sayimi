@@ -72,6 +72,42 @@
   "oksijen12": {
    "ad": "Gazete Oksijen",
    "link": "https://gazeteoksijen.com/turkiye/ibb-meclisinde-iki-uye-daha-yeni-partiden-ak-partiye-katildi-298355"
+  },
+  "cnnturk24": {
+   "ad": "CNN Türk",
+   "link": "https://www.cnnturk.com/turkiye/galeri/son-dakika-iste-ak-partiye-katilan-milletvekilleri-ve-belediye-baskanlari-2140825"
+  },
+  "medyascope25": {
+   "ad": "Medyascope",
+   "link": "https://medyascope.tv/2025/02/19/yrp-kazandigi-belediye-baskanlarinin-ucte-birini-akpye-kaptirdi/"
+  },
+  "arena": {
+   "ad": "Gazete Arena",
+   "link": "https://gazetearena.com/siyaset-haberleri/rozetlerini-erdogan-takti-ladik-ve-yakakent-belediye-baskanlari-ak-parti-ye-gecti/34202"
+  },
+  "saray": {
+   "ad": "Saray Medya",
+   "link": "https://www.saraymedya.com/haber/konyada-istifa-eden-belediye-baskanlari-akpye-gecti_190714/"
+  },
+  "ntv25eylul": {
+   "ad": "NTV",
+   "link": "https://www.ntv.com.tr/turkiye/cumhurbaskani-erdogan-ak-partiye-katilan-iki-belediye-baskanina-rozet-takti,nX5C4gDzSkGdao742GPm6g"
+  },
+  "ntv25ekim": {
+   "ad": "NTV",
+   "link": "https://www.ntv.com.tr/turkiye/7-belediye-baskani-ak-partiyekatildi,dvwEsCEO_E2RRcC5mlISCw"
+  },
+  "pusulakonya": {
+   "ad": "Pusula Haber",
+   "link": "https://www.pusulahaber.com.tr/konyada-yeniden-refahtan-istifa-eden-belediye-baskani-ak-partiye-katildi-1821204h.htm"
+  },
+  "trt26": {
+   "ad": "TRT Haber",
+   "link": "https://www.trthaber.com/haber/gundem/ak-partiye-katilimlar-suruyor-932621.html"
+  },
+  "ensonhaber": {
+   "ad": "Ensonhaber",
+   "link": "https://www.ensonhaber.com/76nci-transfer-ak-partiye-katilan-belediye-baskanlari-tam-liste-h1533952"
   }
  },
  "onde": [
@@ -681,6 +717,51 @@
   },
   {
    "tur": "baskan",
+   "ad": "Sezai Çelikten",
+   "yer": "Gemerek, Sivas",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-05-12",
+   "kaynak": "ensonhaber",
+   "tarihYazi": "Mayıs 2026’dan önce"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Ali Pelit",
+   "yer": "Çat, Tokat",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-05-12",
+   "kaynak": "ensonhaber",
+   "tarihYazi": "Mayıs 2026’dan önce"
+  },
+  {
+   "tur": "baskan",
+   "ad": "İbrahim Ergün",
+   "yer": "Aydınlar, Bitlis",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-05-12",
+   "kaynak": "ensonhaber",
+   "tarihYazi": "Mayıs 2026’dan önce"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Abdullah Büyükkaradoğan",
+   "yer": "Araplı, Yozgat",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-05-12",
+   "kaynak": "ensonhaber",
+   "tarihYazi": "Mayıs 2026’dan önce"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Selahattin Yalçın",
+   "yer": "Yaygın, Muş",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-05-12",
+   "kaynak": "ensonhaber",
+   "tarihYazi": "Mayıs 2026’dan önce"
+  },
+  {
+   "tur": "baskan",
    "ad": "Kadir Kumbul",
    "yer": "Serik, Antalya",
    "onceki": "CHP",
@@ -711,6 +792,22 @@
    "onceki": "CHP",
    "tarih": "2026-01-26",
    "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mehmet Aydın",
+   "yer": "Çumra, Konya",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-01-26",
+   "kaynak": "trt26"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Davut Karadavut",
+   "yer": "Kadışehri, Yozgat",
+   "onceki": "Yeniden Refah",
+   "tarih": "2026-01-26",
+   "kaynak": "trt26"
   },
   {
    "tur": "vekil",
@@ -746,11 +843,43 @@
   },
   {
    "tur": "baskan",
+   "ad": "Necati Koç",
+   "yer": "Sarayönü, Konya",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-11-19",
+   "kaynak": "pusulakonya"
+  },
+  {
+   "tur": "baskan",
    "ad": "Gökhan Budak",
    "yer": "Göle, Ardahan",
    "onceki": "CHP",
    "tarih": "2025-10-08",
    "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Eşref Varol",
+   "yer": "Ilıcalar, Bingöl",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-10-08",
+   "kaynak": "ntv25ekim"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Hayrettin Çiçek",
+   "yer": "Sancak, Bingöl",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-10-08",
+   "kaynak": "ntv25ekim"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Soner Erkan",
+   "yer": "Ören, Giresun",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-10-08",
+   "kaynak": "ntv25ekim"
   },
   {
    "tur": "baskan",
@@ -768,6 +897,14 @@
    "onceki": "CHP",
    "tarih": "2025-09-11",
    "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mesut Mertcan",
+   "yer": "Emirgazi, Konya",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-09-11",
+   "kaynak": "ntv25eylul"
   },
   {
    "tur": "baskan",
@@ -826,6 +963,14 @@
    "kaynak": "referandom"
   },
   {
+   "tur": "baskan",
+   "ad": "Fatih Orhan",
+   "yer": "Altınekin, Konya",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-05-14",
+   "kaynak": "saray"
+  },
+  {
    "tur": "vekil",
    "ad": "Mehmet Salim Ensarioğlu",
    "yer": "İstanbul",
@@ -858,12 +1003,68 @@
    "kaynak": "diken"
   },
   {
+   "tur": "baskan",
+   "ad": "Murat Daban",
+   "yer": "Selendi, Manisa",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-02-19",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Ebubekir Irmak",
+   "yer": "Sivrice, Elazığ",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-02-19",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Adem Güneş",
+   "yer": "Kargın, Erzincan",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-02-19",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Ayhan Çavuş",
+   "yer": "Yaylakent, Çankırı",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-02-19",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Alihan Babat",
+   "yer": "Şenoba, Şırnak",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-02-19",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mehmet Sıddık Salur",
+   "yer": "Karaağaç, Muş",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-02-19",
+   "kaynak": "medyascope25"
+  },
+  {
    "tur": "vekil",
    "ad": "Kürşad Zorlu",
    "yer": "Ankara",
    "onceki": "İYİ Parti",
    "tarih": "2025-01-21",
    "kaynak": "referandom"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Adnan Topal",
+   "yer": "Ladik, Samsun",
+   "onceki": "Yeniden Refah",
+   "tarih": "2025-01-04",
+   "kaynak": "arena"
   },
   {
    "tur": "vekil",
@@ -926,6 +1127,142 @@
    "onceki": "CHP",
    "tarih": "2024-12-05",
    "kaynak": "diken"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Alpaslan Karabulut",
+   "yer": "Beşiri, Batman",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-10-09",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mehmet Ali Yılmaz",
+   "yer": "Yalıhüyük, Konya",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-10-09",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "İsmet Aslan",
+   "yer": "Hamur, Ağrı",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-10-09",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Hamza Bilgin",
+   "yer": "Arsin, Trabzon",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-10-09",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Selahattin Aysu",
+   "yer": "Yayladüzü, Ağrı",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-10-09",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "İlhami Zeyrek",
+   "yer": "Yücekapı, Ağrı",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-10-09",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "İmadeddin Ekmiş",
+   "yer": "Balpınar, Batman",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-10-09",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Ali Aydemir",
+   "yer": "Yıldız, Sivas",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-10-09",
+   "kaynak": "medyascope25"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Cömert Özen",
+   "yer": "Feke, Adana",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-08-14",
+   "kaynak": "cnnturk24"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Emrullah Akpunar",
+   "yer": "Aziziye, Erzurum",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-08-14",
+   "kaynak": "cnnturk24"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Nevzat Karasu",
+   "yer": "Köprüköy, Erzurum",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-08-14",
+   "kaynak": "cnnturk24"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Ali Öztoklu",
+   "yer": "Doğanhisar, Konya",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-08-14",
+   "kaynak": "cnnturk24"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Mesut Karayiğit",
+   "yer": "Çaybaşı, Ordu",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-08-14",
+   "kaynak": "cnnturk24"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Refahattin Şencan",
+   "yer": "Ayvacık, Samsun",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-08-14",
+   "kaynak": "cnnturk24"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Ali Açmaz",
+   "yer": "Bükardı, Elazığ",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-08-14",
+   "kaynak": "cnnturk24"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Fehim Kaya",
+   "yer": "Yoncalı, Muş",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-08-14",
+   "kaynak": "cnnturk24"
+  },
+  {
+   "tur": "baskan",
+   "ad": "Ömer Faruk Yenilmez",
+   "yer": "Yeşilova, Muş",
+   "onceki": "Yeniden Refah",
+   "tarih": "2024-08-14",
+   "kaynak": "cnnturk24"
   }
  ]
 }
