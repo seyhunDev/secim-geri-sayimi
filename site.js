@@ -148,12 +148,9 @@
   }
 
   function panelCiz() {
-    const p = el('panel');
-    if (!deneme) {
-      p.className = 'serit';
-      p.innerHTML = ayar.denemeYayini ? '<div><span>Deneme sürümü. Seçim tarihi örnektir.</span><a data-git="deneme" href="deneme/">Dönemleri dene</a></div>' : '';
-      return;
-    }
+    const p = el('panel'), alt = el('alt');
+    if (alt) alt.innerHTML = !deneme && ayar.denemeYayini ? '<div><span>Seçim tarihi örnektir.</span><a data-git="deneme" href="deneme/">Deneme sayfası</a></div>' : '';
+    if (!deneme) { p.className = ''; p.innerHTML = ''; return; }
     const d = ayar.secimDeneme, asama = donem === 'kapandi' ? 'secim' : donem;
     const acikti = p.querySelector('details')?.open;
     p.className = 'panel';
@@ -176,9 +173,12 @@
 
   function olaylar() {
     const p = el('panel');
-    p.addEventListener('click', (e) => {
-      const git = e.target.closest('[data-git]'), d = e.target.closest('[data-donem]');
+    document.addEventListener('click', (e) => {
+      const git = e.target.closest('[data-git]');
       if (git && G) { e.preventDefault(); kipKur(git.dataset.git === 'deneme'); scrollTo(0, 0); }
+    });
+    p.addEventListener('click', (e) => {
+      const d = e.target.closest('[data-donem]');
       if (d) { donem = d.dataset.donem; panelCiz(); donemSec(donem); p.querySelector(`[data-donem="${donem}"]`).focus(); }
       if (e.target.closest('[data-sifirla]')) { kapali = {}; ayar.secimDeneme = { ...ayar.secim }; sakla('kapali', kapali); sakla('tarih', null); kipKur(true); }
     });

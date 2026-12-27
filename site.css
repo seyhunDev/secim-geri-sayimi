@@ -14,7 +14,7 @@ details[open] .ok{transform:translateY(2px) rotate(225deg)}
 @media (prefers-reduced-motion:reduce){.dus{animation:none}}
 @media (max-width:600px){.gz{display:none}}
 
-/* deneme şeridi ve paneli */
+/* sayfa altı ve deneme paneli */
 .serit,.panel{background:var(--murekkep);color:#fff;font-size:15px;line-height:1.4;padding:0 clamp(20px,6vw,96px)}
 .serit>div,.panel>div{max-width:1160px;margin:0 auto}
 .serit>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding:4px 0}
