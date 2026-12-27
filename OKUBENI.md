@@ -36,4 +36,5 @@ Seçim tarihi, 6271 sayılı Kanun'un 3. maddesindeki normal seçim günüdür (
 - `deneme/umut/`, `umut.js`, `umut.css`: ziyaretçinin kendi ağacı. Günlük küçük işler `ISLER` listesinde. Kayıt yalnız ziyaretçinin tarayıcısında durur.
 
 ## Seçimi kazan (yalnız deneme)
+- Üç adım: kazanan; "Sonucu sen değiştir" (100 seçmen, başlangıç ikilinin son anketi, dokunulan kişi taraf değiştirir); "Sen kazansan ilk üç işin" (kart tarayıcıda çizilir, seçimler `secim.isler` olarak yalnız o cihazda kalır).
 - `kazan.js`, `kazan.css`. Her ikilinin en son anketinden, hiç yenilmeyen (yoksa en az yenilen) adayı bulur. Rakibe karşı en düşük oyu büyük yazılır, ilk tur birincisi farklıysa ayrıca belirtilir.
