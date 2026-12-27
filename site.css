@@ -136,7 +136,8 @@ details[open] .ok{transform:translateY(2px) rotate(225deg)}
 .yaris-not a{color:inherit}
 @media (max-width:700px){
 .sahne{min-height:600px}
-.secim .yan{justify-content:flex-start;padding-top:56px}
+.secim .yan{justify-content:flex-start;padding-top:76px}
+.son-anket{top:16px}
 .secim .bilgi{min-height:10.5em}
 .diger{flex-direction:column;align-items:flex-start;gap:0}
 .secim .b .diger{align-items:flex-end}
@@ -157,6 +158,17 @@ details[open] .ok{transform:translateY(2px) rotate(225deg)}
 .pano{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
 .pano h3{color:var(--renk);font-size:28px;margin:0}
 .tercih{margin:24px 0 0;font-size:19px;line-height:1.5;font-weight:600;max-width:70ch}
+.son-anket{position:absolute;top:20px;left:50%;transform:translateX(-50%);padding:8px 16px;background:var(--murekkep);border-radius:4px;font-size:16px;line-height:1.4;font-weight:600;white-space:nowrap}
+.olay button{padding:0;min-height:24px;background:none;border:0;border-bottom:1px solid;font-weight:600}
+.beri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 56px;padding-bottom:28px;border-bottom:1px solid #0a133330}
+.beri p{margin:0;font-size:17px;line-height:1.5;max-width:46ch}
+.beri a{color:#1536b5}
+.beri .gun{margin:8px 0 12px;font-size:clamp(72px,9vw,128px);line-height:.95;font-weight:250;letter-spacing:-.05em}
+.beri .gun span{font-size:.3em;font-weight:450;letter-spacing:-.01em}
+.beri .olculmedi{margin-top:14px;font-size:20px;line-height:1.4;font-weight:650;max-width:34ch}
+.beri h4{margin-top:4px}
+.beri ol{margin:0;padding:0;list-style:none}
+.beri li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #0a133320;font-size:17px;line-height:1.45}
 /* tam ekran */
 body:has(.tam){overflow:hidden}
 .tam{position:fixed;inset:0;z-index:100;width:100%;height:100%;max-width:none;margin:0;padding:0;background:#fff;color:var(--murekkep);overflow:hidden auto;overscroll-behavior:contain}
@@ -182,6 +194,7 @@ body:has(.tam){overflow:hidden}
 .secim .bilgi{font-size:15px;line-height:1.4;max-width:44ch;min-height:0}
 .diger{gap:0 18px;margin-top:0}
 .sahne .basla{width:76px;height:76px;margin-left:-38px;bottom:14px;font-size:17px}
+.son-anket{top:10px;padding:4px 12px;font-size:15px}
 .ay{top:8px;font-size:24px}
 .yaris-ust .yan{top:28px}
 .yaris-ust .ad{font-size:20px}

@@ -174,20 +174,14 @@
   },
   {
    "tarih": "2026-11-30",
-   "metin": "Özel “Adayım Ekrem İmamoğlu” dedi, yeni diplomasını gösterdi",
+   "metin": "İmamoğlu’nun Belçika’dan yeni diploma aldığı açıklandı, Özel “Adayım” dedi",
    "kim": [
-    "ozel",
-    "imamoglu"
+    "imamoglu",
+    "ozel"
    ],
    "kaynak": "Özgün Kocaeli",
-   "link": "https://www.ozgunkocaeli.com.tr/ozgur-ozel-cumhurbaskani-adayini-acikladi-1"
-  },
-  {
-   "tarih": "2026-11-30",
-   "metin": "Kasımda yıllık enflasyon yüzde 30,08 oldu",
-   "kim": [],
-   "kaynak": "Milliyet",
-   "link": "https://www.milliyet.com.tr/7713881"
+   "link": "https://www.ozgunkocaeli.com.tr/ozgur-ozel-cumhurbaskani-adayini-acikladi-1",
+   "olculmedi": "İmamoğlu’nun Belçika’dan aldığı yeni diplomanın oylara etkisi henüz ölçülmedi."
   },
   {
    "tarih": "2026-12-02",
@@ -197,6 +191,13 @@
    ],
    "kaynak": "Euronews",
    "link": "https://tr.euronews.com/2026/12/02/imamoglunun-belcikadan-aldigi-diplomayla-ilgili-one-cikan-sorular-ve-tartismalar-neler"
+  },
+  {
+   "tarih": "2026-12-03",
+   "metin": "Kasım ayı yıllık enflasyonu yüzde 30,08 olarak açıklandı",
+   "kim": [],
+   "kaynak": "Milliyet",
+   "link": "https://www.milliyet.com.tr/7713881"
   },
   {
    "tarih": "2026-12-03",
@@ -319,7 +320,6 @@
    ]
   }
  },
- "sonAy": "2026-12",
  "ilkTur": {
   "firma": "ASAL",
   "kisi": "2.025",
@@ -346,6 +346,7 @@
     7.8,
     8.5
    ]
-  }
+  },
+  "bitis": "2026-12-18"
  }
 }
