@@ -14,10 +14,14 @@ window.yarisKur = (kutu, veri) => {
   const cift = (x, y) => veri.anketler.filter((k) => (k.a === x && k.b === y) || (k.a === y && k.b === x));
   const $ = (s) => kutu.querySelector(s);
 
-  // Aday sırası: bütün ikili anketlerindeki ortalama oran, yüksekten düşüğe. Veri değişince kendiliğinden güncellenir.
-  const genelOrt = Object.fromEntries(veri.adaylar.map((a) => [a.id, ort(veri.anketler.filter((k) => k.a === a.id || k.b === a.id).map((k) => (k.a === a.id ? k.aOran : 100 - k.aOran)))]));
-  const sirali = [...veri.adaylar].sort((x, y) => genelOrt[y.id] - genelOrt[x.id]);
-  const [ilkA, ilkB] = sirali.filter((a) => ['erdogan', 'imamoglu'].includes(a.id)); // varsayılan ikili, ortalaması yüksek olan solda
+  // İkilinin en yeni anketi ve x'in oradaki oranı. Gösterilen bütün sonuçlar buna dayanır.
+  const sonAnket = (x, y) => cift(x, y).reduce((p, q) => (!p || q.bitis > p.bitis || (q.bitis === p.bitis && p.yaklasik) ? q : p), null);
+  const sonOran = (x, y) => { const k = sonAnket(x, y); return k && (k.a === x ? k.aOran : 100 - k.aOran); };
+  // Aday sırası: herkesle anketi olan ortak rakibe karşı son anketteki oran, yüksekten düşüğe
+  const ortak = veri.adaylar.find((a) => veri.adaylar.every((b) => a === b || cift(a.id, b.id).length)) || veri.adaylar[0];
+  const puan = (a) => (a === ortak ? 50 : sonOran(a.id, ortak.id) ?? 0);
+  const sirali = [...veri.adaylar].sort((x, y) => puan(y) - puan(x));
+  const [ilkA, ilkB] = sirali.filter((a) => ['erdogan', 'imamoglu'].includes(a.id)); // varsayılan ikili, son ankette önde olan solda
 
   let taraf = { a: ilkA.id, b: ilkB.id }, firma = '', A, B, donemler = [], egim = [];
   let t = 0, acilis = 0, oynuyor = false, son = 0, kare = 0, gosterilen = -1, onde = null, olcu = null;
@@ -73,24 +77,23 @@ window.yarisKur = (kutu, veri) => {
   function secimYaz() {
     A = aday[taraf.a]; B = aday[taraf.b];
     sahne.style.setProperty('--a', A.renk); sahne.style.setProperty('--b', B.renk);
-    const ikiliOrt = (x, y) => { const l = cift(x, y); return l.length ? ort(l.map((k) => (k.a === x ? k.aOran : 100 - k.aOran))) : null; };
-    const ortA = yuv(ikiliOrt(A.id, B.id));
+    const oranA = yuv(sonOran(A.id, B.id));
     for (const [k, x, diger] of [['a', A, taraf.b], ['b', B, taraf.a]]) {
       $(`[data-on=${k}]`).textContent = x.ad.slice(0, -x.kisa.length).trim();
       $(`[data-soyad=${k}]`).textContent = x.kisa;
       $(`[data-bilgi=${k}]`).textContent = x.bilgi;
       $(`[data-ad=${k}]`).textContent = x.kisa;
-      $(`[data-kars=${k}]`).textContent = '%' + sayi(k === 'a' ? ortA : 100 - ortA);
+      $(`[data-kars=${k}]`).textContent = '%' + sayi(k === 'a' ? oranA : 100 - oranA);
       kutu.querySelectorAll(`[data-taraf=${k}]`).forEach((b) => {
         const id = b.dataset.aday, yok = id !== diger && !cift(id, diger).length;
         b.setAttribute('aria-pressed', id === x.id);
         b.disabled = yok; b.title = yok ? `${aday[diger].kisa} ile ikili anketi yok` : '';
-        b.querySelector('span').textContent = id === diger ? '' : yok ? 'anket yok' : '%' + sayi(id === x.id ? (k === 'a' ? ortA : 100 - ortA) : ikiliOrt(id, diger));
+        b.querySelector('span').textContent = id === diger ? '' : yok ? 'anket yok' : '%' + sayi(id === x.id ? (k === 'a' ? oranA : 100 - oranA) : sonOran(id, diger));
       });
     }
     beriYaz();
     const l = cift(A.id, B.id), ay = l.map((k) => k.ay).sort();
-    $('[data-olay]').textContent = `${ayAdi(ay[0])} ile ${ayAdi(ay.at(-1))} arasında ${new Set(l.map((k) => k.firma)).size} firmanın ${l.length} anketi var. Oranlar, iki adayın birbirine karşı bütün anketlerinin ortalamasıdır. Adayların sırası, bütün rakiplere karşı yapılan ikili anketlerdeki ortalamalarına göredir. Herkesin rakibi ve anket firmaları aynı olmadığı için sıra kesin bir üstünlük göstermez.`;
+    $('[data-olay]').textContent = `${ayAdi(ay[0])} ile ${ayAdi(ay.at(-1))} arasında ${new Set(l.map((k) => k.firma)).size} firmanın ${l.length} anketi var. Oranlar, iki adayın birbirine karşı en son anketinin sonucudur. Adaylar, ${ortak.kisa} karşısındaki son oranlarına göre sıralı. Son anketler farklı firmalardan olabildiği için sıra kesin bir üstünlük göstermez.`;
   }
   function kip(yeni) {
     sahne.dataset.kip = yeni;
@@ -102,10 +105,11 @@ window.yarisKur = (kutu, veri) => {
 
   /* ---- son anketten bu yana ----
      Seçilen ikilinin en yeni anketinden bugüne geçen gün ve o günden sonraki olaylar. Veriye yeni anket eklenince kendiliğinden sıfırlanır. */
+  const yeniden = (x, y) => y.tarih.localeCompare(x.tarih); // yeniden eskiye
   const bugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   function beri() {
-    const son = cift(A.id, B.id).reduce((x, y) => (y.bitis > x.bitis || (y.bitis === x.bitis && x.yaklasik) ? y : x)), b = bugun();
-    const olaylar = veri.olaylar.filter((o) => o.tarih >= son.bitis && o.tarih <= b && (!o.kim.length || o.kim.includes(A.id) || o.kim.includes(B.id)));
+    const son = sonAnket(A.id, B.id), b = bugun();
+    const olaylar = veri.olaylar.filter((o) => o.tarih >= son.bitis && o.tarih <= b && (!o.kim.length || o.kim.includes(A.id) || o.kim.includes(B.id))).sort(yeniden);
     return { son, olaylar, gun: Math.max(0, Math.round((Date.parse(b) - Date.parse(son.bitis)) / 864e5)), olculmedi: olaylar.filter((o) => o.olculmedi).map((o) => o.olculmedi) };
   }
   function beriYaz() {
@@ -117,10 +121,12 @@ window.yarisKur = (kutu, veri) => {
   /* ---- veri ---- */
   function donemKur() {
     const l = cift(A.id, B.id).filter((k) => !firma || k.firma === firma).map((k) => ({ ...k, v: k.a === A.id ? k.aOran : 100 - k.aOran }));
-    donemler = [...new Set(l.map((k) => k.ay))].sort().map((ay) => { const an = l.filter((k) => k.ay === ay); return { ay, an, v: ort(an.map((k) => k.v)) }; });
+    donemler = [...new Set(l.map((k) => k.ay))].sort().map((ay) => { const an = l.filter((k) => k.ay === ay).sort((x, y) => y.bitis.localeCompare(x.bitis)); return { ay, an, v: ort(an.map((k) => k.v)) }; });
     // Bu ikili için yeni anket çıkmayan son ay: son ölçüm durur, olaylar gösterilir
     const sonD = donemler.at(-1), buAy = bugun().slice(0, 7);
-    if (!firma && buAy > sonD.ay) donemler.push({ ay: buAy, an: [], v: sonD.v, bos: sonD.ay });
+    const sonV = sonOran(A.id, B.id); // yarış her zaman son anketin sonucuyla biter
+    if (!firma && buAy > sonD.ay) donemler.push({ ay: buAy, an: [], v: sonV, bos: sonD.ay, son: true });
+    else if (!firma) Object.assign(sonD, { v: sonV, son: true });
     // eğri aylık ortalamaların dışına taşmasın diye tekdüze kübik eğimler
     const f = donemler.slice(1).map((d, i) => d.v - donemler[i].v);
     egim = donemler.map((_, i) => (i === 0 ? f[0] || 0 : i === f.length ? f[i - 1] : f[i - 1] * f[i] <= 0 ? 0 : 2 * f[i - 1] * f[i] / (f[i - 1] + f[i])));
@@ -188,21 +194,21 @@ window.yarisKur = (kutu, veri) => {
   const gunAdi = (t) => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(t + 'T00:00:00Z'));
   function olaylariYaz({ ay, bos }) {
     if (bos) {
-      const b = beri(), o = b.olaylar.find((x) => x.olculmedi) || b.olaylar.at(-1);
+      const b = beri(), o = b.olaylar.find((x) => x.olculmedi) || b.olaylar[0];
       $('[data-olaylar]').innerHTML = '';
       $('[data-manset]').innerHTML = `<strong>${b.gun} gündür yeni anket yok</strong> ${o ? `<button type="button" data-tumu>${b.olaylar.length} gelişme</button> ${kacis(o.olculmedi || o.metin + '.')}` : ''}`;
       return;
     }
     const l = veri.olaylar.filter((o) => o.tarih.startsWith(ay)), ilgi = (o) => (o.kim.some((k) => k === A.id || k === B.id) ? 0 : o.kim.length ? 2 : 1);
-    l.sort((x, y) => ilgi(x) - ilgi(y) || x.tarih.localeCompare(y.tarih));
+    l.sort((x, y) => ilgi(x) - ilgi(y) || yeniden(x, y));
     $('[data-manset]').innerHTML = l.length ? `<strong>${gunAdi(l[0].tarih)}</strong> ${kacis(l[0].metin)}. ${kaynak(l[0])}` : '';
-    $('[data-olaylar]').innerHTML = l.length ? `<h3>${ayAdi(ay)} ayında öne çıkan olaylar</h3><ul>${[...l].sort((x, y) => x.tarih.localeCompare(y.tarih)).map((o) => `<li><strong>${gunAdi(o.tarih)}</strong> ${kacis(o.metin)}. ${kaynak(o)}</li>`).join('')}</ul>` : '';
+    $('[data-olaylar]').innerHTML = l.length ? `<h3>${ayAdi(ay)} ayında öne çıkan olaylar</h3><ul>${[...l].sort(yeniden).map((o) => `<li><strong>${gunAdi(o.tarih)}</strong> ${kacis(o.metin)}. ${kaynak(o)}</li>`).join('')}</ul>` : '';
   }
   function panoYaz() {
     const hepsi = cift(A.id, B.id), firmalar = [...new Set(hepsi.map((k) => k.firma))];
-    const sonuclar = firmalar.map((f) => { const k = hepsi.filter((x) => x.firma === f).sort((x, y) => y.ay.localeCompare(x.ay))[0]; return { f, ay: k.ay, link: k.link, v: k.a === A.id ? k.aOran : 100 - k.aOran }; });
+    const sonuclar = firmalar.map((f) => { const k = hepsi.filter((x) => x.firma === f).sort((x, y) => y.ay.localeCompare(x.ay))[0]; return { f, ay: k.ay, bitis: k.bitis, link: k.link, v: k.a === A.id ? k.aOran : 100 - k.aOran }; });
     const blok = (x, sol) => {
-      const l = sonuclar.map((s) => ({ ...s, v: sol ? s.v : 100 - s.v })).filter((s) => s.v > 50).sort((p, q) => q.v - p.v), e = veri.etkenler[x.id];
+      const l = sonuclar.map((s) => ({ ...s, v: sol ? s.v : 100 - s.v })).filter((s) => s.v > 50).sort((p, q) => q.bitis.localeCompare(p.bitis)), e = veri.etkenler[x.id];
       const madde = (m) => `<li>${kacis(m.metin)} ${kaynak(m)}</li>`;
       return `<section style="--renk:${x.renk}"><h3>${kacis(x.kisa)}</h3><h4>Nerede önde</h4><ul>${l.length ? `<li>Son ölçümünde onu önde gösteren firmalar: ${l.map((s) => `<a href="${kacis(s.link)}" target="_blank" rel="noopener">${kacis(s.f)}</a> %${sayi(s.v)} (${ayAdi(s.ay)})`).join(', ')}.</li>` : '<li>Bu ikilide firmaların son ölçümlerinde önde değil.</li>'}${e.guclu.map(madde).join('')}</ul><h4>Onu zorlayan etkenler</h4><ul>${e.zor.map(madde).join('')}</ul></section>`;
     };
@@ -216,14 +222,14 @@ window.yarisKur = (kutu, veri) => {
       y.classList.toggle('onde', k === lider);
       if (k !== lider) { e.textContent = ondeOldugu(k, i); y.classList.remove('gecti'); }
       else if (degisti) { y.classList.remove('gecti'); void y.offsetWidth; y.classList.add('gecti'); e.textContent = 'Öne geçti'; }
-      else if (!y.classList.contains('gecti') || !gecis(i)) { y.classList.remove('gecti'); e.textContent = `${donemler[i].bos ? ayAdi(donemler[i].bos).split(' ')[0] + ': ' : ''}${sayi(2 * donemler[i].v - 100)} puan önde`; }
+      else if (!y.classList.contains('gecti') || !gecis(i)) { y.classList.remove('gecti'); e.textContent = `${donemler[i].son ? 'Son anket: ' : ''}${sayi(2 * donemler[i].v - 100)} puan önde`; }
     }
     if (i !== gosterilen) { gosterilen = i; $('[data-ay]').textContent = ayAdi(donemler[i].ay); $('[data-kaydir]').setAttribute('aria-valuetext', ayAdi(donemler[i].ay)); ayrintiYaz(i); olaylariYaz(donemler[i]); }
   }
   function bosYaz(d) {
     const e = $('[data-olay]'), it = veri.ilkTur, b = beri();
     e.setAttribute('aria-live', oynuyor ? 'off' : 'polite');
-    e.textContent = `${ayAdi(d.ay)}: ${A.kisa} ile ${B.kisa} arasında yeni ikili anket sonucu yok. Sahnede ${ayAdi(d.bos)} ölçümü duruyor.`;
+    e.textContent = `${ayAdi(d.ay)}: ${A.kisa} ile ${B.kisa} arasında yeni ikili anket sonucu yok. Sahnede son anketin sonucu duruyor: ${b.son.firma}, ${b.son.tarih}.`;
     if (it.bitis <= b.son.bitis) { $('[data-liste]').innerHTML = ''; return; }
     const satir = (x) => { const [o, s] = it.oranlar[x.id]; return `<tr><th scope="row">${kacis(x.kisa)}</th><td>%${sayi(o)}</td><td>%${sayi(s)}</td><td>${s < o ? '−' : '+'}${sayi(s - o)}</td></tr>`; };
     $('[data-liste]').innerHTML = `<h3>Bu arada yapılan ilk tur anketi</h3><table class="yaris-tablo"><thead><tr><th scope="col">Aday</th><th scope="col">${it.onceki}</th><th scope="col">${it.simdi}</th><th scope="col">Değişim</th></tr></thead><tbody>${satir(A)}${satir(B)}</tbody></table><p class="yaris-not">${kacis(it.firma)}, ${kacis(it.tarih)}, ${kacis(it.kisi)} kişi, hata payı ±${kacis(it.hataPayi)} puan. Dokuz adaylı soru, ikili yarışla karşılaştırılamaz. ${kaynak(it)}</p>`;

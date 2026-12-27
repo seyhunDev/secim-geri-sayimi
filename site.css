@@ -144,9 +144,9 @@ details[open] .ok{transform:translateY(2px) rotate(225deg)}
 .sahne .basla{width:92px;height:92px;margin-left:-46px;bottom:24px;font-size:18px}
 .kars{display:none}
 .olay{min-height:4.2em}
-.yaris-ust .durum{min-height:3em}
+.yaris-ust .durum{min-height:3em;max-width:7.5em;white-space:normal}
+.yaris-ust .b .durum{margin-left:auto}
 .yaris-ust .yan:not(.onde) .durum{white-space:normal;max-width:11em}
-.yaris-ust .b:not(.onde) .durum{margin-left:auto}
 .kumanda input{flex:1 1 calc(100% - 76px)}
 .sec{flex:1 1 0;min-width:0}
 }
